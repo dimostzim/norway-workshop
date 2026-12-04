@@ -1,10 +1,10 @@
 # Agentic AI for machine learning
 
-Slides, setup instructions and hands-on notebooks for the workshop. Please install Docker and the Agentomics app before the workshop.
+Slides, setup instructions and hands-on notebooks for the workshop. Please install Docker and the Agentomics app, and download its Docker image, before the workshop.
 
 | Material | Topic | Open |
 | --- | --- | --- |
-| [Setup](#setup) | Install Docker and the Agentomics app | [Instructions](#setup) |
+| [Setup](#setup) | Install Docker and the Agentomics app, and download its Docker image | [Instructions](#setup) |
 | [Hands-on 1](notebooks/hands_on_first_agent.ipynb) | Build your first agent: LLM, context, tools, tool calls and the agent loop | [Colab](https://colab.research.google.com/github/dimostzim/norway-workshop/blob/main/notebooks/hands_on_first_agent.ipynb) |
 | [Slides](slides.html) | All workshop slides | Download the file and open it in a browser |
 
@@ -85,6 +85,16 @@ chmod +x Agentomics-linux-x86_64.AppImage
 ```
 
 The AppImage needs the FUSE 2 library (`libfuse2` on most distributions).
+
+### 3. Download the Agentomics Docker image
+
+Agentomics runs inside this Docker image. Please download it before the workshop: it is 5.2 GB on Windows and Linux and 0.8 GB on Apple-silicon Macs. Start Docker first, then run:
+
+```bash
+docker pull biogemt/agentomics:2.1.0
+```
+
+The image version must match the version of the app. If the [release page](https://github.com/BioGeMT/agentomics-ml/releases/latest) shows a version newer than 2.1.0, use that number instead.
 
 ## Hands-on notebooks
 
