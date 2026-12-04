@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic ML Workshop</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+    <style>
+        /* ===========================================
+           THEME
+           Plain white deck: one font family, one accent colour.
+           All sizes are authored for the 1920×1080 stage.
+           =========================================== */
+        :root {
+            --stage-bg: #e9e9e6;
+            --slide-bg: #ffffff;
+            --text: #1b1b1b;
+            --muted: #5c5c5c;
+            --code-bg: #f2f2ef;
+            --accent: #0e6655;
+
+            --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+            --font-mono: 'IBM Plex Mono', Menlo, Consolas, monospace;
+
+            --slide-padding-x: 80px;
+            --slide-padding-y: 64px;
+
+            /* The three text sizes of the speaker slides */
+            --size-title: 80px;
+            --size-body: 44px;
+            --size-small: 34px;
+
+            --box-border: #c9c9c4;
+            --accent-pale: #e3efec;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ===========================================
+           FIXED 16:9 STAGE (frontend-slides viewport-base.css, unchanged)
+           =========================================== */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        @media print {
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .deck-controls {
+                display: none !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           SHARED SLIDE TYPOGRAPHY
+           =========================================== */
+        .slide {
+            font-family: var(--font-sans);
+            color: var(--text);
+            padding: var(--slide-padding-y) var(--slide-padding-x);
+        }
+
+        h1 {
+            font-size: var(--size-title);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.86em;
+            background: var(--code-bg);
+            padding: 1px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        pre {
+            font-family: var(--font-mono);
+            font-size: 19px;
+            line-height: 1.45;
+            background: var(--code-bg);
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-top: 8px;
+            white-space: pre;
+        }
+
+        /* ===========================================
+           SETUP SLIDE
+           Header and one column per operating system.
+           =========================================== */
+        .setup {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .setup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 18px;
+        }
+
+        .setup-header .releases {
+            font-size: 27px;
+            color: var(--muted);
+        }
+
+        .setup-header .releases code {
+            color: var(--text);
+            font-size: 26px;
+        }
+
+        .os-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.4fr;
+            gap: 44px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .os {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .os h2 {
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .os .requires {
+            font-size: 22px;
+            color: var(--muted);
+            margin-top: -8px;
+        }
+
+        .stage-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-top: 8px;
+        }
+
+        .stage-number {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 20px;
+            letter-spacing: 0;
+        }
+
+        .steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 26px;
+            line-height: 1.35;
+        }
+
+        .steps li {
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .steps li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 0.62em;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--muted);
+        }
+
+        .steps .note {
+            color: var(--muted);
+            font-size: 22px;
+        }
+
+        /* ===========================================
+           SPEAKER SLIDES
+           Title, body and small text only (see :root sizes).
+           =========================================== */
+        .talk {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .talk h1 {
+            font-size: var(--size-title);
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 18px;
+        }
+
+        /* Spread the content under the title over the rest of the slide height */
+        .talk > :not(h1) {
+            margin-block: auto;
+        }
+
+        .lead {
+            font-size: var(--size-body);
+            line-height: 1.35;
+            max-width: 1600px;
+        }
+
+        .small {
+            font-size: var(--size-small);
+            line-height: 1.4;
+            color: var(--muted);
+        }
+
+        .points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            font-size: var(--size-body);
+            line-height: 1.35;
+        }
+
+        .points li {
+            padding-left: 36px;
+            position: relative;
+        }
+
+        .points li::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 0.5em;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .num {
+            flex: 0 0 auto;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: var(--size-small);
+            font-weight: 600;
+        }
+
+        .talk pre {
+            font-size: var(--size-small);
+            padding: 22px 28px;
+            margin: 0;
+        }
+
+        /* --- Diagram parts: boxes and arrows --- */
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .box {
+            border: 2px solid var(--text);
+            border-radius: 14px;
+            padding: 22px 30px;
+            font-size: var(--size-body);
+            line-height: 1.3;
+            background: var(--slide-bg);
+        }
+
+        .box .sub {
+            display: block;
+            font-size: var(--size-small);
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .box.model {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .box.quiet {
+            border-color: var(--box-border);
+        }
+
+        .box.tool {
+            background: var(--code-bg);
+            border-color: var(--box-border);
+            padding: 16px 26px;
+        }
+
+        .arrow {
+            flex: 0 0 auto;
+            width: 72px;
+            height: 3px;
+            background: var(--muted);
+            position: relative;
+        }
+
+        .arrow::after {
+            content: "";
+            position: absolute;
+            right: -4px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 18px solid var(--muted);
+            border-top: 11px solid transparent;
+            border-bottom: 11px solid transparent;
+        }
+
+        .arrow.short {
+            width: 40px;
+        }
+
+        /* --- Context window: stacked blocks of text the LLM reads --- */
+        .split {
+            display: grid;
+            grid-template-columns: 640px 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .context-window {
+            border: 3px solid var(--text);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .context-window .window-label {
+            font-size: var(--size-small);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .block {
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: var(--size-small);
+            line-height: 1.35;
+            background: var(--code-bg);
+        }
+
+        .block b {
+            display: block;
+            font-weight: 600;
+        }
+
+        .block.system {
+            background: #ececea;
+        }
+
+        .block.llm {
+            background: var(--accent-pale);
+        }
+
+        .block.highlight {
+            background: var(--accent-pale);
+            outline: 3px solid var(--accent);
+        }
+
+        .block.free {
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            background: repeating-linear-gradient(135deg, #f7f7f5 0 14px, #efefec 14px 28px);
+        }
+
+        /* ===========================================
+           SLIDE: PRESENTERS
+           =========================================== */
+        .people {
+            display: flex;
+            justify-content: center;
+            gap: 260px;
+            margin-top: 10px;
+        }
+
+        .person {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            text-align: center;
+        }
+
+        .photo {
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .person .name {
+            font-size: var(--size-body);
+            font-weight: 600;
+        }
+
+        .person .role {
+            font-size: var(--size-small);
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .talk > .logos {
+            margin-bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 110px;
+        }
+
+        .logos img {
+            height: 130px;
+            width: auto;
+        }
+
+        /* ===========================================
+           SLIDE: GOALS
+           =========================================== */
+        .goals {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+        }
+
+        .goals li {
+            display: flex;
+            gap: 36px;
+            align-items: flex-start;
+        }
+
+        .part-label {
+            font-size: var(--size-small);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .goals .goal {
+            font-size: var(--size-body);
+            line-height: 1.35;
+            margin-top: 6px;
+            max-width: 1500px;
+        }
+
+        /* ===========================================
+           SLIDE: SECTION SPLASH
+           =========================================== */
+        .splash {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 32px;
+            padding-left: 180px;
+        }
+
+        .splash h1 {
+            font-size: 150px;
+            line-height: 1.05;
+        }
+
+        .splash .rule {
+            width: 180px;
+            height: 8px;
+            background: var(--accent);
+        }
+
+        /* ===========================================
+           SLIDE: LARGE LANGUAGE MODELS
+           =========================================== */
+        .llm-flow .box.quiet {
+            max-width: 520px;
+        }
+
+        .llm-flow .box.model {
+            padding: 30px 48px;
+        }
+
+        .probs {
+            display: grid;
+            grid-template-columns: auto 300px auto;
+            gap: 14px 20px;
+            align-items: center;
+            font-size: var(--size-body);
+        }
+
+        .probs .track {
+            height: 26px;
+        }
+
+        .probs .bar {
+            display: block;
+            height: 100%;
+            min-width: 6px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .probs .value {
+            font-family: var(--font-mono);
+            font-size: var(--size-small);
+        }
+
+        .probs .caption {
+            grid-column: 1 / -1;
+            font-size: var(--size-small);
+            color: var(--muted);
+        }
+
+        /* ===========================================
+           SLIDE: TRAINING
+           =========================================== */
+        .train-stages {
+            display: grid;
+            grid-template-columns: 1fr 72px 1fr 72px 1.15fr;
+            column-gap: 24px;
+            align-items: start;
+        }
+
+        .train-stages > .arrow {
+            margin-top: 130px;
+        }
+
+        .train-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 26px;
+            text-align: center;
+        }
+
+        .train-stage .stage-name {
+            font-size: var(--size-body);
+            font-weight: 600;
+        }
+
+        .train-stage .stage-caption {
+            font-size: var(--size-small);
+            line-height: 1.35;
+        }
+
+        .diagram .page {
+            fill: var(--slide-bg);
+            stroke: var(--box-border);
+            stroke-width: 3;
+        }
+
+        .diagram .line {
+            fill: #d8d8d4;
+        }
+
+        .diagram .line.accent,
+        .diagram .mark.good {
+            fill: var(--accent);
+        }
+
+        .diagram .bubble {
+            fill: var(--code-bg);
+            stroke: var(--box-border);
+            stroke-width: 2;
+        }
+
+        .diagram .bubble.llm {
+            fill: var(--accent);
+            stroke: var(--accent);
+        }
+
+        .diagram .mark.bad {
+            fill: #a3a39e;
+        }
+
+        .diagram .tick {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ===========================================
+           SLIDE: INFERENCE
+           =========================================== */
+        .gen {
+            display: grid;
+            grid-template-columns: 1fr auto auto auto 300px;
+            gap: 26px 24px;
+            align-items: center;
+        }
+
+        .gen .text {
+            font-size: var(--size-body);
+            border: 2px solid var(--box-border);
+            border-radius: 12px;
+            padding: 14px 24px;
+        }
+
+        .gen .box.model {
+            padding: 14px 30px;
+        }
+
+        .new,
+        .gen .out {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .gen .out {
+            font-size: var(--size-body);
+        }
+
+        /* ===========================================
+           SLIDE: TOOLS
+           =========================================== */
+        .tools-flow {
+            justify-content: center;
+        }
+
+        /* ===========================================
+           SLIDE: TOOLS ARE FUNCTIONS
+           =========================================== */
+        .fn-table {
+            display: grid;
+            grid-template-columns: 1fr auto 330px auto 1fr;
+            gap: 26px 24px;
+            align-items: center;
+        }
+
+        .fn-table .part-label {
+            text-align: center;
+        }
+
+        .fn-table .box {
+            font-family: var(--font-mono);
+            font-size: var(--size-small);
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .fn-table .box.tool {
+            font-size: var(--size-body);
+            font-weight: 500;
+            padding: 26px 20px;
+        }
+
+        /* ===========================================
+           SLIDE: DEFINING AND CALLING A TOOL
+           =========================================== */
+        .define-call {
+            display: grid;
+            grid-template-columns: 760px 1fr;
+            gap: 100px;
+            align-items: start;
+        }
+
+        .define-call .part-label {
+            margin-bottom: 18px;
+        }
+
+        .tool-def {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            font-size: var(--size-small);
+            line-height: 1.35;
+        }
+
+        .tool-def dt,
+        .tool-def dd {
+            padding: 22px 0;
+            border-top: 2px solid var(--box-border);
+        }
+
+        .tool-def dt {
+            font-weight: 600;
+        }
+
+        .call-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .call-flow .box {
+            font-size: var(--size-small);
+            padding: 18px 28px;
+        }
+
+        .call-flow .box code {
+            display: block;
+            margin-top: 8px;
+        }
+
+        .call-flow .box.llm {
+            background: var(--accent-pale);
+            border-color: var(--accent-pale);
+        }
+
+        .arrow.down {
+            width: 3px;
+            height: 56px;
+            margin-left: 80px;
+        }
+
+        .arrow.down::after {
+            right: auto;
+            top: auto;
+            left: 50%;
+            bottom: -4px;
+            transform: translateX(-50%);
+            border-top: 18px solid var(--muted);
+            border-left: 11px solid transparent;
+            border-right: 11px solid transparent;
+            border-bottom: none;
+        }
+
+        .labelled-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .labelled-arrow .arrow {
+            width: 270px;
+        }
+
+        .tool-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* ===========================================
+           SLIDE: TOOL CALLS IN CONTEXT
+           =========================================== */
+        .transcript {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .msg {
+            display: grid;
+            grid-template-columns: 400px 1fr 60px;
+            gap: 28px;
+            align-items: center;
+            font-size: var(--size-body);
+            border-radius: 12px;
+            padding: 14px 20px;
+            background: var(--code-bg);
+        }
+
+        .msg.llm {
+            background: var(--accent-pale);
+        }
+
+        .msg code {
+            justify-self: start;
+        }
+
+        .tag {
+            font-size: var(--size-small);
+            font-weight: 600;
+        }
+
+        .msg.llm .tag {
+            color: var(--accent);
+        }
+
+        .call-steps {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            font-size: var(--size-body);
+            line-height: 1.35;
+        }
+
+        .call-steps li {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        /* ===========================================
+           SLIDE: AGENTS
+           =========================================== */
+        .diagram text {
+            font-family: var(--font-sans);
+            fill: var(--text);
+        }
+
+        .diagram .t-body {
+            font-size: var(--size-body);
+            font-weight: 600;
+        }
+
+        .diagram .t-small {
+            font-size: var(--size-small);
+        }
+
+        .diagram .on-accent {
+            fill: #fff;
+        }
+
+        .diagram .muted {
+            fill: var(--muted);
+        }
+
+        .diagram .node {
+            fill: var(--slide-bg);
+            stroke: var(--text);
+            stroke-width: 2;
+        }
+
+        .diagram .node.model {
+            fill: var(--accent);
+            stroke: var(--accent);
+        }
+
+        .diagram .node.tool {
+            fill: var(--code-bg);
+            stroke: var(--box-border);
+        }
+
+        .diagram .edge {
+            stroke: var(--muted);
+            stroke-width: 3;
+        }
+
+        .diagram .head {
+            fill: var(--muted);
+        }
+
+        .chain {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .chain .arrow.short {
+            width: 36px;
+        }
+
+        .chain span:not(.arrow) {
+            font-size: var(--size-small);
+            border: 2px solid var(--box-border);
+            border-radius: 10px;
+            padding: 8px 18px;
+            white-space: nowrap;
+        }
+
+        /* ===========================================
+           SLIDE: HANDS-ON
+           =========================================== */
+        .handson-links {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            row-gap: 36px;
+            align-items: baseline;
+            border: 3px solid var(--accent);
+            border-radius: 16px;
+            padding: 40px 48px;
+        }
+
+        .handson-links code {
+            font-size: var(--size-body);
+            background: none;
+            padding: 0;
+        }
+
+        .handson-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            font-size: var(--size-body);
+            line-height: 1.35;
+        }
+
+        .handson-steps li {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        /* ===========================================
+           SLIDE COUNTER (outside the stage)
+           =========================================== */
+        .slide-counter {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: #6a6a6a;
+        }
+    </style>
+</head>
+<body>
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- =========================================
+                 SLIDE 1: SETUP
+                 Facts checked against Agentomics v2.1.0 (2 Dec 2026)
+                 and the Docker install docs (Dec 2026).
+                 ========================================= -->
+            <section class="slide setup active" aria-label="Setup">
+                <header class="setup-header">
+                    <h1>Setup</h1>
+                    <p class="releases">Agentomics installers: <code>github.com/BioGeMT/agentomics-ml/releases/latest</code></p>
+                </header>
+
+                <div class="os-columns">
+                    <!-- macOS -->
+                    <article class="os">
+                        <h2>macOS</h2>
+                        <p class="requires">Apple silicon (M1 or newer)</p>
+
+                        <p class="stage-label"><span class="stage-number">1</span>Docker</p>
+                        <ul class="steps">
+                            <li>From <code>docs.docker.com/get-docker</code>, download Docker Desktop for Mac with Apple silicon.</li>
+                            <li>Open <code>Docker.dmg</code> and drag Docker to Applications.</li>
+                            <li>Open Docker and accept the terms.</li>
+                        </ul>
+
+                        <p class="stage-label"><span class="stage-number">2</span>Agentomics</p>
+                        <ul class="steps">
+                            <li>Download <code>Agentomics-mac-arm64.dmg</code>.</li>
+                            <li>Open it and drag Agentomics to Applications.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Windows -->
+                    <article class="os">
+                        <h2>Windows</h2>
+                        <p class="requires">Windows 10 (22H2) or 11, x64, 8 GB RAM</p>
+
+                        <p class="stage-label"><span class="stage-number">1</span>Docker</p>
+                        <ul class="steps">
+                            <li>In PowerShell as administrator, run <code>wsl --install</code> and restart.
+                                <span class="note">If WSL is already installed, run <code>wsl --update</code>.</span></li>
+                            <li>From <code>docs.docker.com/get-docker</code>, download Docker Desktop for Windows and install it with the default options.</li>
+                            <li>Open Docker Desktop and accept the terms.</li>
+                        </ul>
+
+                        <p class="stage-label"><span class="stage-number">2</span>Agentomics</p>
+                        <ul class="steps">
+                            <li>Download and run <code>Agentomics-windows-x64.exe</code>.</li>
+                            <li>If Windows shows "Windows protected your PC", select More info, then Run anyway.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Linux -->
+                    <article class="os">
+                        <h2>Linux</h2>
+                        <p class="requires">x86-64 (Ubuntu, Debian, Fedora and others)</p>
+
+                        <p class="stage-label"><span class="stage-number">1</span>Docker Engine</p>
+                        <ul class="steps">
+                            <li>Install Docker:
+<pre>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh</pre></li>
+                            <li>Allow your user to run Docker, then log out and back in:
+<pre>sudo usermod -aG docker $USER</pre></li>
+                        </ul>
+
+                        <p class="stage-label"><span class="stage-number">2</span>Agentomics</p>
+                        <ul class="steps">
+                            <li>Ubuntu or Debian: download <code>Agentomics-linux-amd64.deb</code>, then in its folder:
+<pre>sudo apt install ./Agentomics-linux-amd64.deb</pre></li>
+                            <li>Other distributions: download <code>Agentomics-linux-x86_64.AppImage</code>, then in its folder:
+<pre>chmod +x Agentomics-linux-x86_64.AppImage
+./Agentomics-linux-x86_64.AppImage</pre>
+                                <span class="note">The AppImage needs the FUSE 2 library (<code>libfuse2</code>).</span></li>
+                        </ul>
+                    </article>
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 SLIDE 2: PRESENTERS
+                 Photos: square crops from the BioGeMT Professional Photos folder.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Presenters">
+                <h1>Presenters</h1>
+                <div class="people">
+                    <figure class="person">
+                        <img class="photo" src="assets/photo-panos-alexiou.jpg" alt="Panos Alexiou">
+                        <figcaption>
+                            <p class="name">Panos Alexiou</p>
+                            <p class="role">BioGeMT, University of Malta</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="person">
+                        <img class="photo" src="assets/photo-dimos-tzimotoudis.jpg" alt="Dimos Tzimotoudis">
+                        <figcaption>
+                            <p class="name">Dimos Tzimotoudis</p>
+                            <p class="role">BioGeMT, University of Malta</p>
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="logos">
+                    <img src="assets/logo-university-of-malta.png" alt="University of Malta">
+                    <img src="assets/logo-biogemt.png" alt="BioGeMT">
+                    <img src="assets/logo-funded-by-eu.png" alt="Funded by the European Union">
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 3: GOALS OF THE WORKSHOP
+                 Draft goals, one per part of the workshop.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Goals of the workshop">
+                <h1>Goals of the workshop</h1>
+                <ol class="goals">
+                    <li>
+                        <span class="num">1</span>
+                        <div>
+                            <p class="part-label">Part 1 · Agentic AI</p>
+                            <p class="goal">Understand what LLMs, tools and agents are, and how an agent works one step at a time.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="num">2</span>
+                        <div>
+                            <p class="part-label">Part 2 · Agentomics</p>
+                            <p class="goal">Run Agentomics, our agent that builds machine learning models, on a biomedical dataset and read its results.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="num">3</span>
+                        <div>
+                            <p class="part-label">Part 3 · Agents for machine learning</p>
+                            <p class="goal">See how we use coding agents in our machine learning work: AGENTS.md, skills, subagents and harnesses, and the practices we follow.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 4: SECTION SPLASH, PART 1
+                 ========================================= -->
+            <section class="slide splash" aria-label="What is Agentic AI?">
+                <p class="part-label">Part 1</p>
+                <h1>What is Agentic AI?</h1>
+                <div class="rule"></div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 5: LARGE LANGUAGE MODELS
+                 Probabilities are example values.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Large language models">
+                <h1>Large language models (LLMs)</h1>
+                <p class="lead">An LLM is a neural network that reads a text and predicts the next token.</p>
+                <div class="flow llm-flow">
+                    <div class="box quiet">The powerhouse of the cell is the</div>
+                    <span class="arrow"></span>
+                    <div class="box model">LLM</div>
+                    <span class="arrow"></span>
+                    <div class="probs">
+                        <span>mitochondria</span><span class="track"><span class="bar" style="width: 94%"></span></span><span class="value">0.94</span>
+                        <span>banana</span><span class="track"><span class="bar" style="width: 2%"></span></span><span class="value">0.02</span>
+                        <span>Tuesday</span><span class="track"><span class="bar" style="width: 1%"></span></span><span class="value">0.01</span>
+                        <span class="caption">Example probabilities of the next token</span>
+                    </div>
+                </div>
+                <ul class="points">
+                    <li>A token is a word or a piece of a word. An LLM knows about 100,000 to 200,000 different tokens.</li>
+                    <li>The network has billions to over a trillion learned numbers, called weights.</li>
+                </ul>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 6: TRAINING
+                 ========================================= -->
+            <section class="slide talk" aria-label="Training">
+                <h1>Training</h1>
+                <div class="train-stages">
+                    <div class="train-stage">
+                        <svg class="diagram" width="360" height="260" viewBox="0 0 360 260" aria-hidden="true">
+                            <rect class="page" x="20" y="60" width="190" height="190" rx="12"/>
+                            <rect class="page" x="80" y="35" width="190" height="190" rx="12"/>
+                            <rect class="page" x="140" y="10" width="190" height="190" rx="12"/>
+                            <rect class="line" x="165" y="45" width="140" height="12" rx="6"/>
+                            <rect class="line" x="165" y="75" width="120" height="12" rx="6"/>
+                            <rect class="line" x="165" y="105" width="140" height="12" rx="6"/>
+                            <rect class="line" x="165" y="135" width="70" height="12" rx="6"/>
+                            <rect class="line accent" x="245" y="135" width="60" height="12" rx="6"/>
+                        </svg>
+                        <p class="stage-name">Pre-training</p>
+                        <p class="stage-caption">Predict the next token in trillions of tokens of text and code</p>
+                    </div>
+                    <span class="arrow"></span>
+                    <div class="train-stage">
+                        <svg class="diagram" width="360" height="260" viewBox="0 0 360 260" aria-hidden="true">
+                            <rect class="bubble" x="10" y="25" width="250" height="84" rx="24"/>
+                            <text class="t-small" x="34" y="79">What is PCR?</text>
+                            <rect class="bubble llm" x="70" y="150" width="280" height="84" rx="24"/>
+                            <text class="t-small on-accent" x="94" y="204">It copies DNA.</text>
+                        </svg>
+                        <p class="stage-name">Instruction tuning</p>
+                        <p class="stage-caption">Learn to answer from example conversations</p>
+                    </div>
+                    <span class="arrow"></span>
+                    <div class="train-stage">
+                        <svg class="diagram" width="360" height="260" viewBox="0 0 360 260" aria-hidden="true">
+                            <rect class="page" x="10" y="25" width="220" height="90" rx="12"/>
+                            <rect class="line" x="34" y="50" width="170" height="12" rx="6"/>
+                            <rect class="line" x="34" y="78" width="120" height="12" rx="6"/>
+                            <circle class="mark good" cx="295" cy="70" r="40"/>
+                            <path class="tick" d="M276 71 L290 85 L314 57"/>
+                            <rect class="page" x="10" y="150" width="220" height="90" rx="12"/>
+                            <rect class="line" x="34" y="175" width="170" height="12" rx="6"/>
+                            <rect class="line" x="34" y="203" width="120" height="12" rx="6"/>
+                            <circle class="mark bad" cx="295" cy="195" r="40"/>
+                            <path class="tick" d="M281 181 L309 209 M309 181 L281 209"/>
+                        </svg>
+                        <p class="stage-name">Reinforcement learning</p>
+                        <p class="stage-caption">Get a reward for good answers</p>
+                    </div>
+                </div>
+                <p class="lead">After training, the weights are fixed.</p>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 7: INFERENCE
+                 ========================================= -->
+            <section class="slide talk" aria-label="Inference">
+                <h1>Inference</h1>
+                <p class="lead">The LLM writes one token at a time and adds each new token to its input.</p>
+                <div class="gen">
+                    <div class="text">The powerhouse of the cell is the</div>
+                    <span class="arrow"></span>
+                    <div class="box model">LLM</div>
+                    <span class="arrow"></span>
+                    <div class="out">mitochondria</div>
+
+                    <div class="text">The powerhouse of the cell is the <span class="new">mitochondria</span></div>
+                    <span class="arrow"></span>
+                    <div class="box model">LLM</div>
+                    <span class="arrow"></span>
+                    <div class="out">that</div>
+
+                    <div class="text">… of the cell is the mitochondria <span class="new">that</span></div>
+                    <span class="arrow"></span>
+                    <div class="box model">LLM</div>
+                    <span class="arrow"></span>
+                    <div class="out">makes</div>
+
+                    <div class="text">… of the cell is the mitochondria that <span class="new">makes</span></div>
+                    <span class="arrow"></span>
+                    <div class="box model">LLM</div>
+                    <span class="arrow"></span>
+                    <div class="out">ATP</div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 8: LLM CONTEXT
+                 ========================================= -->
+            <section class="slide talk" aria-label="LLM context">
+                <h1>LLM context</h1>
+                <div class="split">
+                    <div class="context-window">
+                        <p class="window-label">Context window</p>
+                        <div class="block system"><b>System prompt</b>Instructions from the app</div>
+                        <div class="block"><b>User</b>What does TP53 do?</div>
+                        <div class="block llm"><b>LLM</b>TP53 encodes p53, a tumour suppressor protein that …</div>
+                        <div class="block"><b>User</b>Which cancers carry TP53 mutations?</div>
+                        <div class="block free">Free space</div>
+                    </div>
+                    <ul class="points">
+                        <li>The context is all the text the LLM reads in one call.</li>
+                        <li>The LLM has no other memory. In a chat, the whole conversation is sent again with each new message.</li>
+                        <li>The context window is limited: about 200,000 to 1,000,000 tokens for current LLMs.</li>
+                        <li>When the window fills up, older text has to be dropped or summarised.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 9: TOOLS ARE FUNCTIONS
+                 ========================================= -->
+            <section class="slide talk" aria-label="Tools">
+                <h1>Tools</h1>
+                <p class="lead">A tool is a function: it takes inputs, runs code and returns an output.</p>
+                <div class="fn-table">
+                    <p class="part-label">Inputs</p><span></span><p class="part-label">Tool</p><span></span><p class="part-label">Output</p>
+
+                    <div class="box quiet">uniprot_id = "P04637"</div>
+                    <span class="arrow"></span>
+                    <div class="box tool">get_protein</div>
+                    <span class="arrow"></span>
+                    <div class="box quiet">gene = "TP53"<br>length = 393</div>
+
+                    <div class="box quiet">command =<br>"wc -l train.csv"</div>
+                    <span class="arrow"></span>
+                    <div class="box tool">bash</div>
+                    <span class="arrow"></span>
+                    <div class="box quiet">"1001 train.csv"</div>
+                </div>
+                <p class="lead">Tools let an LLM run code, read files, search the web and query databases.</p>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 10: HARNESS
+                 ========================================= -->
+            <section class="slide talk" aria-label="Harness">
+                <h1>Harness</h1>
+                <p class="lead">An LLM can only write text. To use a tool, it asks the harness to run it.</p>
+                <div class="flow tools-flow">
+                    <div class="box model">LLM</div>
+                    <div class="labelled-arrow">
+                        <span class="small">asks for a tool</span>
+                        <span class="arrow"></span>
+                    </div>
+                    <div class="box">Harness<span class="sub">runs the tool</span></div>
+                    <span class="arrow"></span>
+                    <div class="tool-list">
+                        <div class="box tool">Run code</div>
+                        <div class="box tool">Read and write files</div>
+                        <div class="box tool">Search the web</div>
+                        <div class="box tool">Query databases such as UniProt</div>
+                    </div>
+                </div>
+                <p class="lead">The harness is the program around the LLM. It sends the context to the LLM and runs the tools the LLM asks for.</p>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 11: DEFINING AND CALLING A TOOL
+                 UniProt P04637 is human p53 (gene TP53, 393 amino acids).
+                 ========================================= -->
+            <section class="slide talk" aria-label="Defining and calling a tool">
+                <h1>Defining and calling a tool</h1>
+                <p class="lead">The LLM sees the name, description and inputs of each tool. It calls a tool by writing its name and inputs.</p>
+                <div class="define-call">
+                    <div>
+                        <p class="part-label">Definition</p>
+                        <dl class="tool-def">
+                            <dt>Name</dt><dd><code>get_protein</code></dd>
+                            <dt>Description</dt><dd>Get a protein from UniProt.</dd>
+                            <dt>Inputs</dt><dd><code>uniprot_id</code>, text</dd>
+                            <dt>Output</dt><dd>Gene name and length</dd>
+                        </dl>
+                    </div>
+                    <div>
+                        <p class="part-label">Call</p>
+                        <div class="call-flow">
+                            <div class="box llm">The LLM writes<code>get_protein {"uniprot_id": "P04637"}</code></div>
+                            <span class="arrow down"></span>
+                            <div class="box">The harness runs<code>get_protein("P04637")</code></div>
+                            <span class="arrow down"></span>
+                            <div class="box tool">The output goes into the context<code>{"gene": "TP53", "length": 393}</code></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 12: TOOL CONTEXT
+                 ========================================= -->
+            <section class="slide talk" aria-label="Tool context">
+                <h1>Tool context</h1>
+                <p class="lead">The LLM knows a tool only from its description. The harness puts the description of every tool into the context.</p>
+                <div class="split">
+                    <div class="context-window">
+                        <p class="window-label">Context window</p>
+                        <div class="block system"><b>System prompt</b></div>
+                        <div class="block highlight"><b>Tool descriptions</b>get_protein, bash, web_search</div>
+                        <div class="block"><b>Conversation</b></div>
+                        <div class="block free">Free space</div>
+                    </div>
+                    <div>
+<pre>{
+  "name": "get_protein",
+  "description": "Get a protein from UniProt.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "uniprot_id": {"type": "string"}
+    },
+    "required": ["uniprot_id"]
+  }
+}</pre>
+                        <p class="small" style="margin-top: 20px;">Every description takes up part of the context window.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 13: TOOL CALLS IN CONTEXT
+                 ========================================= -->
+            <section class="slide talk" aria-label="Tool calls in context">
+                <h1>Tool calls in context</h1>
+                <div class="transcript">
+                    <div class="msg"><span class="tag">User</span><span>How long is human p53?</span><span></span></div>
+                    <div class="msg llm"><span class="tag">LLM: tool call</span><code>get_protein {"uniprot_id": "P04637"}</code><span class="num">1</span></div>
+                    <div class="msg"><span class="tag">Harness: tool result</span><code>{"gene": "TP53", "length": 393}</code><span class="num">2</span></div>
+                    <div class="msg llm"><span class="tag">LLM</span><span>Human p53 is 393 amino acids long.</span><span class="num">3</span></div>
+                </div>
+                <ol class="call-steps">
+                    <li><span class="num">1</span><span>The LLM writes a tool call and stops.</span></li>
+                    <li><span class="num">2</span><span>The harness runs the tool and adds the result to the context.</span></li>
+                    <li><span class="num">3</span><span>The LLM is called again on the longer context and writes the answer.</span></li>
+                </ol>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 14: AGENTS
+                 Loop between the LLM and the harness.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Agents">
+                <h1>Agents</h1>
+                <p class="lead">An agent is an LLM that calls tools in a loop until the task is done.</p>
+                <svg class="diagram" width="1760" height="505" viewBox="0 0 1760 505" role="img"
+                     aria-label="The task goes to the LLM. The LLM sends a tool call to the harness, which runs the tool and adds the result to the context. When the task is done, the LLM writes the answer.">
+                    <defs>
+                        <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Task enters the LLM -->
+                    <rect class="node" x="2" y="55" width="260" height="110" rx="14"/>
+                    <text class="t-body" x="132" y="126" text-anchor="middle">Task</text>
+                    <line class="edge" x1="262" y1="110" x2="452" y2="110" marker-end="url(#arrowhead)"/>
+
+                    <!-- LLM -->
+                    <rect class="node model" x="460" y="35" width="480" height="150" rx="14"/>
+                    <text class="t-body on-accent" x="700" y="100" text-anchor="middle">LLM</text>
+                    <text class="t-small on-accent" x="700" y="150" text-anchor="middle">decides the next step</text>
+
+                    <!-- Task done: the answer leaves the loop -->
+                    <line class="edge" x1="940" y1="110" x2="1192" y2="110" marker-end="url(#arrowhead)"/>
+                    <text class="t-small" x="1066" y="88" text-anchor="middle">task done</text>
+                    <rect class="node" x="1200" y="55" width="320" height="110" rx="14"/>
+                    <text class="t-body" x="1360" y="126" text-anchor="middle">Answer</text>
+
+                    <!-- The loop: tool call down, tool result up -->
+                    <line class="edge" x1="580" y1="185" x2="580" y2="342" marker-end="url(#arrowhead)"/>
+                    <text class="t-small" x="556" y="278" text-anchor="end">tool call</text>
+                    <line class="edge" x1="820" y1="350" x2="820" y2="193" marker-end="url(#arrowhead)"/>
+                    <text class="t-small" x="846" y="278">tool result, added to the context</text>
+
+                    <!-- Harness -->
+                    <rect class="node" x="460" y="350" width="480" height="150" rx="14"/>
+                    <text class="t-body" x="700" y="415" text-anchor="middle">Harness</text>
+                    <text class="t-small muted" x="700" y="465" text-anchor="middle">runs the tool</text>
+
+                    <!-- Tools -->
+                    <line class="edge" x1="948" y1="425" x2="1192" y2="425" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)"/>
+                    <rect class="node tool" x="1200" y="365" width="556" height="120" rx="14"/>
+                    <text class="t-body" x="1478" y="415" text-anchor="middle">Tools</text>
+                    <text class="t-small" x="1478" y="463" text-anchor="middle">code, files, web, databases</text>
+                </svg>
+                <div>
+                    <p class="small">Example: "Train a classifier on train.csv"</p>
+                    <div class="chain">
+                        <span>Read data</span><span class="arrow short"></span>
+                        <span>Write train.py</span><span class="arrow short"></span>
+                        <span>Run: error</span><span class="arrow short"></span>
+                        <span>Fix script</span><span class="arrow short"></span>
+                        <span>Run: AUROC 0.93</span><span class="arrow short"></span>
+                        <span>Report</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 15: HANDS-ON 1
+                 The key link opens a Drive folder shared with anyone who has the link.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Hands-on: build your first agent">
+                <h1>Hands-on: build your first agent</h1>
+                <div class="handson-links">
+                    <p class="part-label">Notebook</p>
+                    <p><code>github.com/dimostzim/norway-workshop</code></p>
+                    <p class="part-label">Workshop key</p>
+                    <p><code>tinyurl.com/28u6e9vp</code></p>
+                </div>
+                <ol class="handson-steps">
+                    <li><span class="num">1</span><span>Open the repository and select <b>Open in Colab</b>.</span></li>
+                    <li><span class="num">2</span><span>In Colab, select <b>File → Save a copy in Drive</b>.</span></li>
+                    <li><span class="num">3</span><span>Run the cells in order and paste the key when asked.</span></li>
+                    <li><span class="num">4</span><span>The exercise is step 9. About 20 minutes in total.</span></li>
+                </ol>
+            </section>
+
+        </main>
+    </div>
+
+    <nav class="deck-controls" aria-label="Slide position">
+        <span class="slide-counter" id="slideCounter"></span>
+    </nav>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           Scales the 1920×1080 stage to the window and handles
+           keyboard and swipe navigation. The URL hash holds the
+           slide number, so a reload stays on the same slide.
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.stage = document.getElementById('deckStage');
+                this.counter = document.getElementById('slideCounter');
+                this.setupStageScale();
+                this.setupKeyboardNav();
+                this.setupTouchNav();
+                this.showSlide(Number(location.hash.slice(1)) - 1 || 0);
+            }
+
+            setupStageScale() {
+                const scale = () => {
+                    const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                    const x = (window.innerWidth - 1920 * factor) / 2;
+                    const y = (window.innerHeight - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                };
+                scale();
+                window.addEventListener('resize', scale);
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (event) => {
+                    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) this.showSlide(this.current + 1);
+                    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) this.showSlide(this.current - 1);
+                    else if (event.key === 'Home') this.showSlide(0);
+                    else if (event.key === 'End') this.showSlide(this.slides.length - 1);
+                    else return;
+                    event.preventDefault();
+                });
+            }
+
+            setupTouchNav() {
+                let startX = null;
+                document.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; }, { passive: true });
+                document.addEventListener('touchend', (event) => {
+                    const dx = event.changedTouches[0].clientX - startX;
+                    if (Math.abs(dx) > 50) this.showSlide(this.current + (dx < 0 ? 1 : -1));
+                });
+            }
+
+            showSlide(index) {
+                this.current = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === this.current);
+                    slide.classList.toggle('visible', i === this.current);
+                });
+                this.counter.textContent = `${this.current + 1} / ${this.slides.length}`;
+                history.replaceState(null, '', `#${this.current + 1}`);
+            }
+        }
+
+        new SlidePresentation();
+    </script>
+</body>
+</html>
