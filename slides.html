@@ -36,6 +36,7 @@
 
             --box-border: #c9c9c4;
             --accent-pale: #e3efec;
+            --human: #d4761f;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -194,115 +195,6 @@
             border-radius: 6px;
             margin-top: 8px;
             white-space: pre;
-        }
-
-        /* ===========================================
-           SETUP SLIDE
-           Header and one column per operating system.
-           =========================================== */
-        .setup {
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-        }
-
-        .setup-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            border-bottom: 2px solid var(--text);
-            padding-bottom: 18px;
-        }
-
-        .setup-header .releases {
-            font-size: 27px;
-            color: var(--muted);
-        }
-
-        .setup-header .releases code {
-            color: var(--text);
-            font-size: 26px;
-        }
-
-        .os-columns {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1.4fr;
-            gap: 44px;
-            flex: 1;
-            min-height: 0;
-        }
-
-        .os {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .os h2 {
-            font-size: 42px;
-            font-weight: 600;
-            line-height: 1.1;
-        }
-
-        .os .requires {
-            font-size: 22px;
-            color: var(--muted);
-            margin-top: -8px;
-        }
-
-        .stage-label {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 22px;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-top: 8px;
-        }
-
-        .stage-number {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--accent);
-            color: #fff;
-            font-size: 20px;
-            letter-spacing: 0;
-        }
-
-        .steps {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            font-size: 26px;
-            line-height: 1.35;
-        }
-
-        .steps li {
-            padding-left: 22px;
-            position: relative;
-        }
-
-        .steps li::before {
-            content: "";
-            position: absolute;
-            left: 2px;
-            top: 0.62em;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--muted);
-        }
-
-        .steps .note {
-            color: var(--muted);
-            font-size: 22px;
         }
 
         /* ===========================================
@@ -798,20 +690,20 @@
             margin-bottom: 18px;
         }
 
-        .tool-def {
+        .def-list {
             display: grid;
             grid-template-columns: 260px 1fr;
             font-size: var(--size-small);
             line-height: 1.35;
         }
 
-        .tool-def dt,
-        .tool-def dd {
+        .def-list dt,
+        .def-list dd {
             padding: 22px 0;
             border-top: 2px solid var(--box-border);
         }
 
-        .tool-def dt {
+        .def-list dt {
             font-weight: 600;
         }
 
@@ -993,9 +885,9 @@
         }
 
         /* ===========================================
-           SLIDE: HANDS-ON
+           SLIDES: SETUP AND HANDS-ON
            =========================================== */
-        .handson-links {
+        .link-card {
             display: grid;
             grid-template-columns: 380px 1fr;
             row-gap: 36px;
@@ -1005,7 +897,7 @@
             padding: 40px 48px;
         }
 
-        .handson-links code {
+        .link-card code {
             font-size: var(--size-body);
             background: none;
             padding: 0;
@@ -1027,6 +919,550 @@
         }
 
         /* ===========================================
+           PART 2 SLIDES
+           =========================================== */
+        .box.ml {
+            border-width: 3px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .out-label {
+            font-size: var(--size-body);
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .ml-rows {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            row-gap: 56px;
+            align-items: center;
+        }
+
+        .ml-rows .flow {
+            gap: 18px;
+        }
+
+        .ml-rows .box {
+            flex: 0 0 auto;
+            min-width: 190px;
+            text-align: center;
+        }
+
+        .plus {
+            font-size: var(--size-body);
+            color: var(--muted);
+        }
+
+        .box.current-box {
+            background: var(--accent-pale);
+            border: 3px solid var(--accent);
+            font-weight: 600;
+        }
+
+        .data-table {
+            border-collapse: collapse;
+            font-size: var(--size-small);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .data-table th {
+            text-align: left;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-bottom: 2px solid var(--text);
+        }
+
+        .data-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--box-border);
+        }
+
+        .data-table .label-col {
+            font-weight: 600;
+        }
+
+        .data-table .new-row td {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .two-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+        }
+
+        .task-card {
+            border: 2px solid var(--text);
+            border-radius: 16px;
+            padding: 28px 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .task-card h2 {
+            font-size: var(--size-body);
+            font-weight: 600;
+        }
+
+        .task-card .points {
+            font-size: var(--size-small);
+            gap: 8px;
+        }
+
+        .diagram .pt-a {
+            fill: var(--accent);
+        }
+
+        .diagram .pt-b {
+            fill: #a3a39e;
+        }
+
+        .diagram .axis {
+            stroke: var(--text);
+            stroke-width: 3;
+        }
+
+        .diagram .fit {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 4;
+            stroke-dasharray: 12 10;
+        }
+
+        .diagram .bar {
+            fill: #d8d8d4;
+        }
+
+        .diagram .bar.best {
+            fill: var(--accent);
+        }
+
+        .diagram .loop-edge {
+            fill: none;
+            stroke: var(--muted);
+            stroke-width: 3;
+        }
+
+        .split-bar {
+            display: flex;
+            gap: 10px;
+            height: 250px;
+        }
+
+        .split-bar .seg {
+            border-radius: 14px;
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            font-size: var(--size-small);
+            line-height: 1.3;
+        }
+
+        .split-bar .seg b {
+            font-size: var(--size-body);
+            font-weight: 600;
+        }
+
+        .seg.train {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .seg.valid {
+            background: var(--accent-pale);
+        }
+
+        .seg.test {
+            background: #ececea;
+            border: 3px dashed var(--muted);
+        }
+
+        /* A row of step boxes with arrows between them */
+        .process {
+            display: grid;
+            align-items: stretch;
+        }
+
+        .process.six {
+            grid-template-columns: 240px 64px 240px 64px 240px 64px 240px 64px 240px 64px 240px;
+        }
+
+        .process.five {
+            grid-template-columns: 280px 90px 280px 90px 280px 90px 280px 90px 280px;
+        }
+
+        .process > .arrow {
+            align-self: center;
+            justify-self: center;
+            width: 40px;
+        }
+
+        .process .step {
+            border: 2px solid var(--text);
+            border-radius: 14px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            font-size: var(--size-small);
+            line-height: 1.25;
+        }
+
+        .process .step b {
+            font-weight: 600;
+        }
+
+        .process .step span {
+            color: var(--muted);
+        }
+
+        .process .step.target {
+            background: var(--accent-pale);
+            border: 3px solid var(--accent);
+        }
+
+        .process-times {
+            display: grid;
+            grid-template-columns: 280px 90px 280px 90px 280px 90px 280px 90px 280px;
+            margin-top: 14px;
+            font-size: var(--size-small);
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .process-times .target {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .io {
+            display: grid;
+            grid-template-columns: 400px 80px 1fr 80px 400px;
+            align-items: center;
+        }
+
+        .io > .arrow {
+            justify-self: center;
+            width: 48px;
+        }
+
+        .io-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .io .box {
+            font-size: var(--size-small);
+            padding: 10px 22px;
+        }
+
+        .io .box b {
+            font-weight: 600;
+        }
+
+        .io .box.model {
+            text-align: left;
+        }
+
+        .box.model .sub {
+            color: #d7ebe6;
+            font-weight: 400;
+        }
+
+        .container-box {
+            border: 3px dashed var(--accent);
+            border-radius: 18px;
+            padding: 18px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .container-box .part-label {
+            margin-bottom: 4px;
+        }
+
+        .io-test {
+            display: grid;
+            grid-template-columns: 400px 80px 1fr 80px 400px;
+            margin-top: 14px;
+        }
+
+        .io-test .box {
+            grid-column: 3;
+            font-size: var(--size-small);
+            padding: 10px 22px;
+            border-style: dashed;
+        }
+
+        .fix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 56px;
+        }
+
+        .fix-card {
+            border: 2px solid var(--box-border);
+            border-radius: 16px;
+            padding: 32px 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .fix-card p {
+            display: flex;
+            gap: 22px;
+            align-items: flex-start;
+        }
+
+        .fix-card .mark-icon {
+            flex: 0 0 auto;
+        }
+
+        .fix-card .problem {
+            font-size: var(--size-small);
+            color: var(--muted);
+            align-items: center;
+        }
+
+        .fix-card .fix {
+            font-size: var(--size-body);
+            line-height: 1.3;
+        }
+
+        .diagram .node.current,
+        .diagram .node.next {
+            fill: var(--accent-pale);
+            stroke: var(--accent);
+            stroke-width: 3;
+        }
+
+        .diagram .num-dot {
+            fill: var(--accent);
+        }
+
+        .diagram .t-num {
+            font-size: var(--size-small);
+            font-weight: 600;
+            fill: #fff;
+        }
+
+        .diagram .t-label {
+            font-size: var(--size-small);
+            font-weight: 600;
+        }
+
+        .diagram .zoom-panel {
+            fill: #f7f7f5;
+            stroke: var(--box-border);
+            stroke-width: 2;
+        }
+
+        .diagram .zoom-line {
+            stroke: #bdbdb8;
+            stroke-width: 2;
+            stroke-dasharray: 4 6;
+        }
+
+        .diagram .dash-edge {
+            stroke: var(--accent);
+            stroke-width: 3;
+            stroke-dasharray: 10 8;
+        }
+
+        .diagram .node.ghost {
+            fill: none;
+            stroke: #bdbdb8;
+            stroke-dasharray: 8 8;
+        }
+
+        .diagram .retry {
+            fill: none;
+            stroke: var(--muted);
+            stroke-width: 3;
+            stroke-dasharray: 10 8;
+        }
+
+        .dataset {
+            display: grid;
+            grid-template-columns: 760px 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .dataset .def-list dt,
+        .dataset .def-list dd {
+            padding: 16px 0;
+        }
+
+        /* --- Input and output folders --- */
+        .folders {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+        }
+
+        .folders .part-label {
+            margin-bottom: 14px;
+        }
+
+        .talk pre .note {
+            color: var(--muted);
+        }
+
+        /* --- Results --- */
+        .legend {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: var(--size-small);
+            margin-bottom: 18px;
+        }
+
+        .legend .dot,
+        .legend .range-key,
+        .legend .diamond {
+            display: inline-block;
+            margin-left: 22px;
+        }
+
+        .legend .dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-left: 0;
+        }
+
+        .legend .range-key {
+            width: 44px;
+            height: 12px;
+            border-radius: 6px;
+            background: #b8d9d1;
+        }
+
+        .legend .diamond {
+            width: 20px;
+            height: 20px;
+            background: var(--human);
+            transform: rotate(45deg);
+        }
+
+        .legend {
+            white-space: nowrap;
+        }
+
+        .diagram .err {
+            stroke: var(--text);
+            stroke-width: 3;
+        }
+
+        .diagram .t-value {
+            font-size: var(--size-small);
+            font-weight: 600;
+        }
+
+        .diagram .accent-text {
+            fill: var(--accent);
+        }
+
+        .diagram .faint {
+            fill: #a3a39e;
+        }
+
+        .diagram .grid {
+            stroke: #e6e6e2;
+            stroke-width: 2;
+        }
+
+        .diagram .bar.other {
+            fill: #c9c9c4;
+        }
+
+        .diagram .bar.zero {
+            fill: #e6e6e2;
+        }
+
+        .diagram .track {
+            stroke: #e6e6e2;
+            stroke-width: 2;
+        }
+
+        .diagram .range {
+            stroke: #b8d9d1;
+            stroke-width: 12;
+            stroke-linecap: round;
+        }
+
+        .diagram .human {
+            fill: var(--human);
+        }
+
+        .diagram .best-dot {
+            fill: var(--accent);
+            stroke: #fff;
+            stroke-width: 3;
+        }
+
+        .diagram .win {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* --- Ways to use Agentomics --- */
+        .use-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 48px;
+        }
+
+        .use-card {
+            border: 2px solid var(--text);
+            border-radius: 16px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            font-size: var(--size-body);
+            line-height: 1.35;
+        }
+
+        .use-card h2 {
+            font-size: var(--size-body);
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .big-link {
+            font-family: var(--font-mono);
+            font-size: var(--size-title);
+            font-weight: 500;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        .use-card pre {
+            padding: 22px 20px;
+        }
+
+        .use-card .small {
+            margin-top: auto;
+        }
+
+        /* ===========================================
            SLIDE COUNTER (outside the stage)
            =========================================== */
         .slide-counter {
@@ -1042,81 +1478,15 @@
 
             <!-- =========================================
                  SLIDE 1: SETUP
-                 Facts checked against Agentomics v2.1.0 (2 Dec 2026)
-                 and the Docker install docs (Dec 2026).
+                 The commands are in the README, not on the slide.
                  ========================================= -->
-            <section class="slide setup active" aria-label="Setup">
-                <header class="setup-header">
-                    <h1>Setup</h1>
-                    <p class="releases">Commands to copy: <code>github.com/dimostzim/norway-workshop</code></p>
-                </header>
-
-                <div class="os-columns">
-                    <!-- macOS -->
-                    <article class="os">
-                        <h2>macOS</h2>
-                        <p class="requires">Apple silicon (M1 or newer)</p>
-
-                        <p class="stage-label"><span class="stage-number">1</span>Docker</p>
-                        <ul class="steps">
-                            <li>From <code>docs.docker.com/get-docker</code>, download Docker Desktop for Mac with Apple silicon.</li>
-                            <li>Open <code>Docker.dmg</code> and drag Docker to Applications.</li>
-                            <li>Open Docker and accept the terms.</li>
-                        </ul>
-
-                        <p class="stage-label"><span class="stage-number">2</span>Agentomics</p>
-                        <ul class="steps">
-                            <li>Download <code>Agentomics-mac-arm64.dmg</code>.</li>
-                            <li>Open it and drag Agentomics to Applications.</li>
-                        </ul>
-                    </article>
-
-                    <!-- Windows -->
-                    <article class="os">
-                        <h2>Windows</h2>
-                        <p class="requires">Windows 10 (22H2) or 11, x64, 8 GB RAM</p>
-
-                        <p class="stage-label"><span class="stage-number">1</span>Docker</p>
-                        <ul class="steps">
-                            <li>In PowerShell as administrator, run <code>wsl --install</code> and restart.
-                                <span class="note">If WSL is already installed, run <code>wsl --update</code>.</span></li>
-                            <li>From <code>docs.docker.com/get-docker</code>, download Docker Desktop for Windows and install it with the default options.</li>
-                            <li>Open Docker Desktop and accept the terms.</li>
-                        </ul>
-
-                        <p class="stage-label"><span class="stage-number">2</span>Agentomics</p>
-                        <ul class="steps">
-                            <li>Download and run <code>Agentomics-windows-x64.exe</code>.</li>
-                            <li>If Windows shows "Windows protected your PC", select More info, then Run anyway.</li>
-                        </ul>
-                    </article>
-
-                    <!-- Linux -->
-                    <article class="os">
-                        <h2>Linux</h2>
-                        <p class="requires">x86-64 (Ubuntu, Debian, Fedora and others)</p>
-
-                        <p class="stage-label"><span class="stage-number">1</span>Docker Engine</p>
-                        <ul class="steps">
-                            <li>Install Docker:
-<pre>curl -fsSL https://get.docker.com -o get-docker.sh
-sudo sh get-docker.sh</pre></li>
-                            <li>Allow your user to run Docker, then log out and back in:
-<pre>sudo usermod -aG docker $USER</pre></li>
-                        </ul>
-
-                        <p class="stage-label"><span class="stage-number">2</span>Agentomics</p>
-                        <ul class="steps">
-                            <li>Ubuntu or Debian: download <code>Agentomics-linux-amd64.deb</code>, then in its folder:
-<pre>sudo apt install ./Agentomics-linux-amd64.deb</pre></li>
-                            <li>Other distributions: download <code>Agentomics-linux-x86_64.AppImage</code>, then in its folder:
-<pre>chmod +x Agentomics-linux-x86_64.AppImage
-./Agentomics-linux-x86_64.AppImage</pre>
-                                <span class="note">The AppImage needs the FUSE 2 library (<code>libfuse2</code>).</span></li>
-                        </ul>
-                    </article>
+            <section class="slide talk active" aria-label="Setup">
+                <h1>Setup</h1>
+                <p class="lead">Follow the Setup section of the README in the workshop repository.</p>
+                <div class="link-card">
+                    <p class="part-label">Repository</p>
+                    <p><code>github.com/dimostzim/norway-workshop</code></p>
                 </div>
-
             </section>
 
             <!-- =========================================
@@ -1379,7 +1749,7 @@ sudo sh get-docker.sh</pre></li>
                 <div class="define-call">
                     <div>
                         <p class="part-label">Definition</p>
-                        <dl class="tool-def">
+                        <dl class="def-list">
                             <dt>Name</dt><dd><code>get_protein</code></dd>
                             <dt>Description</dt><dd>Get a protein from UniProt.</dd>
                             <dt>Inputs</dt><dd><code>uniprot_id</code>, text</dd>
@@ -1515,7 +1885,7 @@ sudo sh get-docker.sh</pre></li>
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on: build your first agent">
                 <h1>Hands-on: build your first agent</h1>
-                <div class="handson-links">
+                <div class="link-card">
                     <p class="part-label">Notebook</p>
                     <p><code>github.com/dimostzim/norway-workshop</code></p>
                     <p class="part-label">Workshop key</p>
@@ -1527,6 +1897,837 @@ sudo sh get-docker.sh</pre></li>
                     <li><span class="num">3</span><span>Run the cells in order and paste the key when asked.</span></li>
                     <li><span class="num">4</span><span>The exercise is step 9. About 20 minutes in total.</span></li>
                 </ol>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 16: SECTION SPLASH, PART 2
+                 ========================================= -->
+            <section class="slide splash" aria-label="Machine learning and Agentomics">
+                <p class="part-label">Part 2</p>
+                <h1>Machine learning and Agentomics</h1>
+                <div class="rule"></div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 17: MACHINE LEARNING
+                 ========================================= -->
+            <section class="slide talk" aria-label="Machine learning">
+                <h1>Machine learning</h1>
+                <p class="lead">Machine learning lets a computer learn a rule from examples, so that it can make predictions on new data.</p>
+                <div class="ml-rows">
+                    <p class="part-label">Programming</p>
+                    <div class="flow">
+                        <div class="box quiet">Data</div><span class="plus">+</span><div class="box quiet">Rules</div>
+                        <span class="arrow"></span>
+                        <div class="box ml">Computer</div>
+                        <span class="arrow"></span>
+                        <div class="box quiet">Answers</div>
+                    </div>
+                    <p class="part-label">Machine learning</p>
+                    <div class="flow">
+                        <div class="box quiet">Data</div><span class="plus">+</span><div class="box quiet">Answers</div>
+                        <span class="arrow"></span>
+                        <div class="box ml">Computer</div>
+                        <span class="arrow"></span>
+                        <div class="box current-box">Rules (the model)</div>
+                    </div>
+                </div>
+                <p class="lead">Example: from tumour samples labelled malignant or benign, learn a rule that labels new samples.</p>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 18: SUPERVISED MACHINE LEARNING
+                 Rows are real samples of the breast cancer example dataset.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Supervised machine learning">
+                <h1>Supervised machine learning</h1>
+                <p class="lead">A model learns from samples whose label is known, then predicts the label of new samples.</p>
+                <div class="flow">
+                    <table class="data-table">
+                        <thead><tr><th>sample</th><th>feature 1</th><th>feature 2</th><th>…</th><th>label</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>16.02</td><td>23.24</td><td>…</td><td class="label-col">malignant</td></tr>
+                            <tr><td>2</td><td>12.32</td><td>12.39</td><td>…</td><td class="label-col">benign</td></tr>
+                            <tr><td>3</td><td>12.85</td><td>21.37</td><td>…</td><td class="label-col">benign</td></tr>
+                            <tr class="new-row"><td>new</td><td>14.90</td><td>22.53</td><td>…</td><td class="label-col">?</td></tr>
+                        </tbody>
+                    </table>
+                    <span class="arrow"></span>
+                    <div class="box ml">Model</div>
+                    <span class="arrow"></span>
+                    <p class="out-label">malignant</p>
+                </div>
+                <ul class="points">
+                    <li><b>Features</b>: what we measure for each sample, such as a sequence or the size of a cell.</li>
+                    <li><b>Label</b>: what we want to predict.</li>
+                </ul>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 19: CLASSIFICATION AND REGRESSION
+                 Both plots are schematic.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Classification and regression">
+                <h1>Classification and regression</h1>
+                <div class="two-cards">
+                    <article class="task-card">
+                        <h2>Classification: predict a category</h2>
+                        <svg class="diagram" width="740" height="250" viewBox="0 0 740 250" aria-hidden="true">
+                            <line class="axis" x1="20" y1="10" x2="20" y2="240"/>
+                            <line class="axis" x1="20" y1="240" x2="730" y2="240"/>
+                            <circle class="pt-a" cx="90" cy="190" r="12"/><circle class="pt-a" cx="150" cy="210" r="12"/>
+                            <circle class="pt-a" cx="130" cy="150" r="12"/><circle class="pt-a" cx="210" cy="185" r="12"/>
+                            <circle class="pt-a" cx="260" cy="215" r="12"/><circle class="pt-a" cx="190" cy="120" r="12"/>
+                            <circle class="pt-a" cx="300" cy="170" r="12"/><circle class="pt-a" cx="360" cy="205" r="12"/>
+                            <circle class="pt-b" cx="420" cy="60" r="12"/><circle class="pt-b" cx="500" cy="95" r="12"/>
+                            <circle class="pt-b" cx="560" cy="45" r="12"/><circle class="pt-b" cx="470" cy="140" r="12"/>
+                            <circle class="pt-b" cx="620" cy="110" r="12"/><circle class="pt-b" cx="680" cy="60" r="12"/>
+                            <circle class="pt-b" cx="380" cy="100" r="12"/><circle class="pt-b" cx="600" cy="170" r="12"/>
+                            <line class="fit" x1="180" y1="20" x2="560" y2="235"/>
+                        </svg>
+                        <ul class="points">
+                            <li>Is this tumour malignant or benign?</li>
+                            <li>Does this miRNA bind this target?</li>
+                        </ul>
+                        <p class="small">Scored with accuracy or AUROC</p>
+                    </article>
+                    <article class="task-card">
+                        <h2>Regression: predict a number</h2>
+                        <svg class="diagram" width="740" height="250" viewBox="0 0 740 250" aria-hidden="true">
+                            <line class="axis" x1="20" y1="10" x2="20" y2="240"/>
+                            <line class="axis" x1="20" y1="240" x2="730" y2="240"/>
+                            <circle class="pt-b" cx="70" cy="215" r="12"/><circle class="pt-b" cx="130" cy="180" r="12"/>
+                            <circle class="pt-b" cx="180" cy="200" r="12"/><circle class="pt-b" cx="240" cy="160" r="12"/>
+                            <circle class="pt-b" cx="300" cy="150" r="12"/><circle class="pt-b" cx="350" cy="115" r="12"/>
+                            <circle class="pt-b" cx="420" cy="125" r="12"/><circle class="pt-b" cx="470" cy="85" r="12"/>
+                            <circle class="pt-b" cx="540" cy="90" r="12"/><circle class="pt-b" cx="600" cy="55" r="12"/>
+                            <circle class="pt-b" cx="660" cy="65" r="12"/><circle class="pt-b" cx="700" cy="30" r="12"/>
+                            <line class="fit" x1="40" y1="225" x2="720" y2="30"/>
+                        </svg>
+                        <ul class="points">
+                            <li>How stable is this protein variant?</li>
+                            <li>How well does this compound dissolve in water?</li>
+                        </ul>
+                        <p class="small">Scored with correlation or mean absolute error</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 20: TRAINING, VALIDATION AND TEST DATA
+                 ========================================= -->
+            <section class="slide talk" aria-label="Training, validation and test data">
+                <h1>Training, validation and test data</h1>
+                <p class="lead">The data are split before any model is built.</p>
+                <div class="split-bar">
+                    <div class="seg train" style="flex: 60"><b>Training</b><span>fit the model</span></div>
+                    <div class="seg valid" style="flex: 20"><b>Validation</b><span>compare models and settings</span></div>
+                    <div class="seg test" style="flex: 20"><b>Test</b><span>score once, at the end</span></div>
+                </div>
+                <p class="lead">If the test set is used while building the model, its score is too optimistic and says little about new data.</p>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 21: THE MACHINE LEARNING PROCESS
+                 Box centres for the loop: x = 304 * i + 120.
+                 ========================================= -->
+            <section class="slide talk" aria-label="The machine learning process">
+                <h1>The machine learning process</h1>
+                <p class="lead">Building a model is a loop of experiments.</p>
+                <div>
+                    <div class="process six">
+                        <div class="step"><b>Explore</b><span>look at the data</span></div>
+                        <span class="arrow"></span>
+                        <div class="step"><b>Split</b><span>training, validation, test</span></div>
+                        <span class="arrow"></span>
+                        <div class="step"><b>Represent</b><span>features, k&#8209;mers, embeddings</span></div>
+                        <span class="arrow"></span>
+                        <div class="step"><b>Pick a model</b><span>trees, CNNs, transformers</span></div>
+                        <span class="arrow"></span>
+                        <div class="step"><b>Train</b><span>fit the weights</span></div>
+                        <span class="arrow"></span>
+                        <div class="step"><b>Evaluate</b><span>score on validation</span></div>
+                    </div>
+                    <svg class="diagram" width="1760" height="130" viewBox="0 0 1760 130" aria-hidden="true">
+                        <defs>
+                            <marker id="arrowhead-process" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                            </marker>
+                        </defs>
+                        <path class="loop-edge" d="M1640 4 V64 H728 V14" marker-end="url(#arrowhead-process)"/>
+                        <text class="t-small" x="1184" y="114" text-anchor="middle">not good enough: try another representation or model</text>
+                    </svg>
+                </div>
+                <p class="lead">When the validation score is good enough, score the final model once on the test set. For a new biological dataset, this loop can take weeks to months.</p>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 22: WHAT AGENTOMICS AUTOMATES
+                 Box centres for the loop: x = 370 * i + 140.
+                 ========================================= -->
+            <section class="slide talk" aria-label="What Agentomics automates">
+                <h1>What Agentomics automates</h1>
+                <p class="lead">Agentomics automates one step of the research cycle: building the ML model.</p>
+                <div>
+                    <div class="process five">
+                        <div class="step"><b>Hypothesis</b><span>biological question</span></div>
+                        <span class="arrow"></span>
+                        <div class="step"><b>ML task</b><span>what to predict</span></div>
+                        <span class="arrow"></span>
+                        <div class="step"><b>Data</b><span>experiment or public data</span></div>
+                        <span class="arrow"></span>
+                        <div class="step target"><b>ML model development</b><span>Agentomics</span></div>
+                        <span class="arrow"></span>
+                        <div class="step"><b>Evaluation</b><span>interpretation</span></div>
+                    </div>
+                    <div class="process-times">
+                        <span>hours</span><span></span><span>hours</span><span></span><span>days</span><span></span>
+                        <span class="target">months → hours</span><span></span><span>days</span>
+                    </div>
+                    <svg class="diagram" width="1760" height="110" viewBox="0 0 1760 110" aria-hidden="true">
+                        <defs>
+                            <marker id="arrowhead-cycle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                            </marker>
+                        </defs>
+                        <path class="loop-edge" d="M1620 4 V50 H140 V14" marker-end="url(#arrowhead-cycle)"/>
+                        <text class="t-small" x="880" y="98" text-anchor="middle">the cycle repeats with a new question</text>
+                    </svg>
+                </div>
+                <ul class="points">
+                    <li>It is the slowest step.</li>
+                    <li>It can be measured: the model scores well on held-out test data or it does not.</li>
+                </ul>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 23: AGENTOMICS, INPUTS AND OUTPUTS
+                 ========================================= -->
+            <section class="slide talk" aria-label="Agentomics">
+                <h1>Agentomics</h1>
+                <p class="lead">Agentomics takes a dataset and returns a trained model with its code.</p>
+                <div>
+                    <div class="io">
+                        <div class="io-col">
+                            <p class="part-label">Inputs</p>
+                            <div class="box"><b>Training data</b><span class="sub">CSV with labels</span></div>
+                            <div class="box"><b>Description</b><span class="sub">optional text</span></div>
+                            <div class="box"><b>Validation data</b><span class="sub">optional CSV</span></div>
+                        </div>
+                        <span class="arrow"></span>
+                        <div class="container-box">
+                            <p class="part-label">Docker container</p>
+                            <div class="box model"><b>LLM agents</b><span class="sub">one per step</span></div>
+                            <div class="box tool"><b>Tools</b><span class="sub">bash, Python, file editing</span></div>
+                            <div class="box tool"><b>Foundation models</b><span class="sub">DNA, RNA, proteins, molecules</span></div>
+                        </div>
+                        <span class="arrow"></span>
+                        <div class="io-col">
+                            <p class="part-label">Outputs</p>
+                            <div class="box"><b>train.py, inference.py</b><span class="sub">retrain and predict</span></div>
+                            <div class="box"><b>Trained model</b><span class="sub">with its environment</span></div>
+                            <div class="box"><b>Report</b><span class="sub">approach and metrics</span></div>
+                        </div>
+                    </div>
+                    <div class="io-test">
+                        <div class="box"><b>Test data</b><span class="sub">scored once by Agentomics code, never shown to the agents</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 24: CODING AGENTS AND AGENTOMICS
+                 ========================================= -->
+            <section class="slide talk" aria-label="Coding agents and Agentomics">
+                <h1>Coding agents and Agentomics</h1>
+                <p class="lead">Agentomics is a harness built for machine learning. It fixes four problems of coding agents.</p>
+                <div class="fix-grid">
+                    <article class="fix-card">
+                        <p class="problem"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark bad" cx="40" cy="40" r="38"/><path class="tick" d="M27 27 L53 53 M53 27 L27 53"/></svg><span>Long runs overflow the context</span></p>
+                        <p class="fix"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark good" cx="40" cy="40" r="38"/><path class="tick" d="M23 41 L35 53 L58 28"/></svg><span>A new agent with a clean context for every step</span></p>
+                    </article>
+                    <article class="fix-card">
+                        <p class="problem"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark bad" cx="40" cy="40" r="38"/><path class="tick" d="M27 27 L53 53 M53 27 L27 53"/></svg><span>Scripts break, outputs change format</span></p>
+                        <p class="fix"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark good" cx="40" cy="40" r="38"/><path class="tick" d="M23 41 L35 53 L58 28"/></svg><span>Each step is checked and repeated until it passes</span></p>
+                    </article>
+                    <article class="fix-card">
+                        <p class="problem"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark bad" cx="40" cy="40" r="38"/><path class="tick" d="M27 27 L53 53 M53 27 L27 53"/></svg><span>Metrics no code computed, test data seen</span></p>
+                        <p class="fix"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark good" cx="40" cy="40" r="38"/><path class="tick" d="M23 41 L35 53 L58 28"/></svg><span>Agentomics computes the metrics and hides the test set</span></p>
+                    </article>
+                    <article class="fix-card">
+                        <p class="problem"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark bad" cx="40" cy="40" r="38"/><path class="tick" d="M27 27 L53 53 M53 27 L27 53"/></svg><span>Weak ML strategy</span></p>
+                        <p class="fix"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark good" cx="40" cy="40" r="38"/><path class="tick" d="M23 41 L35 53 L58 28"/></svg><span>A planning LLM designs each iteration from earlier results</span></p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 25: ONE ITERATION
+                 ========================================= -->
+            <section class="slide talk" aria-label="One iteration">
+                <h1>One iteration: seven steps</h1>
+                <svg class="diagram" width="1760" height="792" viewBox="0 0 1760 792" role="img"
+                     aria-label="Seven steps run in order. Inside the training step, the prompt goes to an LLM agent that uses tools and writes a step output. A structure check and a function check test it; if one fails, the agent retries the step.">
+                    <defs>
+                        <marker id="arrowhead-iteration" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                        </marker>
+                    </defs>
+
+                    <!-- The seven steps of one iteration -->
+                    <rect class="node" x="2" y="0" width="496" height="70" rx="12"/>
+                    <circle class="num-dot" cx="44" cy="35" r="24"/>
+                    <text class="t-num" x="44" y="46" text-anchor="middle">1</text>
+                    <text class="t-label" x="88" y="47">Data exploration</text>
+                    <rect class="node" x="2" y="84" width="496" height="70" rx="12"/>
+                    <circle class="num-dot" cx="44" cy="119" r="24"/>
+                    <text class="t-num" x="44" y="130" text-anchor="middle">2</text>
+                    <text class="t-label" x="88" y="131">Data splitting</text>
+                    <rect class="node" x="2" y="168" width="496" height="70" rx="12"/>
+                    <circle class="num-dot" cx="44" cy="203" r="24"/>
+                    <text class="t-num" x="44" y="214" text-anchor="middle">3</text>
+                    <text class="t-label" x="88" y="215">Data representation</text>
+                    <rect class="node" x="2" y="252" width="496" height="70" rx="12"/>
+                    <circle class="num-dot" cx="44" cy="287" r="24"/>
+                    <text class="t-num" x="44" y="298" text-anchor="middle">4</text>
+                    <text class="t-label" x="88" y="299">Model architecture</text>
+                    <rect class="node current" x="2" y="336" width="496" height="70" rx="12"/>
+                    <circle class="num-dot" cx="44" cy="371" r="24"/>
+                    <text class="t-num" x="44" y="382" text-anchor="middle">5</text>
+                    <text class="t-label" x="88" y="383">Training</text>
+                    <rect class="node" x="2" y="420" width="496" height="70" rx="12"/>
+                    <circle class="num-dot" cx="44" cy="455" r="24"/>
+                    <text class="t-num" x="44" y="466" text-anchor="middle">6</text>
+                    <text class="t-label" x="88" y="467">Inference</text>
+                    <rect class="node" x="2" y="504" width="496" height="70" rx="12"/>
+                    <circle class="num-dot" cx="44" cy="539" r="24"/>
+                    <text class="t-num" x="44" y="550" text-anchor="middle">7</text>
+                    <text class="t-label" x="88" y="551">Prediction exploration</text>
+                    <line class="edge" x1="250" y1="574" x2="250" y2="640" marker-end="url(#arrowhead-iteration)"/>
+                    <rect class="node tool" x="2" y="650" width="496" height="140" rx="12"/>
+                    <text class="t-body" x="250" y="700" text-anchor="middle">Metrics</text>
+                    <text class="t-small" x="250" y="742" text-anchor="middle">Agentomics runs inference.py</text>
+                    <text class="t-small" x="250" y="778" text-anchor="middle">on training and validation</text>
+
+                    <!-- Zoom from the training step to the panel -->
+                    <line class="zoom-line" x1="498" y1="336" x2="600" y2="2"/>
+                    <line class="zoom-line" x1="498" y1="406" x2="600" y2="790"/>
+                    <rect class="zoom-panel" x="600" y="2" width="1156" height="788" rx="16"/>
+
+                    <!-- Inside the training step -->
+                    <rect class="node" x="800" y="24" width="400" height="180" rx="12"/>
+                    <text class="t-body" x="1000" y="72" text-anchor="middle">Prompt</text>
+                    <text class="t-small" x="1000" y="114" text-anchor="middle">guidelines</text>
+                    <text class="t-small" x="1000" y="150" text-anchor="middle">earlier step outputs</text>
+                    <text class="t-small" x="1000" y="186" text-anchor="middle">step instructions</text>
+                    <line class="edge" x1="1000" y1="204" x2="1000" y2="232" marker-end="url(#arrowhead-iteration)"/>
+
+                    <rect class="node model" x="800" y="240" width="400" height="100" rx="12"/>
+                    <text class="t-body on-accent" x="1000" y="284" text-anchor="middle">LLM agent</text>
+                    <text class="t-small on-accent" x="1000" y="324" text-anchor="middle">clean context</text>
+
+                    <line class="edge" x1="1208" y1="290" x2="1282" y2="290" marker-start="url(#arrowhead-iteration)" marker-end="url(#arrowhead-iteration)"/>
+                    <rect class="node tool" x="1290" y="240" width="430" height="100" rx="12"/>
+                    <text class="t-body" x="1505" y="284" text-anchor="middle">Tools</text>
+                    <text class="t-small" x="1505" y="324" text-anchor="middle">bash, Python, edit</text>
+                    <line class="edge" x1="1000" y1="340" x2="1000" y2="368" marker-end="url(#arrowhead-iteration)"/>
+
+                    <rect class="node" x="800" y="376" width="400" height="70" rx="12"/>
+                    <text class="t-body" x="1000" y="426" text-anchor="middle">Step output</text>
+                    <line class="edge" x1="1000" y1="446" x2="1000" y2="474" marker-end="url(#arrowhead-iteration)"/>
+
+                    <rect class="node" x="800" y="482" width="400" height="70" rx="12"/>
+                    <text class="t-body" x="1000" y="532" text-anchor="middle">Structure check</text>
+                    <line class="edge" x1="1000" y1="552" x2="1000" y2="580" marker-end="url(#arrowhead-iteration)"/>
+
+                    <rect class="node" x="800" y="588" width="400" height="70" rx="12"/>
+                    <text class="t-body" x="1000" y="638" text-anchor="middle">Function check</text>
+                    <line class="edge" x1="1000" y1="658" x2="1000" y2="686" marker-end="url(#arrowhead-iteration)"/>
+
+                    <rect class="node next" x="800" y="694" width="400" height="70" rx="12"/>
+                    <text class="t-body" x="1000" y="744" text-anchor="middle">Next step</text>
+
+                    <!-- A failed check sends the agent back to redo the step -->
+                    <path class="retry" d="M800 517 H740"/>
+                    <path class="retry" d="M800 623 H740 V290 H790" marker-end="url(#arrowhead-iteration)"/>
+                    <text class="t-small" x="722" y="470" text-anchor="end">retry</text>
+                    <text class="t-small" x="1290" y="430">fail: the agent gets</text>
+                    <text class="t-small" x="1290" y="468">the error and redoes</text>
+                    <text class="t-small" x="1290" y="506">the step</text>
+                    <text class="t-small muted" x="1290" y="586">too many fails: the</text>
+                    <text class="t-small muted" x="1290" y="624">iteration restarts</text>
+                    <text class="t-small muted" x="1290" y="662">from step 1</text>
+                </svg>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 26: A RUN
+                 Bar heights are schematic.
+                 ========================================= -->
+            <section class="slide talk" aria-label="A run">
+                <h1>A run: many iterations</h1>
+                <svg class="diagram" width="1760" height="712" viewBox="0 0 1760 712" role="img"
+                     aria-label="A run repeats iterations. After each one, the planning LLM reads its summary and writes instructions for the next. When the run ends, the model with the best validation score is the output, and the test set is scored once.">
+                    <defs>
+                        <marker id="arrowhead-run" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                        </marker>
+                    </defs>
+
+                    <!-- The planning LLM reads the summaries and writes the next instructions -->
+                    <text class="t-small" x="535" y="44" text-anchor="end">reads the summaries of</text>
+                    <text class="t-small" x="535" y="84" text-anchor="end">all earlier iterations</text>
+                    <rect class="node model" x="560" y="2" width="540" height="124" rx="14"/>
+                    <text class="t-body on-accent" x="830" y="56" text-anchor="middle">Planning LLM</text>
+                    <text class="t-small on-accent" x="830" y="102" text-anchor="middle">plans each iteration</text>
+                    <text class="t-small" x="1125" y="44">writes instructions for</text>
+                    <text class="t-small" x="1125" y="84">every step of the next one</text>
+
+                    <line class="dash-edge" x1="715" y1="300" x2="715" y2="136" marker-end="url(#arrowhead-run)"/>
+                    <text class="t-small" x="695" y="226" text-anchor="end">summary: step outputs and metrics</text>
+                    <line class="dash-edge" x1="925" y1="126" x2="925" y2="290" marker-end="url(#arrowhead-run)"/>
+                    <text class="t-small" x="945" y="226">instructions</text>
+
+                    <!-- Iterations, each with its validation score -->
+                    <rect class="node" x="2" y="300" width="170" height="180" rx="12"/>
+                    <text class="t-body" x="87" y="352" text-anchor="middle">1</text>
+                    <rect class="bar" x="57" y="426" width="60" height="40"/>
+                    <line class="edge" x1="172" y1="390" x2="204" y2="390" marker-end="url(#arrowhead-run)"/>
+                    <rect class="node" x="212" y="300" width="170" height="180" rx="12"/>
+                    <text class="t-body" x="297" y="352" text-anchor="middle">2</text>
+                    <rect class="bar" x="267" y="404" width="60" height="62"/>
+                    <line class="edge" x1="382" y1="390" x2="414" y2="390" marker-end="url(#arrowhead-run)"/>
+                    <rect class="node" x="422" y="300" width="170" height="180" rx="12"/>
+                    <text class="t-body" x="507" y="352" text-anchor="middle">3</text>
+                    <rect class="bar" x="477" y="414" width="60" height="52"/>
+                    <line class="edge" x1="592" y1="390" x2="624" y2="390" marker-end="url(#arrowhead-run)"/>
+                    <rect class="node" x="632" y="300" width="170" height="180" rx="12"/>
+                    <text class="t-body" x="717" y="352" text-anchor="middle">4</text>
+                    <rect class="bar" x="687" y="388" width="60" height="78"/>
+                    <line class="edge" x1="802" y1="390" x2="834" y2="390" marker-end="url(#arrowhead-run)"/>
+                    <rect class="node current" x="842" y="300" width="170" height="180" rx="12"/>
+                    <text class="t-body" x="927" y="352" text-anchor="middle">5</text>
+                    <rect class="bar best" x="897" y="368" width="60" height="98"/>
+                    <line class="edge" x1="1012" y1="390" x2="1044" y2="390" marker-end="url(#arrowhead-run)"/>
+                    <rect class="node ghost" x="1052" y="300" width="170" height="180" rx="12"/>
+                    <text class="t-body muted" x="1137" y="400" text-anchor="middle">…</text>
+                    <text class="t-small muted" x="2" y="534">bars: validation score of each iteration (schematic)</text>
+
+                    <!-- End of the run -->
+                    <line class="dash-edge" x1="1222" y1="390" x2="1312" y2="390" marker-end="url(#arrowhead-run)"/>
+                    <text class="t-small" x="1267" y="370" text-anchor="middle">end</text>
+                    <rect class="node current" x="1320" y="280" width="436" height="220" rx="14"/>
+                    <text class="t-body" x="1538" y="336" text-anchor="middle">Output</text>
+                    <text class="t-small" x="1538" y="382" text-anchor="middle">model with the best</text>
+                    <text class="t-small" x="1538" y="420" text-anchor="middle">validation score,</text>
+                    <text class="t-small" x="1538" y="458" text-anchor="middle">its scripts and report</text>
+                    <line class="dash-edge" x1="1538" y1="500" x2="1538" y2="574" marker-end="url(#arrowhead-run)"/>
+                    <rect class="node tool" x="1320" y="582" width="436" height="128" rx="14"/>
+                    <text class="t-body" x="1538" y="634" text-anchor="middle">Test set</text>
+                    <text class="t-small" x="1538" y="682" text-anchor="middle">scored once, at the end</text>
+                </svg>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 27: THE HANDS-ON DATASET
+                 Breast Cancer Wisconsin (Diagnostic), UCI; the copy in agentomics-ml ui/examples/breast_cancer.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Hands-on dataset">
+                <h1>Hands-on dataset: breast cancer</h1>
+                <p class="lead">Breast Cancer Wisconsin (Diagnostic), the example dataset that comes with the Agentomics app.</p>
+                <div class="dataset">
+                    <dl class="def-list">
+                        <dt>Samples</dt><dd>569 breast masses, sampled by fine-needle aspiration</dd>
+                        <dt>Features</dt><dd>30 measurements of the cell nuclei in a microscope image, such as radius, texture and area</dd>
+                        <dt>Label</dt><dd>malignant (212) or benign (357): a classification task</dd>
+                        <dt>Split</dt><dd>455 training and 114 test samples</dd>
+                    </dl>
+                    <table class="data-table">
+                        <thead><tr><th>id</th><th>mean radius</th><th>mean texture</th><th>…</th><th>label</th></tr></thead>
+                        <tbody>
+                            <tr><td>sample_0010</td><td>16.02</td><td>23.24</td><td>…</td><td class="label-col">malignant</td></tr>
+                            <tr><td>sample_0170</td><td>12.32</td><td>12.39</td><td>…</td><td class="label-col">benign</td></tr>
+                            <tr><td>sample_0407</td><td>12.85</td><td>21.37</td><td>…</td><td class="label-col">benign</td></tr>
+                            <tr><td>sample_0430</td><td>14.90</td><td>22.53</td><td>…</td><td class="label-col">malignant</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 28: INPUT AND OUTPUT FOLDERS
+                 From docs/user-guide/datasets.md and outputs.md in agentomics-ml.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Input and output folders">
+                <h1>Input and output folders</h1>
+                <p class="lead">Agentomics reads a dataset folder and writes a run folder.</p>
+                <div class="folders">
+                    <div>
+                        <p class="part-label">Input: dataset folder</p>
+<pre>breast_cancer/
+├── train/
+│   ├── input/data.csv
+│   └── labels.csv   <span class="note">id,label</span>
+├── validation/      <span class="note">optional</span>
+├── test/            <span class="note">optional, hidden</span>
+├── metadata.json    <span class="note">task type</span>
+└── dataset_description.md</pre>
+                    </div>
+                    <div>
+                        <p class="part-label">Output: run folder</p>
+<pre>outputs/&lt;run&gt;/
+├── best_iteration_snapshot/
+│   ├── model_training/train.py
+│   ├── model_inference/inference.py
+│   └── runtime_info/environment.yml
+├── reports/best_iteration.pdf
+└── run/   <span class="note">every iteration</span></pre>
+                    </div>
+                </div>
+                <p class="lead">Every split has the same layout: an <code>input/</code> folder with the data and a <code>labels.csv</code> with two columns, id and label.</p>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 29: HANDS-ON 2
+                 Labels as they appear in the Agentomics app v2.1.0.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Hands-on: the Agentomics app">
+                <h1>Hands-on: the Agentomics app</h1>
+                <div class="link-card">
+                    <p class="part-label">Workshop key</p>
+                    <p><code>tinyurl.com/28u6e9vp</code></p>
+                </div>
+                <ol class="handson-steps">
+                    <li><span class="num">1</span><span>Start Docker: open Docker Desktop on macOS and Windows, or run <code>sudo systemctl start docker</code> on Linux.</span></li>
+                    <li><span class="num">2</span><span>Open Agentomics. On the <b>Get Started</b> screen, paste the key and select <b>Save Key</b>.</span></li>
+                    <li><span class="num">3</span><span>Select <b>New Run → Try an Example</b>: the breast cancer dataset.</span></li>
+                    <li><span class="num">4</span><span>Set <b>Iterations</b> to 1, select <b>Start Run</b> and follow the steps live.</span></li>
+                </ol>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 30: BENCHMARK
+                 Paper Table 1: leaderboard %, mean ± SEM over successful runs.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Benchmark">
+                <h1>Agentomics and other agents</h1>
+                <div>
+                    <svg class="diagram" width="1760" height="632" viewBox="0 0 1760 632" role="img"
+                         aria-label="Leaderboard percent, mean and standard error, for six agents in three domains. Agentomics is highest in all three: 75.9 in protein engineering, 34.3 in drug discovery and 60.1 in regulatory genomics.">
+                        <text class="t-small muted" x="0" y="40">mean ± SEM</text>
+                        <text class="t-label accent-text" x="300" y="126" text-anchor="end">Agentomics</text>
+                        <text class="t-small" x="300" y="202" text-anchor="end">AIDE</text>
+                        <text class="t-small" x="300" y="278" text-anchor="end">MLAgentBench</text>
+                        <text class="t-small" x="300" y="354" text-anchor="end">STELLA</text>
+                        <text class="t-small" x="300" y="430" text-anchor="end">Biomni</text>
+                        <text class="t-small" x="300" y="506" text-anchor="end">Zero-shot LLM</text>
+                        <text class="t-label" x="330" y="40">Protein engineering</text>
+                        <line class="grid" x1="420" y1="76" x2="420" y2="532"/>
+                        <line class="grid" x1="510" y1="76" x2="510" y2="532"/>
+                        <line class="grid" x1="600" y1="76" x2="600" y2="532"/>
+                        <line class="grid" x1="690" y1="76" x2="690" y2="532"/>
+                        <text class="t-small muted" x="330" y="572" text-anchor="middle">0</text>
+                        <text class="t-small muted" x="420" y="572" text-anchor="middle">25</text>
+                        <text class="t-small muted" x="510" y="572" text-anchor="middle">50</text>
+                        <text class="t-small muted" x="600" y="572" text-anchor="middle">75</text>
+                        <text class="t-small muted" x="690" y="572" text-anchor="middle">100</text>
+                        <text class="t-small" x="510" y="616" text-anchor="middle">leaderboard (%)</text>
+                        <rect class="bar best" x="330" y="91" width="273" height="46"/>
+                        <line class="err" x1="575" y1="114" x2="632" y2="114"/>
+                        <line class="err" x1="575" y1="102" x2="575" y2="126"/>
+                        <line class="err" x1="632" y1="102" x2="632" y2="126"/>
+                        <text class="t-value accent-text" x="644" y="126">75.9</text>
+                        <rect class="bar other" x="330" y="167" width="130" height="46"/>
+                        <line class="err" x1="420" y1="190" x2="499" y2="190"/>
+                        <line class="err" x1="420" y1="178" x2="420" y2="202"/>
+                        <line class="err" x1="499" y1="178" x2="499" y2="202"/>
+                        <text class="t-value" x="511" y="202">36.0</text>
+                        <rect class="bar other" x="330" y="243" width="49" height="46"/>
+                        <line class="err" x1="346" y1="266" x2="412" y2="266"/>
+                        <line class="err" x1="346" y1="254" x2="346" y2="278"/>
+                        <line class="err" x1="412" y1="254" x2="412" y2="278"/>
+                        <text class="t-value" x="424" y="278">13.5</text>
+                        <rect class="bar other" x="330" y="319" width="55" height="46"/>
+                        <line class="err" x1="361" y1="342" x2="410" y2="342"/>
+                        <line class="err" x1="361" y1="330" x2="361" y2="354"/>
+                        <line class="err" x1="410" y1="330" x2="410" y2="354"/>
+                        <text class="t-value" x="422" y="354">15.4</text>
+                        <rect class="bar other" x="330" y="395" width="108" height="46"/>
+                        <line class="err" x1="398" y1="418" x2="477" y2="418"/>
+                        <line class="err" x1="398" y1="406" x2="398" y2="430"/>
+                        <line class="err" x1="477" y1="406" x2="477" y2="430"/>
+                        <text class="t-value" x="489" y="430">29.9</text>
+                        <rect class="bar zero" x="330" y="471" width="23" height="46"/>
+                        <line class="err" x1="337" y1="494" x2="369" y2="494"/>
+                        <line class="err" x1="337" y1="482" x2="337" y2="506"/>
+                        <line class="err" x1="369" y1="482" x2="369" y2="506"/>
+                        <text class="t-value" x="381" y="506">6.4</text>
+                        <line class="axis" x1="330" y1="70" x2="330" y2="532"/>
+                        <text class="t-label" x="810" y="40">Drug discovery</text>
+                        <line class="grid" x1="900" y1="76" x2="900" y2="532"/>
+                        <line class="grid" x1="990" y1="76" x2="990" y2="532"/>
+                        <line class="grid" x1="1080" y1="76" x2="1080" y2="532"/>
+                        <line class="grid" x1="1170" y1="76" x2="1170" y2="532"/>
+                        <text class="t-small muted" x="810" y="572" text-anchor="middle">0</text>
+                        <text class="t-small muted" x="900" y="572" text-anchor="middle">25</text>
+                        <text class="t-small muted" x="990" y="572" text-anchor="middle">50</text>
+                        <text class="t-small muted" x="1080" y="572" text-anchor="middle">75</text>
+                        <text class="t-small muted" x="1170" y="572" text-anchor="middle">100</text>
+                        <text class="t-small" x="990" y="616" text-anchor="middle">leaderboard (%)</text>
+                        <rect class="bar best" x="810" y="91" width="123" height="46"/>
+                        <line class="err" x1="914" y1="114" x2="953" y2="114"/>
+                        <line class="err" x1="914" y1="102" x2="914" y2="126"/>
+                        <line class="err" x1="953" y1="102" x2="953" y2="126"/>
+                        <text class="t-value accent-text" x="965" y="126">34.3</text>
+                        <rect class="bar other" x="810" y="167" width="112" height="46"/>
+                        <line class="err" x1="890" y1="190" x2="954" y2="190"/>
+                        <line class="err" x1="890" y1="178" x2="890" y2="202"/>
+                        <line class="err" x1="954" y1="178" x2="954" y2="202"/>
+                        <text class="t-value" x="966" y="202">31.1</text>
+                        <rect class="bar other" x="810" y="243" width="81" height="46"/>
+                        <line class="err" x1="869" y1="266" x2="912" y2="266"/>
+                        <line class="err" x1="869" y1="254" x2="869" y2="278"/>
+                        <line class="err" x1="912" y1="254" x2="912" y2="278"/>
+                        <text class="t-value" x="924" y="278">22.4</text>
+                        <rect class="bar other" x="810" y="319" width="44" height="46"/>
+                        <line class="err" x1="831" y1="342" x2="878" y2="342"/>
+                        <line class="err" x1="831" y1="330" x2="831" y2="354"/>
+                        <line class="err" x1="878" y1="330" x2="878" y2="354"/>
+                        <text class="t-value" x="890" y="354">12.3</text>
+                        <rect class="bar other" x="810" y="395" width="117" height="46"/>
+                        <line class="err" x1="896" y1="418" x2="958" y2="418"/>
+                        <line class="err" x1="896" y1="406" x2="896" y2="430"/>
+                        <line class="err" x1="958" y1="406" x2="958" y2="430"/>
+                        <text class="t-value" x="970" y="430">32.5</text>
+                        <rect class="bar zero" x="810" y="471" width="38" height="46"/>
+                        <line class="err" x1="835" y1="494" x2="860" y2="494"/>
+                        <line class="err" x1="835" y1="482" x2="835" y2="506"/>
+                        <line class="err" x1="860" y1="482" x2="860" y2="506"/>
+                        <text class="t-value" x="872" y="506">10.4</text>
+                        <line class="axis" x1="810" y1="70" x2="810" y2="532"/>
+                        <text class="t-label" x="1290" y="40">Regulatory genomics</text>
+                        <line class="grid" x1="1380" y1="76" x2="1380" y2="532"/>
+                        <line class="grid" x1="1470" y1="76" x2="1470" y2="532"/>
+                        <line class="grid" x1="1560" y1="76" x2="1560" y2="532"/>
+                        <line class="grid" x1="1650" y1="76" x2="1650" y2="532"/>
+                        <text class="t-small muted" x="1290" y="572" text-anchor="middle">0</text>
+                        <text class="t-small muted" x="1380" y="572" text-anchor="middle">25</text>
+                        <text class="t-small muted" x="1470" y="572" text-anchor="middle">50</text>
+                        <text class="t-small muted" x="1560" y="572" text-anchor="middle">75</text>
+                        <text class="t-small muted" x="1650" y="572" text-anchor="middle">100</text>
+                        <text class="t-small" x="1470" y="616" text-anchor="middle">leaderboard (%)</text>
+                        <rect class="bar best" x="1290" y="91" width="217" height="46"/>
+                        <line class="err" x1="1467" y1="114" x2="1546" y2="114"/>
+                        <line class="err" x1="1467" y1="102" x2="1467" y2="126"/>
+                        <line class="err" x1="1546" y1="102" x2="1546" y2="126"/>
+                        <text class="t-value accent-text" x="1558" y="126">60.1</text>
+                        <text class="t-small faint" x="1304" y="202">not run</text>
+                        <text class="t-small faint" x="1304" y="278">not run</text>
+                        <text class="t-small faint" x="1304" y="354">not run</text>
+                        <rect class="bar other" x="1290" y="395" width="110" height="46"/>
+                        <line class="err" x1="1363" y1="418" x2="1437" y2="418"/>
+                        <line class="err" x1="1363" y1="406" x2="1363" y2="430"/>
+                        <line class="err" x1="1437" y1="406" x2="1437" y2="430"/>
+                        <text class="t-value" x="1449" y="430">30.6</text>
+                        <text class="t-small muted" x="1533" y="430">same LLM</text>
+                        <rect class="bar zero" x="1290" y="471" width="78" height="46"/>
+                        <line class="err" x1="1336" y1="494" x2="1399" y2="494"/>
+                        <line class="err" x1="1336" y1="482" x2="1336" y2="506"/>
+                        <line class="err" x1="1399" y1="482" x2="1399" y2="506"/>
+                        <text class="t-value" x="1411" y="506">21.5</text>
+                        <line class="axis" x1="1290" y1="70" x2="1290" y2="532"/>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 31: AGAINST HUMAN EXPERTS
+                 Paper Table 2 and the cost section.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Against human experts">
+                <div>
+                    <p class="legend"><span class="dot"></span>Agentomics, best of 3 <span class="range-key"></span>worst to best of 3 <span class="diamond"></span>human state of the art</p>
+                    <svg class="diagram" width="1760" height="854" viewBox="0 0 1760 854" role="img"
+                         aria-label="For each of 20 datasets, the best of three Agentomics runs against the best published human model. Agentomics is better on 6 of 6 protein engineering datasets, 3 of 5 regulatory genomics datasets with one tie, and 2 of 9 drug discovery datasets.">
+                        <text class="t-label" x="0" y="34">protein engineering</text>
+                        <text class="t-label accent-text" x="820" y="34" text-anchor="end">6 / 6</text>
+                        <text class="t-small" x="300" y="94" text-anchor="end">SPIKE-SARS2</text>
+                        <text class="t-small muted" x="316" y="94">ρ</text>
+                        <line class="track" x1="440" y1="83" x2="820" y2="83"/>
+                        <line class="range" x1="462" y1="83" x2="789" y2="83"/>
+                        <rect class="human" x="689" y="72" width="22" height="22" transform="rotate(45 700 83)"/>
+                        <circle class="best-dot" cx="789" cy="83" r="14"/>
+                        <path class="win" d="M844 82 L851 90 L865 74"/>
+                        <text class="t-small" x="300" y="154" text-anchor="end">SPA-STAAU</text>
+                        <text class="t-small muted" x="316" y="154">ρ</text>
+                        <line class="track" x1="440" y1="143" x2="820" y2="143"/>
+                        <line class="range" x1="623" y1="143" x2="813" y2="143"/>
+                        <rect class="human" x="712" y="132" width="22" height="22" transform="rotate(45 723 143)"/>
+                        <circle class="best-dot" cx="813" cy="143" r="14"/>
+                        <path class="win" d="M844 142 L851 150 L865 134"/>
+                        <text class="t-small" x="300" y="214" text-anchor="end">PSAE-PICP2</text>
+                        <text class="t-small muted" x="316" y="214">ρ</text>
+                        <line class="track" x1="440" y1="203" x2="820" y2="203"/>
+                        <line class="range" x1="720" y1="203" x2="798" y2="203"/>
+                        <rect class="human" x="736" y="192" width="22" height="22" transform="rotate(45 747 203)"/>
+                        <circle class="best-dot" cx="798" cy="203" r="14"/>
+                        <path class="win" d="M844 202 L851 210 L865 194"/>
+                        <text class="t-small" x="300" y="274" text-anchor="end">CBX4-HUMAN</text>
+                        <text class="t-small muted" x="316" y="274">ρ</text>
+                        <line class="track" x1="440" y1="263" x2="820" y2="263"/>
+                        <line class="range" x1="667" y1="263" x2="811" y2="263"/>
+                        <rect class="human" x="737" y="252" width="22" height="22" transform="rotate(45 748 263)"/>
+                        <circle class="best-dot" cx="811" cy="263" r="14"/>
+                        <path class="win" d="M844 262 L851 270 L865 254"/>
+                        <text class="t-small" x="300" y="334" text-anchor="end">Q8EG35-SHEON</text>
+                        <text class="t-small muted" x="316" y="334">ρ</text>
+                        <line class="track" x1="440" y1="323" x2="820" y2="323"/>
+                        <line class="range" x1="770" y1="323" x2="796" y2="323"/>
+                        <rect class="human" x="702" y="312" width="22" height="22" transform="rotate(45 713 323)"/>
+                        <circle class="best-dot" cx="796" cy="323" r="14"/>
+                        <path class="win" d="M844 322 L851 330 L865 314"/>
+                        <text class="t-small" x="300" y="394" text-anchor="end">CSN4-MOUSE</text>
+                        <text class="t-small muted" x="316" y="394">ρ</text>
+                        <line class="track" x1="440" y1="383" x2="820" y2="383"/>
+                        <line class="range" x1="772" y1="383" x2="810" y2="383"/>
+                        <rect class="human" x="764" y="372" width="22" height="22" transform="rotate(45 775 383)"/>
+                        <circle class="best-dot" cx="810" cy="383" r="14"/>
+                        <path class="win" d="M844 382 L851 390 L865 374"/>
+                        <text class="t-label" x="0" y="478">regulatory genomics</text>
+                        <text class="t-label accent-text" x="820" y="478" text-anchor="end">3 / 5 + 1 tie</text>
+                        <text class="t-small" x="300" y="538" text-anchor="end">enhancers Cohn</text>
+                        <text class="t-small muted" x="316" y="538">ACC</text>
+                        <line class="track" x1="440" y1="527" x2="820" y2="527"/>
+                        <line class="range" x1="696" y1="527" x2="706" y2="527"/>
+                        <rect class="human" x="689" y="516" width="22" height="22" transform="rotate(45 700 527)"/>
+                        <circle class="best-dot" cx="706" cy="527" r="14"/>
+                        <path class="win" d="M844 526 L851 534 L865 518"/>
+                        <text class="t-small" x="300" y="598" text-anchor="end">enhancers Ensembl</text>
+                        <text class="t-small muted" x="316" y="598">ACC</text>
+                        <line class="track" x1="440" y1="587" x2="820" y2="587"/>
+                        <line class="range" x1="763" y1="587" x2="780" y2="587"/>
+                        <rect class="human" x="777" y="576" width="22" height="22" transform="rotate(45 788 587)"/>
+                        <circle class="best-dot" cx="780" cy="587" r="14"/>
+                        <text class="t-small" x="300" y="658" text-anchor="end">open chromatin</text>
+                        <text class="t-small muted" x="316" y="658">ACC</text>
+                        <line class="track" x1="440" y1="647" x2="820" y2="647"/>
+                        <line class="range" x1="703" y1="647" x2="737" y2="647"/>
+                        <rect class="human" x="726" y="636" width="22" height="22" transform="rotate(45 737 647)"/>
+                        <circle class="best-dot" cx="737" cy="647" r="14"/>
+                        <text class="t-label accent-text" x="854" y="658" text-anchor="middle">=</text>
+                        <text class="t-small" x="300" y="718" text-anchor="end">Drosophila enh.</text>
+                        <text class="t-small muted" x="316" y="718">ACC</text>
+                        <line class="track" x1="440" y1="707" x2="820" y2="707"/>
+                        <line class="range" x1="726" y1="707" x2="743" y2="707"/>
+                        <rect class="human" x="660" y="696" width="22" height="22" transform="rotate(45 671 707)"/>
+                        <circle class="best-dot" cx="743" cy="707" r="14"/>
+                        <path class="win" d="M844 706 L851 714 L865 698"/>
+                        <text class="t-small" x="300" y="778" text-anchor="end">AGO2 CLASH</text>
+                        <text class="t-small muted" x="316" y="778">AUPRC</text>
+                        <line class="track" x1="440" y1="767" x2="820" y2="767"/>
+                        <line class="range" x1="713" y1="767" x2="763" y2="767"/>
+                        <rect class="human" x="742" y="756" width="22" height="22" transform="rotate(45 754 767)"/>
+                        <circle class="best-dot" cx="763" cy="767" r="14"/>
+                        <path class="win" d="M844 766 L851 774 L865 758"/>
+                        <line class="axis" x1="440" y1="800" x2="820" y2="800"/>
+                        <text class="t-small muted" x="440" y="844" text-anchor="middle">0.2</text>
+                        <text class="t-small muted" x="535" y="844" text-anchor="middle">0.4</text>
+                        <text class="t-small muted" x="630" y="844" text-anchor="middle">0.6</text>
+                        <text class="t-small muted" x="725" y="844" text-anchor="middle">0.8</text>
+                        <text class="t-small muted" x="820" y="844" text-anchor="middle">1.0</text>
+                        <text class="t-label" x="870" y="34">drug discovery</text>
+                        <text class="t-label accent-text" x="1690" y="34" text-anchor="end">2 / 9</text>
+                        <text class="t-small" x="1170" y="94" text-anchor="end">EGFR inhibitors</text>
+                        <text class="t-small muted" x="1186" y="94">AUPRC</text>
+                        <line class="track" x1="1310" y1="83" x2="1690" y2="83"/>
+                        <line class="range" x1="1544" y1="83" x2="1572" y2="83"/>
+                        <rect class="human" x="1615" y="72" width="22" height="22" transform="rotate(45 1626 83)"/>
+                        <circle class="best-dot" cx="1572" cy="83" r="14"/>
+                        <text class="t-small" x="1170" y="154" text-anchor="end">liver clearance</text>
+                        <text class="t-small muted" x="1186" y="154">r</text>
+                        <line class="track" x1="1310" y1="143" x2="1690" y2="143"/>
+                        <line class="range" x1="1538" y1="143" x2="1546" y2="143"/>
+                        <rect class="human" x="1574" y="132" width="22" height="22" transform="rotate(45 1585 143)"/>
+                        <circle class="best-dot" cx="1546" cy="143" r="14"/>
+                        <text class="t-small" x="1170" y="214" text-anchor="end">plasma binding</text>
+                        <text class="t-small muted" x="1186" y="214">r</text>
+                        <line class="track" x1="1310" y1="203" x2="1690" y2="203"/>
+                        <line class="range" x1="1552" y1="203" x2="1602" y2="203"/>
+                        <rect class="human" x="1626" y="192" width="22" height="22" transform="rotate(45 1637 203)"/>
+                        <circle class="best-dot" cx="1602" cy="203" r="14"/>
+                        <text class="t-small" x="1170" y="274" text-anchor="end">solubility</text>
+                        <text class="t-small muted" x="1186" y="274">r</text>
+                        <line class="track" x1="1310" y1="263" x2="1690" y2="263"/>
+                        <line class="range" x1="1500" y1="263" x2="1513" y2="263"/>
+                        <rect class="human" x="1570" y="252" width="22" height="22" transform="rotate(45 1581 263)"/>
+                        <circle class="best-dot" cx="1513" cy="263" r="14"/>
+                        <text class="t-small" x="1170" y="334" text-anchor="end">CYP2D6 substrate</text>
+                        <text class="t-small muted" x="1186" y="334">AUPRC</text>
+                        <line class="track" x1="1310" y1="323" x2="1690" y2="323"/>
+                        <line class="range" x1="1526" y1="323" x2="1543" y2="323"/>
+                        <rect class="human" x="1548" y="312" width="22" height="22" transform="rotate(45 1559 323)"/>
+                        <circle class="best-dot" cx="1543" cy="323" r="14"/>
+                        <text class="t-small" x="1170" y="394" text-anchor="end">lipophilicity</text>
+                        <text class="t-small muted" x="1186" y="394">MAE ↓</text>
+                        <line class="track" x1="1310" y1="383" x2="1690" y2="383"/>
+                        <line class="range" x1="1475" y1="383" x2="1460" y2="383"/>
+                        <rect class="human" x="1390" y="372" width="22" height="22" transform="rotate(45 1401 383)"/>
+                        <circle class="best-dot" cx="1460" cy="383" r="14"/>
+                        <text class="t-small" x="1170" y="454" text-anchor="end">hERG blockers</text>
+                        <text class="t-small muted" x="1186" y="454">AUROC</text>
+                        <line class="track" x1="1310" y1="443" x2="1690" y2="443"/>
+                        <line class="range" x1="1606" y1="443" x2="1639" y2="443"/>
+                        <rect class="human" x="1627" y="432" width="22" height="22" transform="rotate(45 1638 443)"/>
+                        <circle class="best-dot" cx="1639" cy="443" r="14"/>
+                        <path class="win" d="M1714 442 L1721 450 L1735 434"/>
+                        <text class="t-small" x="1170" y="514" text-anchor="end">BBB penetration</text>
+                        <text class="t-small muted" x="1186" y="514">AUROC</text>
+                        <line class="track" x1="1310" y1="503" x2="1690" y2="503"/>
+                        <line class="range" x1="1625" y1="503" x2="1639" y2="503"/>
+                        <rect class="human" x="1647" y="492" width="22" height="22" transform="rotate(45 1658 503)"/>
+                        <circle class="best-dot" cx="1639" cy="503" r="14"/>
+                        <text class="t-small" x="1170" y="574" text-anchor="end">Caco-2</text>
+                        <text class="t-small muted" x="1186" y="574">MAE ↓</text>
+                        <line class="track" x1="1310" y1="563" x2="1690" y2="563"/>
+                        <line class="range" x1="1390" y1="563" x2="1347" y2="563"/>
+                        <rect class="human" x="1338" y="552" width="22" height="22" transform="rotate(45 1349 563)"/>
+                        <circle class="best-dot" cx="1347" cy="563" r="14"/>
+                        <path class="win" d="M1714 562 L1721 570 L1735 554"/>
+                        <line class="axis" x1="1310" y1="596" x2="1690" y2="596"/>
+                        <text class="t-small muted" x="1310" y="640" text-anchor="middle">0.2</text>
+                        <text class="t-small muted" x="1405" y="640" text-anchor="middle">0.4</text>
+                        <text class="t-small muted" x="1500" y="640" text-anchor="middle">0.6</text>
+                        <text class="t-small muted" x="1595" y="640" text-anchor="middle">0.8</text>
+                        <text class="t-small muted" x="1690" y="640" text-anchor="middle">1.0</text>
+                        <text class="t-small muted" x="1724" y="720" text-anchor="end">ρ: Spearman, r: Pearson, MAE: lower is better</text>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 32: WAYS TO USE AGENTOMICS
+                 ========================================= -->
+            <section class="slide talk" aria-label="Ways to use Agentomics">
+                <h1>Ways to use Agentomics</h1>
+                <div class="use-cards">
+                    <article class="use-card">
+                        <h2>Desktop app</h2>
+                        <p>Start runs and follow them live.</p>
+                        <p class="small">What we used today</p>
+                    </article>
+                    <article class="use-card">
+                        <h2>Command line</h2>
+<pre>pip install agentomics
+agentomics-run</pre>
+                        <p class="small">For servers and scripted runs</p>
+                    </article>
+                    <article class="use-card">
+                        <h2>Agent skill</h2>
+                        <p>A coding agent such as Claude Code or Codex follows the Agentomics loop.</p>
+                        <p class="small">Part 3</p>
+                    </article>
+                </div>
+                <p class="big-link">github.com/BioGeMT/agentomics-ml</p>
             </section>
 
         </main>
