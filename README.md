@@ -6,6 +6,7 @@ Slides, setup instructions and hands-on notebooks for the workshop. Please insta
 | --- | --- | --- |
 | [Setup](#setup) | Install Docker and the Agentomics app, and download its Docker image | [Instructions](#setup) |
 | [Hands-on 1](notebooks/hands_on_first_agent.ipynb) | Build your first agent: LLM, context, tools, tool calls and the agent loop | [Colab](https://colab.research.google.com/github/dimostzim/norway-workshop/blob/main/notebooks/hands_on_first_agent.ipynb) |
+| [Agentomics skills](skills/) | Agent skills that follow the Agentomics loop, used in the Part 3 demo | [Install](skills/README.md) |
 | [Slides](slides.html) | All workshop slides | Download the file and open it in a browser |
 
 ## Setup
