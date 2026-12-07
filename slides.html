@@ -1641,6 +1641,12 @@
             align-items: center;
         }
 
+        .agents-md h2 {
+            font-size: var(--size-body);
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+
         .skill-files {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1742,6 +1748,25 @@
 
         .talk pre.example {
             margin-bottom: 28px;
+        }
+
+        /* --- Skills within skills, tree-opera and duo --- */
+        .diagram .t-code {
+            font-family: var(--font-mono);
+            font-size: var(--size-small);
+            font-weight: 500;
+            fill: var(--accent);
+        }
+
+        .skill-example .diagram + .points {
+            margin-top: 40px;
+        }
+
+        .diagram .group {
+            fill: none;
+            stroke: var(--muted);
+            stroke-width: 2;
+            stroke-dasharray: 10 8;
         }
 
         /* ===========================================
@@ -2980,24 +3005,44 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 29: SECTION SPLASH, PART 3
+                 SLIDE 29: BREAK
+                 ========================================= -->
+            <section class="slide break-slide" aria-label="Break, 15 minutes">
+                <div>
+                    <h1>Break</h1>
+                    <p class="break-time">15 minutes</p>
+                </div>
+                <svg class="break-cup" width="560" height="560" viewBox="0 0 400 400" aria-hidden="true">
+                    <g>
+                        <path class="steam" d="M 140 140 C 118 112, 162 92, 140 60"/>
+                        <path class="steam" d="M 190 140 C 168 112, 212 92, 190 60"/>
+                        <path class="steam" d="M 240 140 C 218 112, 262 92, 240 60"/>
+                    </g>
+                    <path class="outline" d="M 292 196 C 362 196, 362 284, 284 284"/>
+                    <path class="cup" d="M 80 168 L 304 168 L 284 300 Q 280 322 256 322 L 128 322 Q 104 322 100 300 Z"/>
+                    <path class="outline" d="M 50 350 L 334 350"/>
+                </svg>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 30: SECTION SPLASH, PART 3
                  Part 3 follows Panagiotis Alexiou's AI Engineering lecture (BioIT, University of Malta).
                  ========================================= -->
-            <section class="slide splash" aria-label="Agents for machine learning">
+            <section class="slide splash" aria-label="How to use coding agents">
                 <p class="part-label">Part 3</p>
-                <h1>Agents for machine learning</h1>
+                <h1>How to use coding agents</h1>
                 <div class="rule"></div>
             </section>
 
             <!-- =========================================
-                 SLIDE 30: CHATBOT AND CODING HARNESS
+                 SLIDE 31: AI-ASSISTED CODING
                  Lecture slide 2.
                  ========================================= -->
-            <section class="slide talk" aria-label="Chatbot and coding harness">
-                <h1>Chatbot and coding harness</h1>
+            <section class="slide talk" aria-label="AI-assisted coding">
+                <h1>AI-assisted coding</h1>
                 <div class="two-cards">
                     <article class="task-card">
-                        <h2>Chatbot: you carry the context</h2>
+                        <h2>Chatbot</h2>
                         <div class="vflow">
                             <div class="box quiet">Ask for Python code</div>
                             <span class="arrow down"></span>
@@ -3007,7 +3052,7 @@ agentomics-run</pre>
                         </div>
                     </article>
                     <article class="task-card">
-                        <h2>Coding harness: tools carry it</h2>
+                        <h2>Coding harness</h2>
                         <div class="vflow">
                             <div class="box quiet">State the goal</div>
                             <span class="arrow down"></span>
@@ -3017,16 +3062,14 @@ agentomics-run</pre>
                         </div>
                     </article>
                 </div>
-                <p class="lead">You still choose the scientific question and judge the result.</p>
             </section>
 
             <!-- =========================================
-                 SLIDE 31: MODEL, HARNESS AND INTERFACE
+                 SLIDE 32: MODEL, HARNESS AND INTERFACE
                  Lecture slides 23 and 24.
                  ========================================= -->
             <section class="slide talk" aria-label="Model, harness and interface">
                 <h1>Model, harness and interface</h1>
-                <p class="lead">A harness is the software around the model. It manages the conversation, runs the permitted tool calls and returns their results.</p>
                 <div class="layers">
                     <div class="layer interface"><b>Interface</b><span>Terminal, editor or T3 Code: where you talk to the agent and review its work</span></div>
                     <div class="layer harness"><b>Harness</b><span>Claude Code, Codex: runs the session, supplies the tools, enforces permissions</span></div>
@@ -3035,11 +3078,11 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 32: AGENTS.MD
-                 Example file for an ML project.
+                 SLIDE 33: PROJECT-SPECIFIC INSTRUCTIONS
+                 Example AGENTS.md for an ML project.
                  ========================================= -->
-            <section class="slide talk" aria-label="AGENTS.md">
-                <h1>AGENTS.md: project instructions</h1>
+            <section class="slide talk" aria-label="Project-specific instructions">
+                <h1>Project-specific instructions</h1>
                 <div class="agents-md">
 <pre># AGENTS.md
 ## Data
@@ -3052,17 +3095,19 @@ agentomics-run</pre>
 - Split by miRNA family.
 - Metrics come from evaluate.py.
 - Ask before changing the evaluation.</pre>
-                    <ul class="points">
-                        <li>The harness puts this file into the context at the start of every session.</li>
-                        <li>Codex reads AGENTS.md, Claude Code reads CLAUDE.md.</li>
-                        <li>Write what the agent cannot find out by itself: rules, paths, how to check the work.</li>
-                        <li>Keep it short: every line takes context in every session.</li>
-                    </ul>
+                    <div>
+                        <h2>AGENTS.md</h2>
+                        <ul class="points">
+                            <li>The harness puts this file into the context at the start of every session.</li>
+                            <li>Write what the agent cannot find out by itself: rules, paths, how to check the work.</li>
+                            <li>Keep it short: every line takes context in every session.</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 33: SKILLS
+                 SLIDE 34: SKILLS
                  Lecture slides 17 and 20.
                  ========================================= -->
             <section class="slide talk" aria-label="Skills">
@@ -3128,7 +3173,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 34: ANATOMY OF A SKILL
+                 SLIDE 35: ANATOMY OF A SKILL
                  Start of the coding skill's SKILL.md; the folder on the right is an illustrative example.
                  ========================================= -->
             <section class="slide talk" aria-label="Anatomy of a skill">
@@ -3163,7 +3208,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 35: SUBAGENTS
+                 SLIDE 36: SUBAGENTS
                  Lecture slides 13 and 15.
                  ========================================= -->
             <section class="slide talk" aria-label="Subagents">
@@ -3201,12 +3246,126 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 36: A SIMPLE WORKFLOW CHAIN
+                 SLIDE 37: STANDALONE SKILLS
+                 frontend-slides is by Zara Zhang (MIT licence).
+                 ========================================= -->
+            <section class="slide talk" aria-label="Standalone skills">
+                <h1>Standalone skills</h1>
+                <div class="skill-cards">
+                    <article class="our-skill"><code>scientific-writing</code><p>Papers, theses and slides in our direct scientific style</p></article>
+                    <article class="our-skill"><code>frontend-slides</code><p>HTML slide decks. This deck was made with it.</p><p class="small">by Zara Zhang</p></article>
+                    <article class="our-skill"><code>frontend-design</code><p>Distinctive visual design for web pages and apps, not templated defaults</p><p class="small">by Anthropic</p></article>
+                    <article class="our-skill"><code>council</code><p>Three models from different providers review the same work in parallel</p></article>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 38: SKILL SCIENTIFIC-WRITING
+                 Quotes from the scientific-writing SKILL.md; the folder lists its real references.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Skill: scientific-writing">
+                <h1><code class="skill-name">scientific-writing</code></h1>
+                <p class="lead">Writes and edits what people read, in our direct scientific style.</p>
+                <div class="skill-example">
+                    <div>
+                        <p class="part-label">From its SKILL.md</p>
+                        <blockquote class="quote">Preserve numbers, units, denominators, uncertainty, citations, conditions and adverse results.</blockquote>
+                        <blockquote class="quote">Remove AI tells in every document type: em dashes in prose, `not X but Y` contrasts, coined hyphenated labels, slogan or question headings, …</blockquote>
+                    </div>
+                    <div>
+                        <p class="part-label">Its references, read when needed</p>
+                        <pre class="example">references/
+├── style-rules.md
+├── section-patterns.md
+├── checklists.md
+├── paper-style.md
+└── thesis-examples.md</pre>
+                        <ul class="points">
+                        <li>Rules and examples come from our own papers and thesis.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 39: SKILL FRONTEND-SLIDES
+                 Quotes from the frontend-slides SKILL.md (Zara Zhang, MIT licence).
+                 ========================================= -->
+            <section class="slide talk" aria-label="Skill: frontend-slides">
+                <h1><code class="skill-name">frontend-slides</code></h1>
+                <p class="lead">Builds HTML slide decks. This deck was made with it.</p>
+                <div class="skill-example">
+                    <div>
+                        <p class="part-label">From its SKILL.md</p>
+                        <blockquote class="quote">Generate visual previews, not abstract choices.</blockquote>
+                        <blockquote class="quote">Every deck uses a 1920×1080 slide canvas scaled as a whole to the viewport. Slides must stay 16:9 on every screen, including phones.</blockquote>
+                    </div>
+                    <div>
+                        <ul class="points">
+                        <li>Three style previews to choose from</li>
+                        <li>One HTML file, exported to PDF when needed</li>
+                        <li>Written by Zara Zhang</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 40: SKILL FRONTEND-DESIGN
+                 Quotes from the frontend-design SKILL.md (Anthropic, plugin frontend-design@claude-plugins-official 1.1.1).
+                 ========================================= -->
+            <section class="slide talk" aria-label="Skill: frontend-design">
+                <h1><code class="skill-name">frontend-design</code></h1>
+                <p class="lead">Anthropic's skill for distinctive visual design of web pages and apps.</p>
+                <div class="skill-example">
+                    <div>
+                        <p class="part-label">From its SKILL.md</p>
+                        <blockquote class="quote">Typography carries the personality of the page.</blockquote>
+                        <blockquote class="quote">Spend your boldness in one place.</blockquote>
+                        <blockquote class="quote">Critique your own work as you build, taking screenshots to review if your environment supports it</blockquote>
+                    </div>
+                    <div>
+                        <ul class="points">
+                        <li>A design plan first: colours, type and layout, checked against the brief</li>
+                        <li>Lists the traits of AI-generated design, so it can avoid them</li>
+                        <li>Written by Anthropic</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 41: SKILL COUNCIL
+                 Quotes and score table format from the council SKILL.md.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Skill: council">
+                <h1><code class="skill-name">council</code></h1>
+                <p class="lead">Three models from different providers review the same work.</p>
+                <div class="skill-example">
+                    <div>
+                        <p class="part-label">From its SKILL.md</p>
+                        <blockquote class="quote">Use one strong model from each of three different providers, at high reasoning effort.</blockquote>
+                        <blockquote class="quote">If you cannot reach three providers, or a named member is unavailable, report it instead of substituting.</blockquote>
+                    </div>
+                    <div>
+                        <p class="part-label">Code review scores (example)</p>
+                        <pre class="example">Delegate      Round 1   Round 2
+Claude Opus     7/10      9/10
+GPT Sol         8/10     10/10
+Gemini Pro      7/10      9/10</pre>
+                        <ul class="points">
+                        <li>Read-only, and in parallel</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 42: A SIMPLE WORKFLOW CHAIN
                  Matt Pocock's skills.
                  ========================================= -->
             <section class="slide talk" aria-label="A simple workflow chain">
                 <h1>A simple workflow chain</h1>
-                <p class="lead">Matt Pocock's skills take an idea to working code in four steps.</p>
                 <div class="chain-cards">
                     <article class="chain-card"><span class="num">1</span><code>grill-me</code><span>Interviews you until the goal and the choices are clear</span></article>
                     <span class="arrow"></span>
@@ -3219,7 +3378,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 37: SKILL GRILL-ME
+                 SLIDE 43: SKILL GRILL-ME
                  Quotes from mattpocock/skills, skills/productivity/grilling/SKILL.md; the round is an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: grill-me">
@@ -3248,7 +3407,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 38: SKILL TO-SPEC
+                 SLIDE 44: SKILL TO-SPEC
                  Quote and template headings from mattpocock/skills, skills/engineering/to-spec/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-spec">
@@ -3276,12 +3435,12 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 39: SKILL TO-TICKETS
+                 SLIDE 45: SKILL TO-TICKETS
                  Quotes from mattpocock/skills, skills/engineering/to-tickets/SKILL.md; the tickets are an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-tickets">
                 <h1><code class="skill-name">to-tickets</code></h1>
-                <p class="lead">Step 3: splits the spec into small tickets that each work on their own.</p>
+                <p class="lead">Step 3: splits the spec into small tickets that can be independently developed.</p>
                 <div class="skill-example">
                     <div>
                         <p class="part-label">From its SKILL.md</p>
@@ -3302,7 +3461,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 40: SKILL IMPLEMENT
+                 SLIDE 46: SKILL IMPLEMENT
                  Quotes from mattpocock/skills, skills/engineering/implement/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: implement">
@@ -3319,129 +3478,213 @@ Q2  Metric: accuracy or AUROC?
                         <ul class="points">
                         <li>Tests first, where the spec said to test.</li>
                         <li>A commit for the work, and the review fixes on top.</li>
-                        <li>A skill can call other skills: here tdd and code-review.</li>
+                        <li>A skill can call other skills, e.g. <code>code-review</code>.</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 41: SOME OF OUR SKILLS
-                 frontend-slides is by Zara Zhang (MIT licence).
+                 SLIDE 47: SKILLS WITHIN SKILLS
+                 Which skill loads which, from the SKILL.md files in personal-agent-skills.
                  ========================================= -->
-            <section class="slide talk" aria-label="Some of our skills">
-                <h1>Some of our skills</h1>
-                <div class="skill-cards">
-                    <article class="our-skill"><code>scientific-writing</code><p>Papers, theses and slides in our direct scientific style</p></article>
-                    <article class="our-skill"><code>frontend-slides</code><p>HTML slide decks. This deck was made with it.</p><p class="small">by Zara Zhang</p></article>
-                    <article class="our-skill"><code>benchmark-fairness</code><p>The same data, splits and evaluation for every method, and a leakage check before any result</p></article>
-                    <article class="our-skill"><code>council</code><p>Three models from different providers review the same work in parallel</p></article>
-                </div>
+            <section class="slide talk" aria-label="Skills within skills">
+                <h1>Skills within skills</h1>
+                <p class="lead full-width">A skill can load other skills, so one request can run all of these.</p>
+                <svg class="diagram" width="1760" height="650" viewBox="0 0 1760 650" role="img"
+                     aria-label="flow loads grill, which loads scientific-writing, then to-spec. From to-spec, either to-tickets and then, per ticket, implement or duo, both loading coding and code-review; or tree-opera, which skips the tickets. Both paths end at code-review.">
+                    <defs>
+                        <marker id="arrowhead-nested" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                        </marker>
+                    </defs>
+                    <!-- flow holds everything -->
+                    <rect class="node current" x="2" y="2" width="1756" height="646" rx="18"/>
+                    <text class="t-code" x="36" y="52">flow</text>
+
+                    <!-- grill, then to-spec -->
+                    <rect class="node" x="36" y="76" width="444" height="160" rx="14"/>
+                    <text class="t-code" x="60" y="124">grill</text>
+                    <rect class="node tool" x="58" y="146" width="400" height="66" rx="10"/>
+                    <text class="t-code" x="258" y="191" text-anchor="middle">scientific-writing</text>
+                    <line class="edge" x1="480" y1="156" x2="540" y2="156" marker-end="url(#arrowhead-nested)"/>
+
+                    <!-- to-spec is where the two paths split -->
+                    <polygon class="node" points="690,71 830,156 690,241 550,156"/>
+                    <text class="t-code" x="690" y="168" text-anchor="middle">to-spec</text>
+
+                    <!-- Path 1: tickets, each built with implement or duo -->
+                    <line class="edge" x1="690" y1="241" x2="690" y2="300" marker-end="url(#arrowhead-nested)"/>
+                    <rect class="node" x="560" y="308" width="260" height="130" rx="14"/>
+                    <text class="t-code" x="690" y="385" text-anchor="middle">to-tickets</text>
+                    <line class="edge" x1="820" y1="373" x2="872" y2="373" marker-end="url(#arrowhead-nested)"/>
+
+                    <rect class="group" x="880" y="262" width="500" height="376" rx="14"/>
+                    <text class="t-small muted" x="900" y="302">per ticket, one of</text>
+
+                    <rect class="node" x="900" y="320" width="460" height="132" rx="14"/>
+                    <text class="t-code" x="926" y="362">implement</text>
+                    <rect class="node tool" x="926" y="376" width="150" height="62" rx="10"/>
+                    <text class="t-code" x="1001" y="419" text-anchor="middle">coding</text>
+                    <rect class="node tool" x="1092" y="376" width="250" height="62" rx="10"/>
+                    <text class="t-code" x="1217" y="419" text-anchor="middle">code-review</text>
+
+                    <text class="t-small muted" x="1130" y="484" text-anchor="middle">or</text>
+
+                    <rect class="node" x="900" y="496" width="460" height="132" rx="14"/>
+                    <text class="t-code" x="926" y="538">duo</text>
+                    <rect class="node tool" x="926" y="552" width="150" height="62" rx="10"/>
+                    <text class="t-code" x="1001" y="595" text-anchor="middle">coding</text>
+                    <rect class="node tool" x="1092" y="552" width="250" height="62" rx="10"/>
+                    <text class="t-code" x="1217" y="595" text-anchor="middle">code-review</text>
+
+                    <!-- Path 2: tree-opera builds the whole spec -->
+                    <line class="edge" x1="830" y1="156" x2="912" y2="156" marker-end="url(#arrowhead-nested)"/>
+                    <rect class="node" x="920" y="76" width="320" height="160" rx="14"/>
+                    <text class="t-code" x="1080" y="144" text-anchor="middle">tree-opera</text>
+                    <text class="t-small muted" x="1080" y="194" text-anchor="middle">skips the tickets</text>
+
+                    <!-- Both paths end at code-review -->
+                    <path class="loop-edge" d="M 1240 156 H 1579 V 322" marker-end="url(#arrowhead-nested)"/>
+                    <line class="edge" x1="1380" y1="410" x2="1428" y2="410" marker-end="url(#arrowhead-nested)"/>
+                    <rect class="node" x="1436" y="330" width="286" height="160" rx="14"/>
+                    <text class="t-code" x="1579" y="398" text-anchor="middle">code-review</text>
+                    <text class="t-small muted" x="1579" y="446" text-anchor="middle">the whole change</text>
+                </svg>
             </section>
 
             <!-- =========================================
-                 SLIDE 42: SKILL SCIENTIFIC-WRITING
-                 Quotes from the scientific-writing SKILL.md; the folder lists its real references.
+                 SLIDE 48: SKILL TREE-OPERA
+                 From the tree-opera SKILL.md (personal-agent-skills). Runs in T3 Code.
                  ========================================= -->
-            <section class="slide talk" aria-label="Skill: scientific-writing">
-                <h1><code class="skill-name">scientific-writing</code></h1>
-                <p class="lead">Writes and edits what people read, in our direct scientific style.</p>
+            <section class="slide talk" aria-label="Skill: tree-opera">
+                <h1><code class="skill-name">tree-opera</code></h1>
+                <p class="lead full-width">Parts are built in parallel, and every reviewer model checks every part.</p>
+                <svg class="diagram" width="1760" height="530" viewBox="0 0 1760 530" role="img"
+                     aria-label="Your thread gives the task to an orchestrator, which plans the parts. One builder per part writes it, in parallel. Every reviewer model reviews every part, and fixes go back to the builders for at most two rounds. A whole-change review follows, and one report goes back to your thread.">
+                    <defs>
+                        <marker id="arrowhead-opera" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                        </marker>
+                    </defs>
+                    <rect class="node" x="2" y="110" width="240" height="140" rx="14"/>
+                    <text class="t-label" x="122" y="192" text-anchor="middle">Your thread</text>
+                    <line class="edge" x1="242" y1="180" x2="322" y2="180" marker-end="url(#arrowhead-opera)"/>
+
+                    <rect class="node model" x="330" y="100" width="300" height="160" rx="14"/>
+                    <text class="t-label on-accent" x="480" y="170" text-anchor="middle">Orchestrator</text>
+                    <text class="t-small on-accent" x="480" y="218" text-anchor="middle">plans the parts</text>
+                    <line class="edge" x1="630" y1="180" x2="752" y2="52" marker-end="url(#arrowhead-opera)"/>
+                    <line class="edge" x1="630" y1="180" x2="752" y2="180" marker-end="url(#arrowhead-opera)"/>
+                    <line class="edge" x1="630" y1="180" x2="752" y2="308" marker-end="url(#arrowhead-opera)"/>
+
+                    <rect class="node current" x="760" y="2" width="280" height="100" rx="14"/>
+                    <text class="t-label" x="900" y="44" text-anchor="middle">Builder</text>
+                    <text class="t-small muted" x="900" y="86" text-anchor="middle">part 1</text>
+                    <rect class="node current" x="760" y="130" width="280" height="100" rx="14"/>
+                    <text class="t-label" x="900" y="172" text-anchor="middle">Builder</text>
+                    <text class="t-small muted" x="900" y="214" text-anchor="middle">part 2</text>
+                    <rect class="node current" x="760" y="258" width="280" height="100" rx="14"/>
+                    <text class="t-label" x="900" y="300" text-anchor="middle">Builder</text>
+                    <text class="t-small muted" x="900" y="342" text-anchor="middle">part 3</text>
+
+                    <line class="edge" x1="1040" y1="52" x2="1132" y2="52" marker-end="url(#arrowhead-opera)"/>
+                    <line class="edge" x1="1040" y1="180" x2="1132" y2="180" marker-end="url(#arrowhead-opera)"/>
+                    <line class="edge" x1="1040" y1="308" x2="1132" y2="308" marker-end="url(#arrowhead-opera)"/>
+
+                    <rect class="node" x="1140" y="2" width="280" height="100" rx="14"/>
+                    <text class="t-label" x="1280" y="44" text-anchor="middle">Reviewers</text>
+                    <text class="t-small muted" x="1280" y="86" text-anchor="middle">every model</text>
+                    <rect class="node" x="1140" y="130" width="280" height="100" rx="14"/>
+                    <text class="t-label" x="1280" y="172" text-anchor="middle">Reviewers</text>
+                    <text class="t-small muted" x="1280" y="214" text-anchor="middle">every model</text>
+                    <rect class="node" x="1140" y="258" width="280" height="100" rx="14"/>
+                    <text class="t-label" x="1280" y="300" text-anchor="middle">Reviewers</text>
+                    <text class="t-small muted" x="1280" y="342" text-anchor="middle">every model</text>
+
+                    <line class="edge" x1="1420" y1="52" x2="1494" y2="170" marker-end="url(#arrowhead-opera)"/>
+                    <line class="edge" x1="1420" y1="180" x2="1492" y2="180" marker-end="url(#arrowhead-opera)"/>
+                    <line class="edge" x1="1420" y1="308" x2="1494" y2="190" marker-end="url(#arrowhead-opera)"/>
+
+                    <rect class="node" x="1500" y="100" width="258" height="160" rx="14"/>
+                    <text class="t-label" x="1629" y="172" text-anchor="middle">Whole-change</text>
+                    <text class="t-label" x="1629" y="214" text-anchor="middle">review</text>
+
+                    <!-- Fixes go back to the builders -->
+                    <path class="retry" d="M 1280 362 C 1240 440, 940 440, 902 368" marker-end="url(#arrowhead-opera)"/>
+                    <text class="t-small muted" x="1090" y="466" text-anchor="middle">fixes, at most 2 rounds</text>
+
+                    <!-- One report back to your thread -->
+                    <path class="loop-edge" d="M 1629 260 V 510 H 122 V 260" marker-end="url(#arrowhead-opera)"/>
+                    <text class="t-small" x="480" y="494" text-anchor="middle">one report</text>
+                </svg>
+                <ul class="points">
+                    <li>Parts never share a file, so the builders can work at the same time.</li>
+                    <li>Runs in T3 Code: your thread stays free while the agents work.</li>
+                </ul>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 49: SKILL DUO
+                 From the duo SKILL.md (personal-agent-skills); the report is an illustration. Runs in T3 Code.
+                 ========================================= -->
+            <section class="slide talk" aria-label="Skill: duo">
+                <h1><code class="skill-name">duo</code></h1>
+                <p class="lead full-width">Two models work on one task as equal peers, each in its own thread.</p>
                 <div class="skill-example">
                     <div>
-                        <p class="part-label">From its SKILL.md</p>
-                        <blockquote class="quote">Preserve numbers, units, denominators, uncertainty, citations, conditions and adverse results.</blockquote>
-                        <blockquote class="quote">Remove AI tells in every document type: em dashes in prose, `not X but Y` contrasts, coined hyphenated labels, slogan or question headings, …</blockquote>
+                        <svg class="diagram" width="844" height="406" viewBox="0 0 844 406" role="img"
+                             aria-label="Your thread gives the task to peer A and peer B, on two different models. The peers talk to each other directly and send one report back to your thread.">
+                            <defs>
+                                <marker id="arrowhead-duo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                                </marker>
+                            </defs>
+                            <!-- The task comes in from your thread -->
+                            <rect class="node" x="222" y="2" width="400" height="82" rx="14"/>
+                            <text class="t-label" x="422" y="54" text-anchor="middle">Your thread</text>
+                            <line class="edge" x1="322" y1="84" x2="176" y2="132" marker-end="url(#arrowhead-duo)"/>
+                            <line class="edge" x1="522" y1="84" x2="668" y2="132" marker-end="url(#arrowhead-duo)"/>
+                            <text class="t-small muted" x="200" y="104" text-anchor="end">task</text>
+                            <text class="t-small muted" x="644" y="104">task</text>
+
+                            <rect class="node model" x="2" y="140" width="300" height="110" rx="14"/>
+                            <text class="t-label on-accent" x="152" y="186" text-anchor="middle">Peer A</text>
+                            <text class="t-small on-accent" x="152" y="230" text-anchor="middle">model A</text>
+                            <rect class="node model" x="542" y="140" width="300" height="110" rx="14"/>
+                            <text class="t-label on-accent" x="692" y="186" text-anchor="middle">Peer B</text>
+                            <text class="t-small on-accent" x="692" y="230" text-anchor="middle">model B</text>
+                            <line class="edge" x1="310" y1="210" x2="534" y2="210" marker-start="url(#arrowhead-duo)" marker-end="url(#arrowhead-duo)"/>
+                            <text class="t-small" x="422" y="186" text-anchor="middle">talk directly</text>
+
+                            <!-- One report goes back -->
+                            <line class="edge" x1="152" y1="250" x2="316" y2="300" marker-end="url(#arrowhead-duo)"/>
+                            <line class="edge" x1="692" y1="250" x2="528" y2="300" marker-end="url(#arrowhead-duo)"/>
+                            <rect class="node" x="222" y="306" width="400" height="98" rx="14"/>
+                            <text class="t-label" x="422" y="346" text-anchor="middle">Your thread</text>
+                            <text class="t-small muted" x="422" y="388" text-anchor="middle">one report</text>
+                        </svg>
+                        <ul class="points">
+                            <li>Thinking is done by both: each peer forms its own view first.</li>
+                            <li>Doing is split: one owner per file or run, and the other checks it.</li>
+                        </ul>
                     </div>
                     <div>
-                        <p class="part-label">Its references, read when needed</p>
-                        <pre class="example">references/
-├── style-rules.md
-├── section-patterns.md
-├── checklists.md
-├── paper-style.md
-└── thesis-examples.md</pre>
-                        <ul class="points">
-                        <li>Rules and examples come from our own papers and thesis.</li>
-                        </ul>
+                        <p class="part-label">Their report to you (example)</p>
+                        <pre class="example">Agreed
+  Split by patient.
+  Baseline AUROC 0.81.
+Not agreed
+  A: add a CNN now.
+  B: tune the baseline first.
+Your decisions
+  1. CNN now or later?</pre>
                     </div>
                 </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 43: SKILL FRONTEND-SLIDES
-                 Quotes from the frontend-slides SKILL.md (Zara Zhang, MIT licence).
-                 ========================================= -->
-            <section class="slide talk" aria-label="Skill: frontend-slides">
-                <h1><code class="skill-name">frontend-slides</code></h1>
-                <p class="lead">Builds HTML slide decks. This deck was made with it.</p>
-                <div class="skill-example">
-                    <div>
-                        <p class="part-label">From its SKILL.md</p>
-                        <blockquote class="quote">Generate visual previews, not abstract choices.</blockquote>
-                        <blockquote class="quote">Every deck uses a 1920×1080 slide canvas scaled as a whole to the viewport. Slides must stay 16:9 on every screen, including phones.</blockquote>
-                    </div>
-                    <div>
-                        <ul class="points">
-                        <li>Three style previews to choose from</li>
-                        <li>One HTML file, exported to PDF when needed</li>
-                        <li>Written by Zara Zhang</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 44: SKILL BENCHMARK-FAIRNESS
-                 Quotes from the benchmark-fairness SKILL.md.
-                 ========================================= -->
-            <section class="slide talk" aria-label="Skill: benchmark-fairness">
-                <h1><code class="skill-name">benchmark-fairness</code></h1>
-                <p class="lead">Rules for comparing our method fairly with others.</p>
-                <div class="skill-example">
-                    <div>
-                        <p class="part-label">From its SKILL.md</p>
-                        <blockquote class="quote">A comparison is a result only if every method was treated the same way.</blockquote>
-                        <blockquote class="quote">A failed run is a result.</blockquote>
-                        <blockquote class="quote">Never patch, shim or post-process code that a competitor agent generated.</blockquote>
-                    </div>
-                    <div>
-                        <ul class="points">
-                        <li>The same data, splits and metric code for every method</li>
-                        <li>A leakage check before any result is reported</li>
-                        <li>Choices that favour our method are said out loud</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 45: SKILL COUNCIL
-                 Quotes and score table format from the council SKILL.md.
-                 ========================================= -->
-            <section class="slide talk" aria-label="Skill: council">
-                <h1><code class="skill-name">council</code></h1>
-                <p class="lead">Three models from different providers review the same work.</p>
-                <div class="skill-example">
-                    <div>
-                        <p class="part-label">From its SKILL.md</p>
-                        <blockquote class="quote">Use one strong model from each of three different providers, at high reasoning effort.</blockquote>
-                        <blockquote class="quote">If you cannot reach three providers, or a named member is unavailable, report it instead of substituting.</blockquote>
-                    </div>
-                    <div>
-                        <p class="part-label">Code review scores (example)</p>
-                        <pre class="example">Delegate      Round 1   Round 2
-Claude Opus     7/10      9/10
-GPT Sol         8/10     10/10
-Gemini Pro      7/10      9/10</pre>
-                        <ul class="points">
-                        <li>Read-only, and in parallel</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 46: DEMO
+                 SLIDE 50: DEMO
                  Live: T3 Code, with the Agentomics skill.
                  ========================================= -->
             <section class="slide splash" aria-label="Live demo: T3 Code">
