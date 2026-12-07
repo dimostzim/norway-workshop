@@ -6,91 +6,97 @@ Materials for the workshop: setup instructions, a hands-on notebook, the Agentom
 
 ## Setup
 
-Agentomics runs its work inside Docker, so install Docker first and then the Agentomics app. The installers are for Apple-silicon Macs (M1 or newer), x64 Windows and x86-64 Linux.
+Agentomics runs inside Docker, so you need three things: Docker, the Agentomics app and the Agentomics Docker image. Follow the section for your computer:
 
-### 1. Install Docker
+- [macOS](#macos), for Macs with Apple silicon (M1 or newer)
+- [Windows](#windows), for Windows 10 22H2 or Windows 11 (x64, 8 GB RAM)
+- [Linux](#linux), for x86-64 computers (Ubuntu, Debian, Fedora and others)
 
-**macOS**
+The app and the Docker image must have the same version. The commands below use 2.1.0, the latest release; if the [release page](https://github.com/BioGeMT/agentomics-ml/releases/latest) shows a newer version, use that number instead.
 
-1. Download Docker Desktop for Mac with Apple silicon from [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
-2. Open `Docker.dmg` and drag Docker to Applications.
-3. Open Docker and accept the terms.
+### macOS
 
-**Windows** (Windows 10 22H2 or Windows 11, x64, 8 GB RAM)
+The Agentomics app needs a Mac with Apple silicon. To check, open the Apple menu, select **About This Mac** and look for **Chip: Apple M1** or newer. There is no Agentomics app for Intel Macs.
 
-1. Open PowerShell as administrator, run the command below and restart the computer:
+1. **Install Docker.** Download [Docker Desktop for Apple silicon](https://desktop.docker.com/mac/main/arm64/Docker.dmg), open `Docker.dmg` and drag Docker to Applications.
+2. **Start Docker.** Open Docker from Applications and accept the terms. If it asks you to sign in, you can skip this.
+3. **Check Docker.** Open Terminal (Applications → Utilities → Terminal) and run the command below. It prints "Hello from Docker!".
+
+   ```bash
+   docker run hello-world
+   ```
+
+4. **Install the Agentomics app.** Download [`Agentomics-mac-arm64.dmg`](https://github.com/BioGeMT/agentomics-ml/releases/latest/download/Agentomics-mac-arm64.dmg), open it and drag Agentomics to Applications.
+5. **Download the Agentomics Docker image** (0.8 GB). In Terminal, run:
+
+   ```bash
+   docker pull biogemt/agentomics:2.1.0
+   ```
+
+### Windows
+
+1. **Install WSL.** Open PowerShell as administrator (right-click the Start button and select **Terminal (Admin)** or **Windows PowerShell (Admin)**), run the command below and restart the computer. If WSL is already installed, run `wsl --update` instead.
 
    ```powershell
    wsl --install
    ```
 
-   If WSL is already installed, run `wsl --update` instead.
-2. Download Docker Desktop for Windows from [docs.docker.com/get-docker](https://docs.docker.com/get-docker/) and install it with the default options.
-3. Open Docker Desktop and accept the terms.
+2. **Install Docker.** Download [Docker Desktop for Windows](https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe), run it and keep the default options.
+3. **Start Docker.** Open Docker Desktop and accept the terms. If it asks you to sign in, you can skip this.
+4. **Check Docker.** Open PowerShell and run the command below. It prints "Hello from Docker!".
 
-**Linux** (Ubuntu, Debian, Fedora and others)
+   ```powershell
+   docker run hello-world
+   ```
 
-1. Install Docker Engine:
+5. **Install the Agentomics app.** Download and run [`Agentomics-windows-x64.exe`](https://github.com/BioGeMT/agentomics-ml/releases/latest/download/Agentomics-windows-x64.exe). If Windows shows "Windows protected your PC", select **More info**, then **Run anyway**.
+6. **Download the Agentomics Docker image** (5.2 GB). In PowerShell, run:
+
+   ```powershell
+   docker pull biogemt/agentomics:2.1.0
+   ```
+
+### Linux
+
+1. **Install Docker.** Open a terminal and run:
 
    ```bash
    curl -fsSL https://get.docker.com -o get-docker.sh
    sudo sh get-docker.sh
    ```
 
-2. Allow your user to run Docker, then log out and back in:
+2. **Allow your user to run Docker.** Run the command below, then log out and back in:
 
    ```bash
    sudo usermod -aG docker $USER
    ```
 
-**Check Docker** (all systems). With Docker running, this command prints "Hello from Docker!":
+3. **Check Docker.** Run the command below. It prints "Hello from Docker!".
 
-```bash
-docker run hello-world
-```
+   ```bash
+   docker run hello-world
+   ```
 
-### 2. Install the Agentomics app
+4. **Install the Agentomics app.** On Ubuntu or Debian, run the commands below, then open Agentomics from the applications menu:
 
-All installers are on the [Agentomics release page](https://github.com/BioGeMT/agentomics-ml/releases/latest).
+   ```bash
+   curl -LO https://github.com/BioGeMT/agentomics-ml/releases/latest/download/Agentomics-linux-amd64.deb
+   sudo apt install ./Agentomics-linux-amd64.deb
+   ```
 
-**macOS**
+   On other distributions, run the commands below. The AppImage needs the FUSE 2 library (`libfuse2` on most distributions).
 
-1. Download [`Agentomics-mac-arm64.dmg`](https://github.com/BioGeMT/agentomics-ml/releases/latest/download/Agentomics-mac-arm64.dmg).
-2. Open it and drag Agentomics to Applications.
+   ```bash
+   curl -LO https://github.com/BioGeMT/agentomics-ml/releases/latest/download/Agentomics-linux-x86_64.AppImage
+   chmod +x Agentomics-linux-x86_64.AppImage
+   ./Agentomics-linux-x86_64.AppImage
+   ```
 
-**Windows**
+5. **Download the Agentomics Docker image** (5.2 GB):
 
-1. Download and run [`Agentomics-windows-x64.exe`](https://github.com/BioGeMT/agentomics-ml/releases/latest/download/Agentomics-windows-x64.exe).
-2. If Windows shows "Windows protected your PC", select **More info**, then **Run anyway**.
-
-**Linux, Ubuntu or Debian**
-
-```bash
-curl -LO https://github.com/BioGeMT/agentomics-ml/releases/latest/download/Agentomics-linux-amd64.deb
-sudo apt install ./Agentomics-linux-amd64.deb
-```
-
-Then open Agentomics from the applications menu.
-
-**Linux, other distributions**
-
-```bash
-curl -LO https://github.com/BioGeMT/agentomics-ml/releases/latest/download/Agentomics-linux-x86_64.AppImage
-chmod +x Agentomics-linux-x86_64.AppImage
-./Agentomics-linux-x86_64.AppImage
-```
-
-The AppImage needs the FUSE 2 library (`libfuse2` on most distributions).
-
-### 3. Download the Agentomics Docker image
-
-Agentomics runs inside this Docker image. Please download it before the workshop: it is 5.2 GB on Windows and Linux and 0.8 GB on Apple-silicon Macs. Start Docker first, then run:
-
-```bash
-docker pull biogemt/agentomics:2.1.0
-```
-
-The image version must match the version of the app. If the [release page](https://github.com/BioGeMT/agentomics-ml/releases/latest) shows a version newer than 2.1.0, use that number instead.
+   ```bash
+   docker pull biogemt/agentomics:2.1.0
+   ```
 
 ## Hands-on: build your first agent
 
