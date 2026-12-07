@@ -36,6 +36,7 @@
 
             --box-border: #c9c9c4;
             --accent-pale: #e3efec;
+            --system-pale: #e6e1f5;
             --human: #d4761f;
         }
 
@@ -376,7 +377,7 @@
         }
 
         .block.system {
-            background: #ececea;
+            background: var(--system-pale);
         }
 
         .block.llm {
@@ -395,6 +396,35 @@
             justify-content: center;
             color: var(--muted);
             background: repeating-linear-gradient(135deg, #f7f7f5 0 14px, #efefec 14px 28px);
+        }
+
+        /* ===========================================
+           SLIDE: LLM CONTEXT
+           Three windows of equal height; the full one sets the height.
+           =========================================== */
+        .context-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .context-steps .window-label {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .context-steps .window-status {
+            color: var(--accent);
+        }
+
+        .context-steps .block.free {
+            height: auto;
+            flex: 1;
+        }
+
+        .block.summary {
+            background: var(--slide-bg);
+            border: 3px dashed var(--accent);
         }
 
         /* ===========================================
@@ -447,34 +477,14 @@
         }
 
         /* ===========================================
-           SLIDE: GOALS
+           PART LABEL
            =========================================== */
-        .goals {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 80px;
-        }
-
-        .goals li {
-            display: flex;
-            gap: 36px;
-            align-items: flex-start;
-        }
-
         .part-label {
             font-size: var(--size-small);
             font-weight: 600;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             color: var(--accent);
-        }
-
-        .goals .goal {
-            font-size: var(--size-body);
-            line-height: 1.35;
-            margin-top: 6px;
-            max-width: 1500px;
         }
 
         /* ===========================================
@@ -1791,38 +1801,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 4: GOALS OF THE WORKSHOP
-                 Draft goals, one per part of the workshop.
-                 ========================================= -->
-            <section class="slide talk" aria-label="Goals of the workshop">
-                <h1>Goals of the workshop</h1>
-                <ol class="goals">
-                    <li>
-                        <span class="num">1</span>
-                        <div>
-                            <p class="part-label">Part 1 · Agentic AI</p>
-                            <p class="goal">Understand what LLMs, tools and agents are, and how an agent works one step at a time.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="num">2</span>
-                        <div>
-                            <p class="part-label">Part 2 · Agentomics</p>
-                            <p class="goal">Run Agentomics, our agent that builds machine learning models, on a biomedical dataset and read its results.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="num">3</span>
-                        <div>
-                            <p class="part-label">Part 3 · Agents for machine learning</p>
-                            <p class="goal">See how we use coding agents in our machine learning work: AGENTS.md, skills, subagents and harnesses, and the practices we follow.</p>
-                        </div>
-                    </li>
-                </ol>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 5: SECTION SPLASH, PART 1
+                 SLIDE 4: SECTION SPLASH, PART 1
                  ========================================= -->
             <section class="slide splash" aria-label="What is Agentic AI?">
                 <p class="part-label">Part 1</p>
@@ -1831,7 +1810,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 6: LARGE LANGUAGE MODELS
+                 SLIDE 5: LARGE LANGUAGE MODELS
                  Probabilities are example values.
                  ========================================= -->
             <section class="slide talk" aria-label="Large language models">
@@ -1851,15 +1830,14 @@
                 </div>
                 <ul class="points">
                     <li>A token is a word or a piece of a word. An LLM knows about 100,000 to 200,000 different tokens.</li>
-                    <li>The network has billions to over a trillion learned numbers, called weights.</li>
                 </ul>
             </section>
 
             <!-- =========================================
-                 SLIDE 7: TRAINING
+                 SLIDE 6: TRAINING AN LLM
                  ========================================= -->
-            <section class="slide talk" aria-label="Training">
-                <h1>Training</h1>
+            <section class="slide talk" aria-label="Training an LLM">
+                <h1>Training an LLM</h1>
                 <div class="train-stages">
                     <div class="train-stage">
                         <svg class="diagram" width="360" height="260" viewBox="0 0 360 260" aria-hidden="true">
@@ -1908,7 +1886,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 8: INFERENCE
+                 SLIDE 7: INFERENCE
                  ========================================= -->
             <section class="slide talk" aria-label="Inference">
                 <h1>Inference</h1>
@@ -1941,11 +1919,11 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 9: LLM CONTEXT
+                 SLIDE 8: LLM CONTEXT
                  ========================================= -->
             <section class="slide talk" aria-label="LLM context">
                 <h1>LLM context</h1>
-                <div class="split">
+                <div class="context-steps">
                     <div class="context-window">
                         <p class="window-label">Context window</p>
                         <div class="block system"><b>System prompt</b>Instructions from the app</div>
@@ -1954,17 +1932,27 @@
                         <div class="block"><b>User</b>Which cancers carry TP53 mutations?</div>
                         <div class="block free">Free space</div>
                     </div>
-                    <ul class="points">
-                        <li>The context is all the text the LLM reads in one call.</li>
-                        <li>The LLM has no other memory. In a chat, the whole conversation is sent again with each new message.</li>
-                        <li>The context window is limited: about 200,000 to 1,000,000 tokens for current LLMs.</li>
-                        <li>When the window fills up, older text has to be dropped or summarised.</li>
-                    </ul>
+                    <div class="context-window">
+                        <p class="window-label">Context window<span class="window-status">Full</span></p>
+                        <div class="block system"><b>System prompt</b>Instructions from the app</div>
+                        <div class="block"><b>User</b>What does TP53 do?</div>
+                        <div class="block llm"><b>LLM</b>TP53 encodes p53, a tumour suppressor protein that …</div>
+                        <div class="block"><b>User</b>Which cancers carry TP53 mutations?</div>
+                        <div class="block llm"><b>LLM</b>About half of all cancers …</div>
+                    </div>
+                    <div class="context-window">
+                        <p class="window-label">Context window<span class="window-status">Summarised</span></p>
+                        <div class="block system"><b>System prompt</b>Instructions from the app</div>
+                        <div class="block summary"><b>Summary</b>TP53 encodes p53 and is mutated in many cancers.</div>
+                        <div class="block"><b>User</b>Can a drug restore p53?</div>
+                        <div class="block llm"><b>LLM</b>Some drugs try to restore p53 in tumour cells …</div>
+                        <div class="block free">Free space</div>
+                    </div>
                 </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 10: TOOLS ARE FUNCTIONS
+                 SLIDE 9: TOOLS ARE FUNCTIONS
                  ========================================= -->
             <section class="slide talk" aria-label="Tools">
                 <h1>Tools</h1>
@@ -1984,15 +1972,15 @@
                     <span class="arrow"></span>
                     <div class="box quiet">"1001 train.csv"</div>
                 </div>
-                <p class="lead">Tools let an LLM run code, read files, search the web and query databases.</p>
+                <p class="lead">Tools let an LLM do things such as running code, reading files, searching the web or querying databases.</p>
             </section>
 
             <!-- =========================================
-                 SLIDE 11: HARNESS
+                 SLIDE 10: HARNESS
                  ========================================= -->
             <section class="slide talk" aria-label="Harness">
                 <h1>Harness</h1>
-                <p class="lead">An LLM can only write text. To use a tool, it asks the harness to run it.</p>
+                <p class="lead">An LLM can only produce text. To use a tool it needs to ask a harness to run it.</p>
                 <div class="flow tools-flow">
                     <div class="box model">LLM</div>
                     <div class="labelled-arrow">
@@ -2012,7 +2000,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 12: DEFINING AND CALLING A TOOL
+                 SLIDE 11: DEFINING AND CALLING A TOOL
                  UniProt P04637 is human p53 (gene TP53, 393 amino acids).
                  ========================================= -->
             <section class="slide talk" aria-label="Defining and calling a tool">
@@ -2042,7 +2030,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 13: TOOL CONTEXT
+                 SLIDE 12: TOOL CONTEXT
                  ========================================= -->
             <section class="slide talk" aria-label="Tool context">
                 <h1>Tool context</h1>
@@ -2073,7 +2061,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 14: TOOL CALLS IN CONTEXT
+                 SLIDE 13: TOOL CALLS IN CONTEXT
                  ========================================= -->
             <section class="slide talk" aria-label="Tool calls in context">
                 <h1>Tool calls in context</h1>
@@ -2091,7 +2079,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 15: AGENTS
+                 SLIDE 14: AGENTS
                  Loop between the LLM and the harness.
                  ========================================= -->
             <section class="slide talk" aria-label="Agents">
@@ -2152,7 +2140,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 16: HANDS-ON 1
+                 SLIDE 15: HANDS-ON 1
                  The key link opens a Drive folder shared with anyone who has the link.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on: build your first agent">
@@ -2172,7 +2160,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 17: SECTION SPLASH, PART 2
+                 SLIDE 16: SECTION SPLASH, PART 2
                  ========================================= -->
             <section class="slide splash" aria-label="Machine learning and Agentomics">
                 <p class="part-label">Part 2</p>
@@ -2181,7 +2169,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 18: MACHINE LEARNING
+                 SLIDE 17: MACHINE LEARNING
                  ========================================= -->
             <section class="slide talk" aria-label="Machine learning">
                 <h1>Machine learning</h1>
@@ -2208,7 +2196,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 19: SUPERVISED MACHINE LEARNING
+                 SLIDE 18: SUPERVISED MACHINE LEARNING
                  Rows are real samples of the breast cancer example dataset.
                  ========================================= -->
             <section class="slide talk" aria-label="Supervised machine learning">
@@ -2236,7 +2224,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 20: CLASSIFICATION AND REGRESSION
+                 SLIDE 19: CLASSIFICATION AND REGRESSION
                  Both plots are schematic.
                  ========================================= -->
             <section class="slide talk" aria-label="Classification and regression">
@@ -2286,7 +2274,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 21: TRAINING, VALIDATION AND TEST DATA
+                 SLIDE 20: TRAINING, VALIDATION AND TEST DATA
                  ========================================= -->
             <section class="slide talk" aria-label="Training, validation and test data">
                 <h1>Training, validation and test data</h1>
@@ -2300,7 +2288,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 22: THE MACHINE LEARNING PROCESS
+                 SLIDE 21: THE MACHINE LEARNING PROCESS
                  Box centres for the loop: x = 304 * i + 120.
                  ========================================= -->
             <section class="slide talk" aria-label="The machine learning process">
@@ -2334,7 +2322,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 23: WHAT AGENTOMICS AUTOMATES
+                 SLIDE 22: WHAT AGENTOMICS AUTOMATES
                  Box centres for the loop: x = 370 * i + 140.
                  ========================================= -->
             <section class="slide talk" aria-label="What Agentomics automates">
@@ -2373,7 +2361,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 24: AGENTOMICS, INPUTS AND OUTPUTS
+                 SLIDE 23: AGENTOMICS, INPUTS AND OUTPUTS
                  ========================================= -->
             <section class="slide talk" aria-label="Agentomics">
                 <h1>Agentomics</h1>
@@ -2408,7 +2396,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 25: CODING AGENTS AND AGENTOMICS
+                 SLIDE 24: CODING AGENTS AND AGENTOMICS
                  ========================================= -->
             <section class="slide talk" aria-label="Coding agents and Agentomics">
                 <h1>Coding agents and Agentomics</h1>
@@ -2434,7 +2422,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 26: ONE ITERATION
+                 SLIDE 25: ONE ITERATION
                  ========================================= -->
             <section class="slide talk" aria-label="One iteration">
                 <h1>One iteration: seven steps</h1>
@@ -2533,7 +2521,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 27: A RUN
+                 SLIDE 26: A RUN
                  Bar heights are schematic.
                  ========================================= -->
             <section class="slide talk" aria-label="A run">
@@ -2601,7 +2589,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 28: THE HANDS-ON DATASET
+                 SLIDE 27: THE HANDS-ON DATASET
                  Breast Cancer Wisconsin (Diagnostic), UCI; the copy in agentomics-ml ui/examples/breast_cancer.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on dataset">
@@ -2627,7 +2615,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 29: INPUT AND OUTPUT FOLDERS
+                 SLIDE 28: INPUT AND OUTPUT FOLDERS
                  From docs/user-guide/datasets.md and outputs.md in agentomics-ml.
                  ========================================= -->
             <section class="slide talk" aria-label="Input and output folders">
@@ -2660,7 +2648,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 30: HANDS-ON 2
+                 SLIDE 29: HANDS-ON 2
                  Labels as they appear in the Agentomics app v2.1.0.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on: the Agentomics app">
@@ -2677,7 +2665,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 31: BENCHMARK
+                 SLIDE 30: BENCHMARK
                  Paper Table 1: leaderboard %, mean ± SEM over successful runs.
                  ========================================= -->
             <section class="slide talk" aria-label="Benchmark">
@@ -2812,7 +2800,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 32: AGAINST HUMAN EXPERTS
+                 SLIDE 31: AGAINST HUMAN EXPERTS
                  Paper Table 2 and the cost section.
                  ========================================= -->
             <section class="slide talk" aria-label="Against human experts">
@@ -2976,7 +2964,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 33: WAYS TO USE AGENTOMICS
+                 SLIDE 32: WAYS TO USE AGENTOMICS
                  ========================================= -->
             <section class="slide talk" aria-label="Ways to use Agentomics">
                 <h1>Ways to use Agentomics</h1>
@@ -3002,7 +2990,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 34: SECTION SPLASH, PART 3
+                 SLIDE 33: SECTION SPLASH, PART 3
                  Part 3 follows Panagiotis Alexiou's AI Engineering lecture (BioIT, University of Malta).
                  ========================================= -->
             <section class="slide splash" aria-label="Agents for machine learning">
@@ -3012,7 +3000,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 35: CHATBOT AND CODING HARNESS
+                 SLIDE 34: CHATBOT AND CODING HARNESS
                  Lecture slide 2.
                  ========================================= -->
             <section class="slide talk" aria-label="Chatbot and coding harness">
@@ -3043,7 +3031,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 36: MODEL, HARNESS AND INTERFACE
+                 SLIDE 35: MODEL, HARNESS AND INTERFACE
                  Lecture slides 23 and 24.
                  ========================================= -->
             <section class="slide talk" aria-label="Model, harness and interface">
@@ -3057,7 +3045,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 37: AGENTS.MD
+                 SLIDE 36: AGENTS.MD
                  Example file for an ML project.
                  ========================================= -->
             <section class="slide talk" aria-label="AGENTS.md">
@@ -3084,7 +3072,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 38: SKILLS
+                 SLIDE 37: SKILLS
                  Lecture slides 17 and 20.
                  ========================================= -->
             <section class="slide talk" aria-label="Skills">
@@ -3150,7 +3138,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 39: ANATOMY OF A SKILL
+                 SLIDE 38: ANATOMY OF A SKILL
                  Start of the coding skill's SKILL.md; the folder on the right is an illustrative example.
                  ========================================= -->
             <section class="slide talk" aria-label="Anatomy of a skill">
@@ -3185,7 +3173,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 40: SUBAGENTS
+                 SLIDE 39: SUBAGENTS
                  Lecture slides 13 and 15.
                  ========================================= -->
             <section class="slide talk" aria-label="Subagents">
@@ -3223,7 +3211,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 41: A SIMPLE WORKFLOW CHAIN
+                 SLIDE 40: A SIMPLE WORKFLOW CHAIN
                  Matt Pocock's skills.
                  ========================================= -->
             <section class="slide talk" aria-label="A simple workflow chain">
@@ -3241,7 +3229,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 42: SKILL GRILL-ME
+                 SLIDE 41: SKILL GRILL-ME
                  Quotes from mattpocock/skills, skills/productivity/grilling/SKILL.md; the round is an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: grill-me">
@@ -3270,7 +3258,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 43: SKILL TO-SPEC
+                 SLIDE 42: SKILL TO-SPEC
                  Quote and template headings from mattpocock/skills, skills/engineering/to-spec/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-spec">
@@ -3298,7 +3286,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 44: SKILL TO-TICKETS
+                 SLIDE 43: SKILL TO-TICKETS
                  Quotes from mattpocock/skills, skills/engineering/to-tickets/SKILL.md; the tickets are an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-tickets">
@@ -3324,7 +3312,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 45: SKILL IMPLEMENT
+                 SLIDE 44: SKILL IMPLEMENT
                  Quotes from mattpocock/skills, skills/engineering/implement/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: implement">
@@ -3348,7 +3336,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 46: SOME OF OUR SKILLS
+                 SLIDE 45: SOME OF OUR SKILLS
                  frontend-slides is by Zara Zhang (MIT licence).
                  ========================================= -->
             <section class="slide talk" aria-label="Some of our skills">
@@ -3362,7 +3350,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 47: SKILL SCIENTIFIC-WRITING
+                 SLIDE 46: SKILL SCIENTIFIC-WRITING
                  Quotes from the scientific-writing SKILL.md; the folder lists its real references.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: scientific-writing">
@@ -3390,7 +3378,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 48: SKILL FRONTEND-SLIDES
+                 SLIDE 47: SKILL FRONTEND-SLIDES
                  Quotes from the frontend-slides SKILL.md (Zara Zhang, MIT licence).
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: frontend-slides">
@@ -3413,7 +3401,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 49: SKILL BENCHMARK-FAIRNESS
+                 SLIDE 48: SKILL BENCHMARK-FAIRNESS
                  Quotes from the benchmark-fairness SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: benchmark-fairness">
@@ -3437,7 +3425,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 50: SKILL COUNCIL
+                 SLIDE 49: SKILL COUNCIL
                  Quotes and score table format from the council SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: council">
@@ -3463,7 +3451,7 @@ Gemini Pro      7/10      9/10</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 51: DEMO
+                 SLIDE 50: DEMO
                  Live: T3 Code, with the Agentomics skill.
                  ========================================= -->
             <section class="slide splash" aria-label="Live demo: T3 Code">
