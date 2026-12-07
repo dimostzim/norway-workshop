@@ -225,6 +225,10 @@
             max-width: 1600px;
         }
 
+        .lead.full-width {
+            max-width: none;
+        }
+
         .small {
             font-size: var(--size-small);
             line-height: 1.4;
@@ -341,13 +345,6 @@
         }
 
         /* --- Context window: stacked blocks of text the LLM reads --- */
-        .split {
-            display: grid;
-            grid-template-columns: 640px 1fr;
-            gap: 80px;
-            align-items: start;
-        }
-
         .context-window {
             border: 3px solid var(--text);
             border-radius: 16px;
@@ -382,11 +379,6 @@
 
         .block.llm {
             background: var(--accent-pale);
-        }
-
-        .block.highlight {
-            background: var(--accent-pale);
-            outline: 3px solid var(--accent);
         }
 
         .block.free {
@@ -760,9 +752,13 @@
            =========================================== */
         .define-call {
             display: grid;
-            grid-template-columns: 760px 1fr;
-            gap: 100px;
-            align-items: start;
+            grid-template-columns: auto 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .define-call pre {
+            font-size: 32px;
         }
 
         .define-call .part-label {
@@ -786,25 +782,13 @@
             font-weight: 600;
         }
 
-        .call-flow {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+        .block.harness {
+            background: var(--slide-bg);
+            border: 2px solid var(--text);
         }
 
-        .call-flow .box {
-            font-size: var(--size-small);
-            padding: 18px 28px;
-        }
-
-        .call-flow .box code {
-            display: block;
-            margin-top: 8px;
-        }
-
-        .call-flow .box.llm {
-            background: var(--accent-pale);
-            border-color: var(--accent-pale);
+        .block.output {
+            border: 2px solid var(--box-border);
         }
 
         .arrow.down {
@@ -843,59 +827,7 @@
         }
 
         /* ===========================================
-           SLIDE: TOOL CALLS IN CONTEXT
-           =========================================== */
-        .transcript {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .msg {
-            display: grid;
-            grid-template-columns: 400px 1fr 60px;
-            gap: 28px;
-            align-items: center;
-            font-size: var(--size-body);
-            border-radius: 12px;
-            padding: 14px 20px;
-            background: var(--code-bg);
-        }
-
-        .msg.llm {
-            background: var(--accent-pale);
-        }
-
-        .msg code {
-            justify-self: start;
-        }
-
-        .tag {
-            font-size: var(--size-small);
-            font-weight: 600;
-        }
-
-        .msg.llm .tag {
-            color: var(--accent);
-        }
-
-        .call-steps {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 48px;
-            font-size: var(--size-body);
-            line-height: 1.35;
-        }
-
-        .call-steps li {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-        }
-
-        /* ===========================================
-           SLIDE: AGENTS
+           SLIDE: AGENTIC LOOP
            =========================================== */
         .diagram text {
             font-family: var(--font-sans);
@@ -942,25 +874,6 @@
 
         .diagram .head {
             fill: var(--muted);
-        }
-
-        .chain {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-top: 12px;
-        }
-
-        .chain .arrow.short {
-            width: 36px;
-        }
-
-        .chain span:not(.arrow) {
-            font-size: var(--size-small);
-            border: 2px solid var(--box-border);
-            border-radius: 10px;
-            padding: 8px 18px;
-            white-space: nowrap;
         }
 
         /* ===========================================
@@ -1996,7 +1909,7 @@
                         <div class="box tool">Query databases such as UniProt</div>
                     </div>
                 </div>
-                <p class="lead">The harness is the program around the LLM. It sends the context to the LLM and runs the tools the LLM asks for.</p>
+                <p class="lead">The harness is the scaffolding software infrastructure built around an LLM that lets it act as an autonomous agent.</p>
             </section>
 
             <!-- =========================================
@@ -2005,44 +1918,7 @@
                  ========================================= -->
             <section class="slide talk" aria-label="Defining and calling a tool">
                 <h1>Defining and calling a tool</h1>
-                <p class="lead">The LLM sees the name, description and inputs of each tool. It calls a tool by writing its name and inputs.</p>
                 <div class="define-call">
-                    <div>
-                        <p class="part-label">Definition</p>
-                        <dl class="def-list">
-                            <dt>Name</dt><dd><code>get_protein</code></dd>
-                            <dt>Description</dt><dd>Get a protein from UniProt.</dd>
-                            <dt>Inputs</dt><dd><code>uniprot_id</code>, text</dd>
-                            <dt>Output</dt><dd>Gene name and length</dd>
-                        </dl>
-                    </div>
-                    <div>
-                        <p class="part-label">Call</p>
-                        <div class="call-flow">
-                            <div class="box llm">The LLM writes<code>get_protein {"uniprot_id": "P04637"}</code></div>
-                            <span class="arrow down"></span>
-                            <div class="box">The harness runs<code>get_protein("P04637")</code></div>
-                            <span class="arrow down"></span>
-                            <div class="box tool">The output goes into the context<code>{"gene": "TP53", "length": 393}</code></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 12: TOOL CONTEXT
-                 ========================================= -->
-            <section class="slide talk" aria-label="Tool context">
-                <h1>Tool context</h1>
-                <p class="lead">The LLM knows a tool only from its description. The harness puts the description of every tool into the context.</p>
-                <div class="split">
-                    <div class="context-window">
-                        <p class="window-label">Context window</p>
-                        <div class="block system"><b>System prompt</b></div>
-                        <div class="block highlight"><b>Tool descriptions</b>get_protein, bash, web_search</div>
-                        <div class="block"><b>Conversation</b></div>
-                        <div class="block free">Free space</div>
-                    </div>
                     <div>
 <pre>{
   "name": "get_protein",
@@ -2055,92 +1931,74 @@
     "required": ["uniprot_id"]
   }
 }</pre>
-                        <p class="small" style="margin-top: 20px;">Every description takes up part of the context window.</p>
+                    </div>
+                    <div>
+                        <p class="part-label">Call</p>
+                        <div class="context-window">
+                            <div class="block system"><b>System prompt</b>You have access to the tool <code>get_protein</code>.</div>
+                            <div class="block"><b>User</b>Get the protein P04637 from UniProt.</div>
+                            <div class="block llm"><b>LLM</b><code>get_protein {"uniprot_id": "P04637"}</code></div>
+                            <div class="block harness"><b>Harness</b>Runs <code>get_protein("P04637")</code></div>
+                            <div class="block output"><b>Output</b><code>{"gene": "TP53", "length": 393}</code></div>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 13: TOOL CALLS IN CONTEXT
+                 SLIDE 12: AGENTIC LOOP
+                 Loop between the LLM and the harness; the arrow from the LLM back into itself marks the loop.
                  ========================================= -->
-            <section class="slide talk" aria-label="Tool calls in context">
-                <h1>Tool calls in context</h1>
-                <div class="transcript">
-                    <div class="msg"><span class="tag">User</span><span>How long is human p53?</span><span></span></div>
-                    <div class="msg llm"><span class="tag">LLM: tool call</span><code>get_protein {"uniprot_id": "P04637"}</code><span class="num">1</span></div>
-                    <div class="msg"><span class="tag">Harness: tool result</span><code>{"gene": "TP53", "length": 393}</code><span class="num">2</span></div>
-                    <div class="msg llm"><span class="tag">LLM</span><span>Human p53 is 393 amino acids long.</span><span class="num">3</span></div>
-                </div>
-                <ol class="call-steps">
-                    <li><span class="num">1</span><span>The LLM writes a tool call and stops.</span></li>
-                    <li><span class="num">2</span><span>The harness runs the tool and adds the result to the context.</span></li>
-                    <li><span class="num">3</span><span>The LLM is called again on the longer context and writes the answer.</span></li>
-                </ol>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 14: AGENTS
-                 Loop between the LLM and the harness.
-                 ========================================= -->
-            <section class="slide talk" aria-label="Agents">
-                <h1>Agents</h1>
-                <p class="lead">An agent is an LLM that calls tools in a loop until the task is done.</p>
-                <svg class="diagram" width="1760" height="505" viewBox="0 0 1760 505" role="img"
-                     aria-label="The task goes to the LLM. The LLM sends a tool call to the harness, which runs the tool and adds the result to the context. When the task is done, the LLM writes the answer.">
+            <section class="slide talk" aria-label="Agentic loop">
+                <h1>Agentic loop</h1>
+                <p class="lead full-width">An agent is an AI system that uses an LLM to call tools in a loop until a task is done.</p>
+                <svg class="diagram" width="1760" height="630" viewBox="0 -30 1760 630" role="img"
+                     aria-label="The user gives an input task to the LLM. The LLM sends tool calls to the harness, which runs them with the tools and returns the tool output to the LLM. This repeats in a loop. When done, the LLM gives the answer to the user.">
                     <defs>
                         <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                             <path class="head" d="M0 0 L10 5 L0 10 Z"/>
                         </marker>
                     </defs>
 
-                    <!-- Task enters the LLM -->
-                    <rect class="node" x="2" y="55" width="260" height="110" rx="14"/>
-                    <text class="t-body" x="132" y="126" text-anchor="middle">Task</text>
-                    <line class="edge" x1="262" y1="110" x2="452" y2="110" marker-end="url(#arrowhead)"/>
+                    <!-- User gives the task to the LLM -->
+                    <rect class="node" x="2" y="60" width="300" height="140" rx="14"/>
+                    <text class="t-body" x="152" y="122" text-anchor="middle">User</text>
+                    <text class="t-small muted" x="152" y="172" text-anchor="middle">input task</text>
+                    <line class="edge" x1="302" y1="130" x2="452" y2="130" marker-end="url(#arrowhead)"/>
 
                     <!-- LLM -->
-                    <rect class="node model" x="460" y="35" width="480" height="150" rx="14"/>
-                    <text class="t-body on-accent" x="700" y="100" text-anchor="middle">LLM</text>
-                    <text class="t-small on-accent" x="700" y="150" text-anchor="middle">decides the next step</text>
+                    <rect class="node model" x="460" y="50" width="480" height="160" rx="14"/>
+                    <text class="t-body on-accent" x="700" y="118" text-anchor="middle">LLM</text>
+                    <text class="t-small on-accent" x="700" y="170" text-anchor="middle">decides the next step</text>
+                    <path class="loop-edge" d="M 870 46 C 880 -30, 1030 -10, 948 80" marker-end="url(#arrowhead)"/>
 
-                    <!-- Task done: the answer leaves the loop -->
-                    <line class="edge" x1="940" y1="110" x2="1192" y2="110" marker-end="url(#arrowhead)"/>
-                    <text class="t-small" x="1066" y="88" text-anchor="middle">task done</text>
-                    <rect class="node" x="1200" y="55" width="320" height="110" rx="14"/>
-                    <text class="t-body" x="1360" y="126" text-anchor="middle">Answer</text>
+                    <!-- Done: the answer leaves the loop -->
+                    <line class="edge" x1="940" y1="130" x2="1192" y2="130" marker-end="url(#arrowhead)"/>
+                    <text class="t-small" x="1066" y="108" text-anchor="middle">done</text>
+                    <rect class="node" x="1200" y="60" width="420" height="140" rx="14"/>
+                    <text class="t-body" x="1410" y="145" text-anchor="middle">Answer to user</text>
 
-                    <!-- The loop: tool call down, tool result up -->
-                    <line class="edge" x1="580" y1="185" x2="580" y2="342" marker-end="url(#arrowhead)"/>
-                    <text class="t-small" x="556" y="278" text-anchor="end">tool call</text>
-                    <line class="edge" x1="820" y1="350" x2="820" y2="193" marker-end="url(#arrowhead)"/>
-                    <text class="t-small" x="846" y="278">tool result, added to the context</text>
+                    <!-- The loop: tool call down on the left, tool output up on the right -->
+                    <path class="loop-edge" d="M 560 214 C 470 280, 470 360, 560 422" marker-end="url(#arrowhead)"/>
+                    <text class="t-small" x="476" y="330" text-anchor="end">tool call</text>
+                    <path class="loop-edge" d="M 840 426 C 930 360, 930 280, 840 218" marker-end="url(#arrowhead)"/>
+                    <text class="t-small" x="924" y="330">tool output</text>
 
                     <!-- Harness -->
-                    <rect class="node" x="460" y="350" width="480" height="150" rx="14"/>
-                    <text class="t-body" x="700" y="415" text-anchor="middle">Harness</text>
-                    <text class="t-small muted" x="700" y="465" text-anchor="middle">runs the tool</text>
+                    <rect class="node" x="460" y="430" width="480" height="160" rx="14"/>
+                    <text class="t-body" x="700" y="498" text-anchor="middle">Harness</text>
+                    <text class="t-small muted" x="700" y="550" text-anchor="middle">runs tool calls</text>
 
-                    <!-- Tools -->
-                    <line class="edge" x1="948" y1="425" x2="1192" y2="425" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)"/>
-                    <rect class="node tool" x="1200" y="365" width="556" height="120" rx="14"/>
-                    <text class="t-body" x="1478" y="415" text-anchor="middle">Tools</text>
-                    <text class="t-small" x="1478" y="463" text-anchor="middle">code, files, web, databases</text>
+                    <!-- Tools: the harness calls a tool and gets its output back -->
+                    <path class="loop-edge" d="M 948 476 C 1040 416, 1140 416, 1232 476" marker-end="url(#arrowhead)"/>
+                    <path class="loop-edge" d="M 1232 544 C 1140 604, 1040 604, 948 544" marker-end="url(#arrowhead)"/>
+                    <rect class="node tool" x="1240" y="440" width="320" height="140" rx="14"/>
+                    <text class="t-body" x="1400" y="525" text-anchor="middle">Tools</text>
                 </svg>
-                <div>
-                    <p class="small">Example: "Train a classifier on train.csv"</p>
-                    <div class="chain">
-                        <span>Read data</span><span class="arrow short"></span>
-                        <span>Write train.py</span><span class="arrow short"></span>
-                        <span>Run: error</span><span class="arrow short"></span>
-                        <span>Fix script</span><span class="arrow short"></span>
-                        <span>Run: AUROC 0.93</span><span class="arrow short"></span>
-                        <span>Report</span>
-                    </div>
-                </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 15: HANDS-ON 1
+                 SLIDE 13: HANDS-ON 1
                  The key link opens a Drive folder shared with anyone who has the link.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on: build your first agent">
@@ -2154,13 +2012,11 @@
                 <ol class="handson-steps">
                     <li><span class="num">1</span><span>Open the repository and select <b>Open in Colab</b>.</span></li>
                     <li><span class="num">2</span><span>In Colab, select <b>File → Save a copy in Drive</b>.</span></li>
-                    <li><span class="num">3</span><span>Run the cells in order and paste the key when asked.</span></li>
-                    <li><span class="num">4</span><span>The exercise is step 9. About 20 minutes in total.</span></li>
                 </ol>
             </section>
 
             <!-- =========================================
-                 SLIDE 16: SECTION SPLASH, PART 2
+                 SLIDE 14: SECTION SPLASH, PART 2
                  ========================================= -->
             <section class="slide splash" aria-label="Machine learning and Agentomics">
                 <p class="part-label">Part 2</p>
@@ -2169,7 +2025,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 17: MACHINE LEARNING
+                 SLIDE 15: MACHINE LEARNING
                  ========================================= -->
             <section class="slide talk" aria-label="Machine learning">
                 <h1>Machine learning</h1>
@@ -2196,7 +2052,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 18: SUPERVISED MACHINE LEARNING
+                 SLIDE 16: SUPERVISED MACHINE LEARNING
                  Rows are real samples of the breast cancer example dataset.
                  ========================================= -->
             <section class="slide talk" aria-label="Supervised machine learning">
@@ -2224,7 +2080,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 19: CLASSIFICATION AND REGRESSION
+                 SLIDE 17: CLASSIFICATION AND REGRESSION
                  Both plots are schematic.
                  ========================================= -->
             <section class="slide talk" aria-label="Classification and regression">
@@ -2274,7 +2130,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 20: TRAINING, VALIDATION AND TEST DATA
+                 SLIDE 18: TRAINING, VALIDATION AND TEST DATA
                  ========================================= -->
             <section class="slide talk" aria-label="Training, validation and test data">
                 <h1>Training, validation and test data</h1>
@@ -2288,7 +2144,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 21: THE MACHINE LEARNING PROCESS
+                 SLIDE 19: THE MACHINE LEARNING PROCESS
                  Box centres for the loop: x = 304 * i + 120.
                  ========================================= -->
             <section class="slide talk" aria-label="The machine learning process">
@@ -2322,7 +2178,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 22: WHAT AGENTOMICS AUTOMATES
+                 SLIDE 20: WHAT AGENTOMICS AUTOMATES
                  Box centres for the loop: x = 370 * i + 140.
                  ========================================= -->
             <section class="slide talk" aria-label="What Agentomics automates">
@@ -2361,7 +2217,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 23: AGENTOMICS, INPUTS AND OUTPUTS
+                 SLIDE 21: AGENTOMICS, INPUTS AND OUTPUTS
                  ========================================= -->
             <section class="slide talk" aria-label="Agentomics">
                 <h1>Agentomics</h1>
@@ -2396,7 +2252,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 24: CODING AGENTS AND AGENTOMICS
+                 SLIDE 22: CODING AGENTS AND AGENTOMICS
                  ========================================= -->
             <section class="slide talk" aria-label="Coding agents and Agentomics">
                 <h1>Coding agents and Agentomics</h1>
@@ -2422,7 +2278,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 25: ONE ITERATION
+                 SLIDE 23: ONE ITERATION
                  ========================================= -->
             <section class="slide talk" aria-label="One iteration">
                 <h1>One iteration: seven steps</h1>
@@ -2521,7 +2377,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 26: A RUN
+                 SLIDE 24: A RUN
                  Bar heights are schematic.
                  ========================================= -->
             <section class="slide talk" aria-label="A run">
@@ -2589,7 +2445,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 27: THE HANDS-ON DATASET
+                 SLIDE 25: THE HANDS-ON DATASET
                  Breast Cancer Wisconsin (Diagnostic), UCI; the copy in agentomics-ml ui/examples/breast_cancer.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on dataset">
@@ -2615,7 +2471,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 28: INPUT AND OUTPUT FOLDERS
+                 SLIDE 26: INPUT AND OUTPUT FOLDERS
                  From docs/user-guide/datasets.md and outputs.md in agentomics-ml.
                  ========================================= -->
             <section class="slide talk" aria-label="Input and output folders">
@@ -2648,7 +2504,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 29: HANDS-ON 2
+                 SLIDE 27: HANDS-ON 2
                  Labels as they appear in the Agentomics app v2.1.0.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on: the Agentomics app">
@@ -2665,7 +2521,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 30: BENCHMARK
+                 SLIDE 28: BENCHMARK
                  Paper Table 1: leaderboard %, mean ± SEM over successful runs.
                  ========================================= -->
             <section class="slide talk" aria-label="Benchmark">
@@ -2800,7 +2656,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 31: AGAINST HUMAN EXPERTS
+                 SLIDE 29: AGAINST HUMAN EXPERTS
                  Paper Table 2 and the cost section.
                  ========================================= -->
             <section class="slide talk" aria-label="Against human experts">
@@ -2964,7 +2820,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 32: WAYS TO USE AGENTOMICS
+                 SLIDE 30: WAYS TO USE AGENTOMICS
                  ========================================= -->
             <section class="slide talk" aria-label="Ways to use Agentomics">
                 <h1>Ways to use Agentomics</h1>
@@ -2990,7 +2846,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 33: SECTION SPLASH, PART 3
+                 SLIDE 31: SECTION SPLASH, PART 3
                  Part 3 follows Panagiotis Alexiou's AI Engineering lecture (BioIT, University of Malta).
                  ========================================= -->
             <section class="slide splash" aria-label="Agents for machine learning">
@@ -3000,7 +2856,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 34: CHATBOT AND CODING HARNESS
+                 SLIDE 32: CHATBOT AND CODING HARNESS
                  Lecture slide 2.
                  ========================================= -->
             <section class="slide talk" aria-label="Chatbot and coding harness">
@@ -3031,7 +2887,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 35: MODEL, HARNESS AND INTERFACE
+                 SLIDE 33: MODEL, HARNESS AND INTERFACE
                  Lecture slides 23 and 24.
                  ========================================= -->
             <section class="slide talk" aria-label="Model, harness and interface">
@@ -3045,7 +2901,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 36: AGENTS.MD
+                 SLIDE 34: AGENTS.MD
                  Example file for an ML project.
                  ========================================= -->
             <section class="slide talk" aria-label="AGENTS.md">
@@ -3072,7 +2928,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 37: SKILLS
+                 SLIDE 35: SKILLS
                  Lecture slides 17 and 20.
                  ========================================= -->
             <section class="slide talk" aria-label="Skills">
@@ -3138,7 +2994,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 38: ANATOMY OF A SKILL
+                 SLIDE 36: ANATOMY OF A SKILL
                  Start of the coding skill's SKILL.md; the folder on the right is an illustrative example.
                  ========================================= -->
             <section class="slide talk" aria-label="Anatomy of a skill">
@@ -3173,7 +3029,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 39: SUBAGENTS
+                 SLIDE 37: SUBAGENTS
                  Lecture slides 13 and 15.
                  ========================================= -->
             <section class="slide talk" aria-label="Subagents">
@@ -3211,7 +3067,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 40: A SIMPLE WORKFLOW CHAIN
+                 SLIDE 38: A SIMPLE WORKFLOW CHAIN
                  Matt Pocock's skills.
                  ========================================= -->
             <section class="slide talk" aria-label="A simple workflow chain">
@@ -3229,7 +3085,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 41: SKILL GRILL-ME
+                 SLIDE 39: SKILL GRILL-ME
                  Quotes from mattpocock/skills, skills/productivity/grilling/SKILL.md; the round is an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: grill-me">
@@ -3258,7 +3114,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 42: SKILL TO-SPEC
+                 SLIDE 40: SKILL TO-SPEC
                  Quote and template headings from mattpocock/skills, skills/engineering/to-spec/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-spec">
@@ -3286,7 +3142,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 43: SKILL TO-TICKETS
+                 SLIDE 41: SKILL TO-TICKETS
                  Quotes from mattpocock/skills, skills/engineering/to-tickets/SKILL.md; the tickets are an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-tickets">
@@ -3312,7 +3168,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 44: SKILL IMPLEMENT
+                 SLIDE 42: SKILL IMPLEMENT
                  Quotes from mattpocock/skills, skills/engineering/implement/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: implement">
@@ -3336,7 +3192,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 45: SOME OF OUR SKILLS
+                 SLIDE 43: SOME OF OUR SKILLS
                  frontend-slides is by Zara Zhang (MIT licence).
                  ========================================= -->
             <section class="slide talk" aria-label="Some of our skills">
@@ -3350,7 +3206,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 46: SKILL SCIENTIFIC-WRITING
+                 SLIDE 44: SKILL SCIENTIFIC-WRITING
                  Quotes from the scientific-writing SKILL.md; the folder lists its real references.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: scientific-writing">
@@ -3378,7 +3234,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 47: SKILL FRONTEND-SLIDES
+                 SLIDE 45: SKILL FRONTEND-SLIDES
                  Quotes from the frontend-slides SKILL.md (Zara Zhang, MIT licence).
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: frontend-slides">
@@ -3401,7 +3257,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 48: SKILL BENCHMARK-FAIRNESS
+                 SLIDE 46: SKILL BENCHMARK-FAIRNESS
                  Quotes from the benchmark-fairness SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: benchmark-fairness">
@@ -3425,7 +3281,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 49: SKILL COUNCIL
+                 SLIDE 47: SKILL COUNCIL
                  Quotes and score table format from the council SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: council">
@@ -3451,7 +3307,7 @@ Gemini Pro      7/10      9/10</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 50: DEMO
+                 SLIDE 48: DEMO
                  Live: T3 Code, with the Agentomics skill.
                  ========================================= -->
             <section class="slide splash" aria-label="Live demo: T3 Code">
