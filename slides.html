@@ -478,6 +478,75 @@
         }
 
         /* ===========================================
+           SLIDE: TITLE
+           =========================================== */
+        .title-slide {
+            padding: 0;
+        }
+
+        .title-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .title-band {
+            fill: var(--accent);
+        }
+
+        .title-text {
+            position: relative;
+            height: 100%;
+            width: 1000px;
+            padding: 96px 0 88px 120px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title-text h1 {
+            margin-top: auto;
+            font-size: 100px;
+            line-height: 1.08;
+            max-width: 860px;
+        }
+
+        .title-text .rule {
+            width: 180px;
+            height: 8px;
+            background: var(--accent);
+            margin-top: 48px;
+        }
+
+        .title-people {
+            margin-top: 56px;
+            margin-bottom: auto;
+            font-size: var(--size-body);
+            line-height: 1.45;
+        }
+
+        .title-people .name {
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .title-people .affiliation {
+            font-size: var(--size-small);
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .title-text .logos {
+            display: flex;
+            align-items: center;
+            gap: 56px;
+        }
+
+        .title-text .logos img {
+            height: 64px;
+        }
+
+        /* ===========================================
            SLIDE: SECTION SPLASH
            =========================================== */
         .splash {
@@ -1647,10 +1716,43 @@
         <main class="deck-stage" id="deckStage">
 
             <!-- =========================================
-                 SLIDE 1: SETUP
+                 SLIDE 1: TITLE
+                 Photo: Valletta at sunset, 3840×2160, clipped by one curved shape;
+                 the accent band is the same shape shifted left.
+                 ========================================= -->
+            <section class="slide title-slide active" aria-label="Agentic Machine Learning for Bio">
+                <svg class="title-art" viewBox="0 0 1920 1080" aria-hidden="true">
+                    <defs>
+                        <path id="title-photo-shape" d="M 1060 0 C 1010 180, 990 420, 1000 620 C 1010 820, 1130 960, 1260 1080 L 1920 1080 L 1920 0 Z"/>
+                        <clipPath id="title-photo-clip">
+                            <use href="#title-photo-shape"/>
+                        </clipPath>
+                    </defs>
+                    <use class="title-band" href="#title-photo-shape" transform="translate(-30 0)"/>
+                    <image href="assets/photo-valletta-sunset.jpg" x="405" y="-60" width="2100" height="1181" clip-path="url(#title-photo-clip)"/>
+                </svg>
+                <div class="title-text">
+                    <p class="part-label">Workshop Week – Oslo, 2026</p>
+                    <h1>Agentic Machine Learning for Bio</h1>
+                    <div class="rule"></div>
+                    <div class="title-people">
+                        <p class="name">Panos Alexiou, PhD</p>
+                        <p class="name">Dimos Tzimotoudis</p>
+                        <p class="affiliation">University of Malta</p>
+                    </div>
+                    <div class="logos">
+                        <img src="assets/logo-university-of-malta.png" alt="University of Malta">
+                        <img src="assets/logo-biogemt.png" alt="BioGeMT">
+                        <img src="assets/logo-funded-by-eu.png" alt="Funded by the European Union">
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 2: SETUP
                  The commands are in the README, not on the slide.
                  ========================================= -->
-            <section class="slide talk active" aria-label="Setup">
+            <section class="slide talk" aria-label="Setup">
                 <h1>Setup</h1>
                 <p class="lead">Follow the Setup section of the README in the workshop repository.</p>
                 <div class="link-card">
@@ -1660,7 +1762,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 2: PRESENTERS
+                 SLIDE 3: PRESENTERS
                  Photos: square crops from the BioGeMT Professional Photos folder.
                  ========================================= -->
             <section class="slide talk" aria-label="Presenters">
@@ -1689,7 +1791,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 3: GOALS OF THE WORKSHOP
+                 SLIDE 4: GOALS OF THE WORKSHOP
                  Draft goals, one per part of the workshop.
                  ========================================= -->
             <section class="slide talk" aria-label="Goals of the workshop">
@@ -1720,7 +1822,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 4: SECTION SPLASH, PART 1
+                 SLIDE 5: SECTION SPLASH, PART 1
                  ========================================= -->
             <section class="slide splash" aria-label="What is Agentic AI?">
                 <p class="part-label">Part 1</p>
@@ -1729,7 +1831,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 5: LARGE LANGUAGE MODELS
+                 SLIDE 6: LARGE LANGUAGE MODELS
                  Probabilities are example values.
                  ========================================= -->
             <section class="slide talk" aria-label="Large language models">
@@ -1754,7 +1856,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 6: TRAINING
+                 SLIDE 7: TRAINING
                  ========================================= -->
             <section class="slide talk" aria-label="Training">
                 <h1>Training</h1>
@@ -1806,7 +1908,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 7: INFERENCE
+                 SLIDE 8: INFERENCE
                  ========================================= -->
             <section class="slide talk" aria-label="Inference">
                 <h1>Inference</h1>
@@ -1839,7 +1941,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 8: LLM CONTEXT
+                 SLIDE 9: LLM CONTEXT
                  ========================================= -->
             <section class="slide talk" aria-label="LLM context">
                 <h1>LLM context</h1>
@@ -1862,7 +1964,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 9: TOOLS ARE FUNCTIONS
+                 SLIDE 10: TOOLS ARE FUNCTIONS
                  ========================================= -->
             <section class="slide talk" aria-label="Tools">
                 <h1>Tools</h1>
@@ -1886,7 +1988,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 10: HARNESS
+                 SLIDE 11: HARNESS
                  ========================================= -->
             <section class="slide talk" aria-label="Harness">
                 <h1>Harness</h1>
@@ -1910,7 +2012,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 11: DEFINING AND CALLING A TOOL
+                 SLIDE 12: DEFINING AND CALLING A TOOL
                  UniProt P04637 is human p53 (gene TP53, 393 amino acids).
                  ========================================= -->
             <section class="slide talk" aria-label="Defining and calling a tool">
@@ -1940,7 +2042,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 12: TOOL CONTEXT
+                 SLIDE 13: TOOL CONTEXT
                  ========================================= -->
             <section class="slide talk" aria-label="Tool context">
                 <h1>Tool context</h1>
@@ -1971,7 +2073,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 13: TOOL CALLS IN CONTEXT
+                 SLIDE 14: TOOL CALLS IN CONTEXT
                  ========================================= -->
             <section class="slide talk" aria-label="Tool calls in context">
                 <h1>Tool calls in context</h1>
@@ -1989,7 +2091,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 14: AGENTS
+                 SLIDE 15: AGENTS
                  Loop between the LLM and the harness.
                  ========================================= -->
             <section class="slide talk" aria-label="Agents">
@@ -2050,7 +2152,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 15: HANDS-ON 1
+                 SLIDE 16: HANDS-ON 1
                  The key link opens a Drive folder shared with anyone who has the link.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on: build your first agent">
@@ -2070,7 +2172,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 16: SECTION SPLASH, PART 2
+                 SLIDE 17: SECTION SPLASH, PART 2
                  ========================================= -->
             <section class="slide splash" aria-label="Machine learning and Agentomics">
                 <p class="part-label">Part 2</p>
@@ -2079,7 +2181,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 17: MACHINE LEARNING
+                 SLIDE 18: MACHINE LEARNING
                  ========================================= -->
             <section class="slide talk" aria-label="Machine learning">
                 <h1>Machine learning</h1>
@@ -2106,7 +2208,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 18: SUPERVISED MACHINE LEARNING
+                 SLIDE 19: SUPERVISED MACHINE LEARNING
                  Rows are real samples of the breast cancer example dataset.
                  ========================================= -->
             <section class="slide talk" aria-label="Supervised machine learning">
@@ -2134,7 +2236,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 19: CLASSIFICATION AND REGRESSION
+                 SLIDE 20: CLASSIFICATION AND REGRESSION
                  Both plots are schematic.
                  ========================================= -->
             <section class="slide talk" aria-label="Classification and regression">
@@ -2184,7 +2286,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 20: TRAINING, VALIDATION AND TEST DATA
+                 SLIDE 21: TRAINING, VALIDATION AND TEST DATA
                  ========================================= -->
             <section class="slide talk" aria-label="Training, validation and test data">
                 <h1>Training, validation and test data</h1>
@@ -2198,7 +2300,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 21: THE MACHINE LEARNING PROCESS
+                 SLIDE 22: THE MACHINE LEARNING PROCESS
                  Box centres for the loop: x = 304 * i + 120.
                  ========================================= -->
             <section class="slide talk" aria-label="The machine learning process">
@@ -2232,7 +2334,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 22: WHAT AGENTOMICS AUTOMATES
+                 SLIDE 23: WHAT AGENTOMICS AUTOMATES
                  Box centres for the loop: x = 370 * i + 140.
                  ========================================= -->
             <section class="slide talk" aria-label="What Agentomics automates">
@@ -2271,7 +2373,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 23: AGENTOMICS, INPUTS AND OUTPUTS
+                 SLIDE 24: AGENTOMICS, INPUTS AND OUTPUTS
                  ========================================= -->
             <section class="slide talk" aria-label="Agentomics">
                 <h1>Agentomics</h1>
@@ -2306,7 +2408,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 24: CODING AGENTS AND AGENTOMICS
+                 SLIDE 25: CODING AGENTS AND AGENTOMICS
                  ========================================= -->
             <section class="slide talk" aria-label="Coding agents and Agentomics">
                 <h1>Coding agents and Agentomics</h1>
@@ -2332,7 +2434,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 25: ONE ITERATION
+                 SLIDE 26: ONE ITERATION
                  ========================================= -->
             <section class="slide talk" aria-label="One iteration">
                 <h1>One iteration: seven steps</h1>
@@ -2431,7 +2533,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 26: A RUN
+                 SLIDE 27: A RUN
                  Bar heights are schematic.
                  ========================================= -->
             <section class="slide talk" aria-label="A run">
@@ -2499,7 +2601,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 27: THE HANDS-ON DATASET
+                 SLIDE 28: THE HANDS-ON DATASET
                  Breast Cancer Wisconsin (Diagnostic), UCI; the copy in agentomics-ml ui/examples/breast_cancer.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on dataset">
@@ -2525,7 +2627,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 28: INPUT AND OUTPUT FOLDERS
+                 SLIDE 29: INPUT AND OUTPUT FOLDERS
                  From docs/user-guide/datasets.md and outputs.md in agentomics-ml.
                  ========================================= -->
             <section class="slide talk" aria-label="Input and output folders">
@@ -2558,7 +2660,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 29: HANDS-ON 2
+                 SLIDE 30: HANDS-ON 2
                  Labels as they appear in the Agentomics app v2.1.0.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on: the Agentomics app">
@@ -2575,7 +2677,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 30: BENCHMARK
+                 SLIDE 31: BENCHMARK
                  Paper Table 1: leaderboard %, mean ± SEM over successful runs.
                  ========================================= -->
             <section class="slide talk" aria-label="Benchmark">
@@ -2710,7 +2812,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 31: AGAINST HUMAN EXPERTS
+                 SLIDE 32: AGAINST HUMAN EXPERTS
                  Paper Table 2 and the cost section.
                  ========================================= -->
             <section class="slide talk" aria-label="Against human experts">
@@ -2874,7 +2976,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 32: WAYS TO USE AGENTOMICS
+                 SLIDE 33: WAYS TO USE AGENTOMICS
                  ========================================= -->
             <section class="slide talk" aria-label="Ways to use Agentomics">
                 <h1>Ways to use Agentomics</h1>
@@ -2900,7 +3002,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 33: SECTION SPLASH, PART 3
+                 SLIDE 34: SECTION SPLASH, PART 3
                  Part 3 follows Panagiotis Alexiou's AI Engineering lecture (BioIT, University of Malta).
                  ========================================= -->
             <section class="slide splash" aria-label="Agents for machine learning">
@@ -2910,7 +3012,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 34: CHATBOT AND CODING HARNESS
+                 SLIDE 35: CHATBOT AND CODING HARNESS
                  Lecture slide 2.
                  ========================================= -->
             <section class="slide talk" aria-label="Chatbot and coding harness">
@@ -2941,7 +3043,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 35: MODEL, HARNESS AND INTERFACE
+                 SLIDE 36: MODEL, HARNESS AND INTERFACE
                  Lecture slides 23 and 24.
                  ========================================= -->
             <section class="slide talk" aria-label="Model, harness and interface">
@@ -2955,7 +3057,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 36: AGENTS.MD
+                 SLIDE 37: AGENTS.MD
                  Example file for an ML project.
                  ========================================= -->
             <section class="slide talk" aria-label="AGENTS.md">
@@ -2982,7 +3084,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 37: SKILLS
+                 SLIDE 38: SKILLS
                  Lecture slides 17 and 20.
                  ========================================= -->
             <section class="slide talk" aria-label="Skills">
@@ -3048,7 +3150,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 38: ANATOMY OF A SKILL
+                 SLIDE 39: ANATOMY OF A SKILL
                  Start of the coding skill's SKILL.md; the folder on the right is an illustrative example.
                  ========================================= -->
             <section class="slide talk" aria-label="Anatomy of a skill">
@@ -3083,7 +3185,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 39: SUBAGENTS
+                 SLIDE 40: SUBAGENTS
                  Lecture slides 13 and 15.
                  ========================================= -->
             <section class="slide talk" aria-label="Subagents">
@@ -3121,7 +3223,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 40: A SIMPLE WORKFLOW CHAIN
+                 SLIDE 41: A SIMPLE WORKFLOW CHAIN
                  Matt Pocock's skills.
                  ========================================= -->
             <section class="slide talk" aria-label="A simple workflow chain">
@@ -3139,7 +3241,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 41: SKILL GRILL-ME
+                 SLIDE 42: SKILL GRILL-ME
                  Quotes from mattpocock/skills, skills/productivity/grilling/SKILL.md; the round is an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: grill-me">
@@ -3168,7 +3270,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 42: SKILL TO-SPEC
+                 SLIDE 43: SKILL TO-SPEC
                  Quote and template headings from mattpocock/skills, skills/engineering/to-spec/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-spec">
@@ -3196,7 +3298,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 43: SKILL TO-TICKETS
+                 SLIDE 44: SKILL TO-TICKETS
                  Quotes from mattpocock/skills, skills/engineering/to-tickets/SKILL.md; the tickets are an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-tickets">
@@ -3222,7 +3324,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 44: SKILL IMPLEMENT
+                 SLIDE 45: SKILL IMPLEMENT
                  Quotes from mattpocock/skills, skills/engineering/implement/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: implement">
@@ -3246,7 +3348,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 45: SOME OF OUR SKILLS
+                 SLIDE 46: SOME OF OUR SKILLS
                  frontend-slides is by Zara Zhang (MIT licence).
                  ========================================= -->
             <section class="slide talk" aria-label="Some of our skills">
@@ -3260,7 +3362,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 46: SKILL SCIENTIFIC-WRITING
+                 SLIDE 47: SKILL SCIENTIFIC-WRITING
                  Quotes from the scientific-writing SKILL.md; the folder lists its real references.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: scientific-writing">
@@ -3288,7 +3390,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 47: SKILL FRONTEND-SLIDES
+                 SLIDE 48: SKILL FRONTEND-SLIDES
                  Quotes from the frontend-slides SKILL.md (Zara Zhang, MIT licence).
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: frontend-slides">
@@ -3311,7 +3413,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 48: SKILL BENCHMARK-FAIRNESS
+                 SLIDE 49: SKILL BENCHMARK-FAIRNESS
                  Quotes from the benchmark-fairness SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: benchmark-fairness">
@@ -3335,7 +3437,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 49: SKILL COUNCIL
+                 SLIDE 50: SKILL COUNCIL
                  Quotes and score table format from the council SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: council">
@@ -3361,7 +3463,7 @@ Gemini Pro      7/10      9/10</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 50: DEMO
+                 SLIDE 51: DEMO
                  Live: T3 Code, with the Agentomics skill.
                  ========================================= -->
             <section class="slide splash" aria-label="Live demo: T3 Code">
