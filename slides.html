@@ -22,6 +22,7 @@
             --muted: #5c5c5c;
             --code-bg: #f2f2ef;
             --accent: #0e6655;
+            --accent-bright: #1a8a72;
 
             --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
             --font-mono: 'IBM Plex Mono', Menlo, Consolas, monospace;
@@ -151,6 +152,11 @@
 
             .deck-controls {
                 display: none !important;
+            }
+
+            .build {
+                opacity: 1 !important;
+                transform: none !important;
             }
         }
 
@@ -549,6 +555,67 @@
         }
 
         /* ===========================================
+           SLIDE: BREAK
+           =========================================== */
+        .break-slide {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 180px;
+            color: #fff;
+            background: radial-gradient(circle at 72% 50%, var(--accent-bright) 0%, var(--accent) 62%);
+        }
+
+        .break-slide h1 {
+            font-size: 240px;
+            line-height: 1;
+        }
+
+        .break-time {
+            display: inline-block;
+            margin-top: 48px;
+            padding: 14px 48px;
+            border-radius: 999px;
+            background: #fff;
+            color: var(--accent);
+            font-size: var(--size-title);
+            font-weight: 600;
+        }
+
+        .break-cup .cup {
+            fill: #fff;
+        }
+
+        .break-cup .outline {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 18;
+            stroke-linecap: round;
+        }
+
+        .break-cup .steam {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 12;
+            stroke-linecap: round;
+            animation: steam-rise 3s ease-in-out infinite;
+        }
+
+        .break-cup .steam:nth-of-type(2) {
+            animation-delay: 1s;
+        }
+
+        .break-cup .steam:nth-of-type(3) {
+            animation-delay: 2s;
+        }
+
+        @keyframes steam-rise {
+            0% { transform: translateY(14px); opacity: 0; }
+            40% { opacity: 0.9; }
+            100% { transform: translateY(-36px); opacity: 0; }
+        }
+
+        /* ===========================================
            SLIDE: SECTION SPLASH
            =========================================== */
         .splash {
@@ -925,32 +992,31 @@
             color: var(--accent);
         }
 
-        .ml-rows {
-            display: grid;
-            grid-template-columns: 330px 1fr;
-            row-gap: 56px;
-            align-items: center;
+        .definitions {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        .ml-rows .flow {
-            gap: 18px;
+        .diagram .gear {
+            fill: var(--accent);
         }
 
-        .ml-rows .box {
-            flex: 0 0 auto;
-            min-width: 190px;
-            text-align: center;
+        .diagram .gear-hole {
+            fill: var(--slide-bg);
         }
 
-        .plus {
-            font-size: var(--size-body);
-            color: var(--muted);
+        .diagram .net-edge {
+            stroke: var(--accent);
+            stroke-width: 2;
+            opacity: 0.45;
         }
 
-        .box.current-box {
-            background: var(--accent-pale);
-            border: 3px solid var(--accent);
-            font-weight: 600;
+        .diagram .unknown-label {
+            fill: var(--slide-bg);
+            stroke: var(--muted);
+            stroke-width: 3;
+            stroke-dasharray: 6 5;
         }
 
         .data-table {
@@ -980,6 +1046,42 @@
             font-weight: 600;
         }
 
+        .supervised {
+            display: grid;
+            grid-template-columns: 220px 810px 100px 200px 100px 1fr;
+            row-gap: 100px;
+            align-items: center;
+        }
+
+        .supervised .arrow {
+            justify-self: center;
+        }
+
+        .sup-table {
+            table-layout: fixed;
+            width: 810px;
+        }
+
+        .sup-table .col-sample { width: 150px; }
+        .sup-table .col-feature { width: 200px; }
+        .sup-table .col-more { width: 70px; }
+        .sup-table .col-label { width: 190px; }
+
+        .sup-table .more-row td {
+            color: var(--muted);
+            border-bottom: none;
+            padding-top: 2px;
+            padding-bottom: 2px;
+        }
+
+        .prediction {
+            border: 3px solid var(--accent);
+            border-radius: 14px;
+            background: var(--accent-pale);
+            padding: 14px 24px;
+            text-align: center;
+        }
+
         .two-cards {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1003,6 +1105,12 @@
         .task-card .points {
             font-size: var(--size-small);
             gap: 8px;
+        }
+
+        .task-card .task-caption {
+            font-size: var(--size-body);
+            font-weight: 600;
+            color: var(--accent);
         }
 
         .diagram .pt-a {
@@ -1121,23 +1229,83 @@
             border: 3px solid var(--accent);
         }
 
-        .process-times {
-            display: grid;
-            grid-template-columns: 280px 90px 280px 90px 280px 90px 280px 90px 280px;
-            margin-top: 14px;
-            font-size: var(--size-small);
-            text-align: center;
-            color: var(--muted);
+        /* Step names above the boxes: the first grid row holds the names */
+        .process.titled {
+            row-gap: 14px;
         }
 
-        .process-times .target {
-            color: var(--accent);
+        .process .step-title {
+            font-size: var(--size-small);
             font-weight: 600;
+            text-align: center;
         }
+
+        .process.titled .step span {
+            color: var(--text);
+        }
+
+        .process.titled .step-title {
+            align-self: end;
+        }
+
+        /* A part of a slide that appears on the next click */
+        .build {
+            opacity: 0;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .build.shown {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* The six modelling steps grow out of the Modelling box */
+        .zoom-detail {
+            transform-origin: 71% 0;
+            transform: scale(0.16);
+        }
+
+        /* Gradient that fades a zoom or funnel shape */
+        .cone-strong {
+            stop-color: var(--accent);
+            stop-opacity: 0.35;
+        }
+
+        .cone-faint {
+            stop-color: var(--accent);
+            stop-opacity: 0.04;
+        }
+
+        /* While zoomed, the other research steps fade into the background */
+        .zoom-source > * {
+            transition: opacity 0.6s ease, filter 0.6s ease;
+        }
+
+        .slide:has(.zoom-detail.shown) .zoom-source > :not(.target) {
+            opacity: 0.35;
+            filter: blur(3px);
+        }
+
+        /* Slide 22: the inside of one step gives way to the planner */
+        .step-detail,
+        .zoomed-step {
+            transition: opacity 0.6s ease, fill 0.6s ease, stroke 0.6s ease;
+        }
+
+        .slide:has(.next-iteration.shown) .step-detail {
+            opacity: 0;
+        }
+
+        .slide:has(.next-iteration.shown) .zoomed-step {
+            fill: var(--slide-bg);
+            stroke: var(--text);
+            stroke-width: 2;
+        }
+
 
         .io {
             display: grid;
-            grid-template-columns: 400px 80px 1fr 80px 400px;
+            grid-template-columns: 480px 80px 1fr 80px 480px;
             align-items: center;
         }
 
@@ -1185,7 +1353,7 @@
 
         .io-test {
             display: grid;
-            grid-template-columns: 400px 80px 1fr 80px 400px;
+            grid-template-columns: 480px 80px 1fr 80px 480px;
             margin-top: 14px;
         }
 
@@ -1194,42 +1362,6 @@
             font-size: var(--size-small);
             padding: 10px 22px;
             border-style: dashed;
-        }
-
-        .fix-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px 56px;
-        }
-
-        .fix-card {
-            border: 2px solid var(--box-border);
-            border-radius: 16px;
-            padding: 32px 36px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .fix-card p {
-            display: flex;
-            gap: 22px;
-            align-items: flex-start;
-        }
-
-        .fix-card .mark-icon {
-            flex: 0 0 auto;
-        }
-
-        .fix-card .problem {
-            font-size: var(--size-small);
-            color: var(--muted);
-            align-items: center;
-        }
-
-        .fix-card .fix {
-            font-size: var(--size-body);
-            line-height: 1.3;
         }
 
         .diagram .node.current,
@@ -1264,18 +1396,6 @@
             stroke: #bdbdb8;
             stroke-width: 2;
             stroke-dasharray: 4 6;
-        }
-
-        .diagram .dash-edge {
-            stroke: var(--accent);
-            stroke-width: 3;
-            stroke-dasharray: 10 8;
-        }
-
-        .diagram .node.ghost {
-            fill: none;
-            stroke: #bdbdb8;
-            stroke-dasharray: 8 8;
         }
 
         .diagram .retry {
@@ -2016,78 +2136,143 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 14: SECTION SPLASH, PART 2
+                 SLIDE 14: BREAK
                  ========================================= -->
-            <section class="slide splash" aria-label="Machine learning and Agentomics">
+            <section class="slide break-slide" aria-label="Break, 15 minutes">
+                <div>
+                    <h1>Break</h1>
+                    <p class="break-time">15 minutes</p>
+                </div>
+                <svg class="break-cup" width="560" height="560" viewBox="0 0 400 400" aria-hidden="true">
+                    <g>
+                        <path class="steam" d="M 140 140 C 118 112, 162 92, 140 60"/>
+                        <path class="steam" d="M 190 140 C 168 112, 212 92, 190 60"/>
+                        <path class="steam" d="M 240 140 C 218 112, 262 92, 240 60"/>
+                    </g>
+                    <path class="outline" d="M 292 196 C 362 196, 362 284, 284 284"/>
+                    <path class="cup" d="M 80 168 L 304 168 L 284 300 Q 280 322 256 322 L 128 322 Q 104 322 100 300 Z"/>
+                    <path class="outline" d="M 50 350 L 334 350"/>
+                </svg>
+            </section>
+
+            <!-- =========================================
+                 SLIDE 15: SECTION SPLASH, PART 2
+                 ========================================= -->
+            <section class="slide splash" aria-label="How to do machine learning with AI agents">
                 <p class="part-label">Part 2</p>
-                <h1>Machine learning and Agentomics</h1>
+                <h1>How to do machine learning with AI agents</h1>
                 <div class="rule"></div>
             </section>
 
             <!-- =========================================
-                 SLIDE 15: MACHINE LEARNING
+                 SLIDE 16: MACHINE LEARNING
+                 Training builds the model once; inference then uses the same model on new inputs.
                  ========================================= -->
             <section class="slide talk" aria-label="Machine learning">
                 <h1>Machine learning</h1>
-                <p class="lead">Machine learning lets a computer learn a rule from examples, so that it can make predictions on new data.</p>
-                <div class="ml-rows">
-                    <p class="part-label">Programming</p>
-                    <div class="flow">
-                        <div class="box quiet">Data</div><span class="plus">+</span><div class="box quiet">Rules</div>
-                        <span class="arrow"></span>
-                        <div class="box ml">Computer</div>
-                        <span class="arrow"></span>
-                        <div class="box quiet">Answers</div>
-                    </div>
-                    <p class="part-label">Machine learning</p>
-                    <div class="flow">
-                        <div class="box quiet">Data</div><span class="plus">+</span><div class="box quiet">Answers</div>
-                        <span class="arrow"></span>
-                        <div class="box ml">Computer</div>
-                        <span class="arrow"></span>
-                        <div class="box current-box">Rules (the model)</div>
-                    </div>
+                <div class="definitions">
+                    <p class="lead full-width">A <b>model</b> takes an input and returns a prediction.</p>
+                    <p class="lead full-width"><b>Machine learning</b> builds the model by finding patterns in examples, without anyone writing explicit rules.</p>
                 </div>
-                <p class="lead">Example: from tumour samples labelled malignant or benign, learn a rule that labels new samples.</p>
+                <svg class="diagram" width="1760" height="560" viewBox="0 0 1760 560" role="img"
+                     aria-label="Training: examples with known labels go into machine learning, which finds the patterns and builds a model. Inference: a new input without a label goes into the same model, which predicts its label.">
+                    <defs>
+                        <marker id="arrowhead-ml" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Training: examples, each with a label dot -->
+                    <text class="t-label accent-text" x="0" y="132">TRAINING</text>
+                    <rect class="page" x="260" y="25" width="300" height="190" rx="16"/>
+                    <rect class="line" x="285" y="52" width="60" height="18" rx="9"/><rect class="line" x="360" y="52" width="80" height="18" rx="9"/><rect class="line" x="455" y="52" width="40" height="18" rx="9"/><circle class="pt-a" cx="522" cy="61" r="16"/>
+                    <rect class="line" x="285" y="94" width="60" height="18" rx="9"/><rect class="line" x="360" y="94" width="80" height="18" rx="9"/><rect class="line" x="455" y="94" width="40" height="18" rx="9"/><circle class="pt-b" cx="522" cy="103" r="16"/>
+                    <rect class="line" x="285" y="136" width="60" height="18" rx="9"/><rect class="line" x="360" y="136" width="80" height="18" rx="9"/><rect class="line" x="455" y="136" width="40" height="18" rx="9"/><circle class="pt-a" cx="522" cy="145" r="16"/>
+                    <rect class="line" x="285" y="178" width="60" height="18" rx="9"/><rect class="line" x="360" y="178" width="80" height="18" rx="9"/><rect class="line" x="455" y="178" width="40" height="18" rx="9"/><circle class="pt-b" cx="522" cy="187" r="16"/>
+                    <text class="t-small" x="410" y="266" text-anchor="middle">Examples with labels</text>
+                    <line class="edge" x1="580" y1="120" x2="672" y2="120" marker-end="url(#arrowhead-ml)"/>
+
+                    <!-- Machine learning: a gear -->
+                    <g class="gear" transform="translate(780 120)">
+                        <circle r="64"/>
+                        <rect x="-15" y="-84" width="30" height="34" rx="5" transform="rotate(0)"/><rect x="-15" y="-84" width="30" height="34" rx="5" transform="rotate(45)"/><rect x="-15" y="-84" width="30" height="34" rx="5" transform="rotate(90)"/><rect x="-15" y="-84" width="30" height="34" rx="5" transform="rotate(135)"/><rect x="-15" y="-84" width="30" height="34" rx="5" transform="rotate(180)"/><rect x="-15" y="-84" width="30" height="34" rx="5" transform="rotate(225)"/><rect x="-15" y="-84" width="30" height="34" rx="5" transform="rotate(270)"/><rect x="-15" y="-84" width="30" height="34" rx="5" transform="rotate(315)"/>
+                        <circle class="gear-hole" r="24"/>
+                    </g>
+                    <text class="t-small" x="780" y="266" text-anchor="middle">Machine learning</text>
+                    <line class="edge" x1="888" y1="120" x2="972" y2="120" marker-end="url(#arrowhead-ml)"/>
+
+                    <!-- The model -->
+                    <rect class="node current" x="980" y="40" width="240" height="160" rx="14"/><line class="net-edge" x1="1025" y1="80" x2="1100" y2="95"/><line class="net-edge" x1="1025" y1="80" x2="1100" y2="145"/><line class="net-edge" x1="1025" y1="120" x2="1100" y2="95"/><line class="net-edge" x1="1025" y1="120" x2="1100" y2="145"/><line class="net-edge" x1="1025" y1="160" x2="1100" y2="95"/><line class="net-edge" x1="1025" y1="160" x2="1100" y2="145"/><line class="net-edge" x1="1100" y1="95" x2="1175" y2="120"/><line class="net-edge" x1="1100" y1="145" x2="1175" y2="120"/><circle class="pt-a" cx="1025" cy="80" r="11"/><circle class="pt-a" cx="1025" cy="120" r="11"/><circle class="pt-a" cx="1025" cy="160" r="11"/><circle class="pt-a" cx="1100" cy="95" r="11"/><circle class="pt-a" cx="1100" cy="145" r="11"/><circle class="pt-a" cx="1175" cy="120" r="11"/>
+                    <text class="t-small" x="1100" y="266" text-anchor="middle">Model</text>
+
+                    <!-- Inference: a new input goes through the same model -->
+                    <text class="t-label accent-text" x="0" y="432">INFERENCE</text>
+                    <rect class="page" x="260" y="385" width="300" height="70" rx="16"/>
+                    <rect class="line" x="285" y="411" width="60" height="18" rx="9"/><rect class="line" x="360" y="411" width="80" height="18" rx="9"/><rect class="line" x="455" y="411" width="40" height="18" rx="9"/><circle class="unknown-label" cx="522" cy="420" r="16"/><text class="t-small muted" x="522" y="432" text-anchor="middle">?</text>
+                    <text class="t-small" x="410" y="546" text-anchor="middle">New input, no label</text>
+                    <line class="edge" x1="580" y1="420" x2="972" y2="420" marker-end="url(#arrowhead-ml)"/>
+                    <rect class="node current" x="980" y="340" width="240" height="160" rx="14"/><line class="net-edge" x1="1025" y1="380" x2="1100" y2="395"/><line class="net-edge" x1="1025" y1="380" x2="1100" y2="445"/><line class="net-edge" x1="1025" y1="420" x2="1100" y2="395"/><line class="net-edge" x1="1025" y1="420" x2="1100" y2="445"/><line class="net-edge" x1="1025" y1="460" x2="1100" y2="395"/><line class="net-edge" x1="1025" y1="460" x2="1100" y2="445"/><line class="net-edge" x1="1100" y1="395" x2="1175" y2="420"/><line class="net-edge" x1="1100" y1="445" x2="1175" y2="420"/><circle class="pt-a" cx="1025" cy="380" r="11"/><circle class="pt-a" cx="1025" cy="420" r="11"/><circle class="pt-a" cx="1025" cy="460" r="11"/><circle class="pt-a" cx="1100" cy="395" r="11"/><circle class="pt-a" cx="1100" cy="445" r="11"/><circle class="pt-a" cx="1175" cy="420" r="11"/>
+                    <text class="t-small" x="1100" y="546" text-anchor="middle">Same model</text>
+                    <line class="edge" x1="1228" y1="420" x2="1312" y2="420" marker-end="url(#arrowhead-ml)"/>
+                    <rect class="page" x="1320" y="385" width="300" height="70" rx="16"/>
+                    <rect class="line" x="1345" y="411" width="60" height="18" rx="9"/><rect class="line" x="1420" y="411" width="80" height="18" rx="9"/><rect class="line" x="1515" y="411" width="40" height="18" rx="9"/><circle class="pt-a" cx="1582" cy="420" r="16"/>
+                    <text class="t-small" x="1470" y="546" text-anchor="middle">Prediction</text>
+                </svg>
             </section>
 
             <!-- =========================================
-                 SLIDE 16: SUPERVISED MACHINE LEARNING
-                 Rows are real samples of the breast cancer example dataset.
+                 SLIDE 17: SUPERVISED MACHINE LEARNING
+                 Rows are real samples of the breast cancer example dataset. The probability is an example value.
+                 Both tables share column widths, so the new sample sits under the training columns.
                  ========================================= -->
             <section class="slide talk" aria-label="Supervised machine learning">
                 <h1>Supervised machine learning</h1>
-                <p class="lead">A model learns from samples whose label is known, then predicts the label of new samples.</p>
-                <div class="flow">
-                    <table class="data-table">
-                        <thead><tr><th>sample</th><th>feature 1</th><th>feature 2</th><th>…</th><th>label</th></tr></thead>
+                <div class="supervised">
+                    <p class="part-label">Training</p>
+                    <table class="data-table sup-table">
+                        <colgroup><col class="col-sample"><col class="col-feature"><col class="col-feature"><col class="col-more"><col class="col-label"></colgroup>
+                        <thead>
+                            <tr><th>sample</th><th>feature 1</th><th>feature 2</th><th>…</th><th>label</th></tr>
+                        </thead>
                         <tbody>
                             <tr><td>1</td><td>16.02</td><td>23.24</td><td>…</td><td class="label-col">malignant</td></tr>
                             <tr><td>2</td><td>12.32</td><td>12.39</td><td>…</td><td class="label-col">benign</td></tr>
                             <tr><td>3</td><td>12.85</td><td>21.37</td><td>…</td><td class="label-col">benign</td></tr>
+                            <tr class="more-row"><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+                        </tbody>
+                    </table>
+                    <span class="arrow"></span>
+                    <div class="box ml">Model</div>
+                    <span></span>
+                    <span></span>
+
+                    <p class="part-label">Inference</p>
+                    <table class="data-table sup-table">
+                        <colgroup><col class="col-sample"><col class="col-feature"><col class="col-feature"><col class="col-more"><col class="col-label"></colgroup>
+                        <tbody>
                             <tr class="new-row"><td>new</td><td>14.90</td><td>22.53</td><td>…</td><td class="label-col">?</td></tr>
                         </tbody>
                     </table>
                     <span class="arrow"></span>
                     <div class="box ml">Model</div>
                     <span class="arrow"></span>
-                    <p class="out-label">malignant</p>
+                    <div class="prediction">
+                        <p class="small">Prediction</p>
+                        <p class="out-label">malignant</p>
+                        <p class="small">probability 0.91</p>
+                    </div>
                 </div>
-                <ul class="points">
-                    <li><b>Features</b>: what we measure for each sample, such as a sequence or the size of a cell.</li>
-                    <li><b>Label</b>: what we want to predict.</li>
-                </ul>
             </section>
 
             <!-- =========================================
-                 SLIDE 17: CLASSIFICATION AND REGRESSION
+                 SLIDE 18: SUPERVISED MACHINE LEARNING, CLASSIFICATION AND REGRESSION
                  Both plots are schematic.
                  ========================================= -->
-            <section class="slide talk" aria-label="Classification and regression">
-                <h1>Classification and regression</h1>
+            <section class="slide talk" aria-label="Supervised machine learning: classification and regression">
+                <h1>Supervised machine learning</h1>
                 <div class="two-cards">
                     <article class="task-card">
-                        <h2>Classification: predict a category</h2>
+                        <h2>Classification</h2>
                         <svg class="diagram" width="740" height="250" viewBox="0 0 740 250" aria-hidden="true">
                             <line class="axis" x1="20" y1="10" x2="20" y2="240"/>
                             <line class="axis" x1="20" y1="240" x2="730" y2="240"/>
@@ -2101,6 +2286,7 @@
                             <circle class="pt-b" cx="380" cy="100" r="12"/><circle class="pt-b" cx="600" cy="170" r="12"/>
                             <line class="fit" x1="180" y1="20" x2="560" y2="235"/>
                         </svg>
+                        <p class="task-caption">Classify a sample</p>
                         <ul class="points">
                             <li>Is this tumour malignant or benign?</li>
                             <li>Does this miRNA bind this target?</li>
@@ -2108,7 +2294,7 @@
                         <p class="small">Scored with accuracy or AUROC</p>
                     </article>
                     <article class="task-card">
-                        <h2>Regression: predict a number</h2>
+                        <h2>Regression</h2>
                         <svg class="diagram" width="740" height="250" viewBox="0 0 740 250" aria-hidden="true">
                             <line class="axis" x1="20" y1="10" x2="20" y2="240"/>
                             <line class="axis" x1="20" y1="240" x2="730" y2="240"/>
@@ -2120,174 +2306,152 @@
                             <circle class="pt-b" cx="660" cy="65" r="12"/><circle class="pt-b" cx="700" cy="30" r="12"/>
                             <line class="fit" x1="40" y1="225" x2="720" y2="30"/>
                         </svg>
+                        <p class="task-caption">Predict a number</p>
                         <ul class="points">
-                            <li>How stable is this protein variant?</li>
-                            <li>How well does this compound dissolve in water?</li>
+                            <li>What is the melting temperature of this protein variant, in °C?</li>
+                            <li>What is the solubility of this compound in water, in mg/mL?</li>
                         </ul>
-                        <p class="small">Scored with correlation or mean absolute error</p>
+                        <p class="small">Scored with correlation, R² or mean absolute error</p>
                     </article>
                 </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 18: TRAINING, VALIDATION AND TEST DATA
+                 SLIDE 19: SPLITTING THE DATA
                  ========================================= -->
-            <section class="slide talk" aria-label="Training, validation and test data">
-                <h1>Training, validation and test data</h1>
-                <p class="lead">The data are split before any model is built.</p>
+            <section class="slide talk" aria-label="Splitting the data">
+                <h1>Splitting the data</h1>
+                <p class="lead">Datasets are split before any model is built. Typical splits include training, validation, and test data.</p>
                 <div class="split-bar">
                     <div class="seg train" style="flex: 60"><b>Training</b><span>fit the model</span></div>
                     <div class="seg valid" style="flex: 20"><b>Validation</b><span>compare models and settings</span></div>
                     <div class="seg test" style="flex: 20"><b>Test</b><span>score once, at the end</span></div>
                 </div>
-                <p class="lead">If the test set is used while building the model, its score is too optimistic and says little about new data.</p>
             </section>
 
             <!-- =========================================
-                 SLIDE 19: THE MACHINE LEARNING PROCESS
-                 Box centres for the loop: x = 304 * i + 120.
+                 SLIDE 20: THE MACHINE LEARNING PROCESS IN BIOLOGY
+                 First the research process; the next click zooms the Modelling step (x 1110 to 1390)
+                 into its six steps. Six-step box centres for the loop: x = 304 * i + 120.
                  ========================================= -->
-            <section class="slide talk" aria-label="The machine learning process">
-                <h1>The machine learning process</h1>
-                <p class="lead">Building a model is a loop of experiments.</p>
+            <section class="slide talk" aria-label="The machine learning process in biology">
+                <h1>The machine learning process in biology</h1>
                 <div>
-                    <div class="process six">
-                        <div class="step"><b>Explore</b><span>look at the data</span></div>
+                    <div class="process five titled zoom-source">
+                        <p class="step-title">Hypothesis</p>
+                        <span></span>
+                        <p class="step-title">Task definition</p>
+                        <span></span>
+                        <p class="step-title">Data collection</p>
+                        <span></span>
+                        <p class="step-title target">Modelling</p>
+                        <span></span>
+                        <p class="step-title">Evaluation</p>
+                        <div class="step"><span>the biological question to answer</span></div>
                         <span class="arrow"></span>
-                        <div class="step"><b>Split</b><span>training, validation, test</span></div>
+                        <div class="step"><span>what the model should predict</span></div>
                         <span class="arrow"></span>
-                        <div class="step"><b>Represent</b><span>features, k&#8209;mers, embeddings</span></div>
+                        <div class="step"><span>from an experiment or a database</span></div>
                         <span class="arrow"></span>
-                        <div class="step"><b>Pick a model</b><span>trees, CNNs, transformers</span></div>
+                        <div class="step target"><span>build and test the model</span></div>
                         <span class="arrow"></span>
-                        <div class="step"><b>Train</b><span>fit the weights</span></div>
-                        <span class="arrow"></span>
-                        <div class="step"><b>Evaluate</b><span>score on validation</span></div>
+                        <div class="step"><span>what the results mean for the biology</span></div>
                     </div>
-                    <svg class="diagram" width="1760" height="130" viewBox="0 0 1760 130" aria-hidden="true">
-                        <defs>
-                            <marker id="arrowhead-process" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                <path class="head" d="M0 0 L10 5 L0 10 Z"/>
-                            </marker>
-                        </defs>
-                        <path class="loop-edge" d="M1640 4 V64 H728 V14" marker-end="url(#arrowhead-process)"/>
-                        <text class="t-small" x="1184" y="114" text-anchor="middle">not good enough: try another representation or model</text>
-                    </svg>
+                    <div class="build zoom-detail">
+                        <svg class="diagram" width="1760" height="90" viewBox="0 0 1760 90" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="zoom-cone" x1="0" y1="0" x2="0" y2="1">
+                                    <stop class="cone-strong" offset="0"/>
+                                    <stop class="cone-faint" offset="1"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M 1110 0 L 1390 0 L 1760 90 L 0 90 Z" fill="url(#zoom-cone)"/>
+                        </svg>
+                        <div class="process six">
+                            <div class="step"><b>Explore</b></div>
+                            <span class="arrow"></span>
+                            <div class="step"><b>Split</b></div>
+                            <span class="arrow"></span>
+                            <div class="step"><b>Represent</b></div>
+                            <span class="arrow"></span>
+                            <div class="step"><b>Architecture</b></div>
+                            <span class="arrow"></span>
+                            <div class="step"><b>Train</b></div>
+                            <span class="arrow"></span>
+                            <div class="step"><b>Score</b></div>
+                        </div>
+                        <svg class="diagram" width="1760" height="200" viewBox="0 0 1760 200" role="img"
+                             aria-label="From Score, an arrow goes back to Represent: iterate. A brace under all six steps leads to Test: score on the test set.">
+                            <defs>
+                                <marker id="arrowhead-process" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+                                </marker>
+                            </defs>
+                            <path class="loop-edge" d="M1640 4 V50 H728 V14" marker-end="url(#arrowhead-process)"/>
+                            <text class="t-label" x="1184" y="86" text-anchor="middle">iterate</text>
+                            <path class="loop-edge" d="M 2 104 Q 2 126 32 126 H 850 Q 880 126 880 148 Q 880 126 910 126 H 1728 Q 1758 126 1758 104"/>
+                            <text class="t-small" x="880" y="192" text-anchor="middle"><tspan class="t-label">Test</tspan>: score on the test set</text>
+                        </svg>
+                    </div>
                 </div>
-                <p class="lead">When the validation score is good enough, score the final model once on the test set. For a new biological dataset, this loop can take weeks to months.</p>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 20: WHAT AGENTOMICS AUTOMATES
-                 Box centres for the loop: x = 370 * i + 140.
-                 ========================================= -->
-            <section class="slide talk" aria-label="What Agentomics automates">
-                <h1>What Agentomics automates</h1>
-                <p class="lead">Agentomics automates one step of the research cycle: building the ML model.</p>
-                <div>
-                    <div class="process five">
-                        <div class="step"><b>Hypothesis</b><span>biological question</span></div>
-                        <span class="arrow"></span>
-                        <div class="step"><b>ML task</b><span>what to predict</span></div>
-                        <span class="arrow"></span>
-                        <div class="step"><b>Data</b><span>experiment or public data</span></div>
-                        <span class="arrow"></span>
-                        <div class="step target"><b>ML model development</b><span>Agentomics</span></div>
-                        <span class="arrow"></span>
-                        <div class="step"><b>Evaluation</b><span>interpretation</span></div>
-                    </div>
-                    <div class="process-times">
-                        <span>hours</span><span></span><span>hours</span><span></span><span>days</span><span></span>
-                        <span class="target">months → hours</span><span></span><span>days</span>
-                    </div>
-                    <svg class="diagram" width="1760" height="110" viewBox="0 0 1760 110" aria-hidden="true">
-                        <defs>
-                            <marker id="arrowhead-cycle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                <path class="head" d="M0 0 L10 5 L0 10 Z"/>
-                            </marker>
-                        </defs>
-                        <path class="loop-edge" d="M1620 4 V50 H140 V14" marker-end="url(#arrowhead-cycle)"/>
-                        <text class="t-small" x="880" y="98" text-anchor="middle">the cycle repeats with a new question</text>
-                    </svg>
-                </div>
-                <ul class="points">
-                    <li>It is the slowest step.</li>
-                    <li>It can be measured: the model scores well on held-out test data or it does not.</li>
-                </ul>
             </section>
 
             <!-- =========================================
                  SLIDE 21: AGENTOMICS, INPUTS AND OUTPUTS
+                 Supplementary material is any extra file the agents may read: papers, scripts, foundation model docs or weights.
                  ========================================= -->
             <section class="slide talk" aria-label="Agentomics">
                 <h1>Agentomics</h1>
-                <p class="lead">Agentomics takes a dataset and returns a trained model with its code.</p>
                 <div>
                     <div class="io">
                         <div class="io-col">
                             <p class="part-label">Inputs</p>
-                            <div class="box"><b>Training data</b><span class="sub">CSV with labels</span></div>
-                            <div class="box"><b>Description</b><span class="sub">optional text</span></div>
-                            <div class="box"><b>Validation data</b><span class="sub">optional CSV</span></div>
+                            <div class="box"><b>Training data</b></div>
+                            <div class="box"><b>Description</b></div>
+                            <div class="box"><b>Validation data</b></div>
+                            <div class="box"><b>Supplementary material</b></div>
                         </div>
                         <span class="arrow"></span>
                         <div class="container-box">
                             <p class="part-label">Docker container</p>
                             <div class="box model"><b>LLM agents</b><span class="sub">one per step</span></div>
                             <div class="box tool"><b>Tools</b><span class="sub">bash, Python, file editing</span></div>
-                            <div class="box tool"><b>Foundation models</b><span class="sub">DNA, RNA, proteins, molecules</span></div>
                         </div>
                         <span class="arrow"></span>
                         <div class="io-col">
                             <p class="part-label">Outputs</p>
-                            <div class="box"><b>train.py, inference.py</b><span class="sub">retrain and predict</span></div>
-                            <div class="box"><b>Trained model</b><span class="sub">with its environment</span></div>
-                            <div class="box"><b>Report</b><span class="sub">approach and metrics</span></div>
+                            <div class="box"><b>train.py, inference.py</b></div>
+                            <div class="box"><b>Trained model</b></div>
+                            <div class="box"><b>Report</b></div>
                         </div>
                     </div>
                     <div class="io-test">
-                        <div class="box"><b>Test data</b><span class="sub">scored once by Agentomics code, never shown to the agents</span></div>
+                        <div class="box"><b>Test data</b></div>
                     </div>
                 </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 22: CODING AGENTS AND AGENTOMICS
+                 SLIDE 22: ONE ITERATION
+                 First the inside of one step; the next click replaces it with the planner, which turns the
+                 results of this iteration into instructions for the seven steps of the next one.
                  ========================================= -->
-            <section class="slide talk" aria-label="Coding agents and Agentomics">
-                <h1>Coding agents and Agentomics</h1>
-                <p class="lead">Agentomics is a harness built for machine learning. It fixes four problems of coding agents.</p>
-                <div class="fix-grid">
-                    <article class="fix-card">
-                        <p class="problem"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark bad" cx="40" cy="40" r="38"/><path class="tick" d="M27 27 L53 53 M53 27 L27 53"/></svg><span>Long runs overflow the context</span></p>
-                        <p class="fix"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark good" cx="40" cy="40" r="38"/><path class="tick" d="M23 41 L35 53 L58 28"/></svg><span>A new agent with a clean context for every step</span></p>
-                    </article>
-                    <article class="fix-card">
-                        <p class="problem"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark bad" cx="40" cy="40" r="38"/><path class="tick" d="M27 27 L53 53 M53 27 L27 53"/></svg><span>Scripts break, outputs change format</span></p>
-                        <p class="fix"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark good" cx="40" cy="40" r="38"/><path class="tick" d="M23 41 L35 53 L58 28"/></svg><span>Each step is checked and repeated until it passes</span></p>
-                    </article>
-                    <article class="fix-card">
-                        <p class="problem"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark bad" cx="40" cy="40" r="38"/><path class="tick" d="M27 27 L53 53 M53 27 L27 53"/></svg><span>Metrics no code computed, test data seen</span></p>
-                        <p class="fix"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark good" cx="40" cy="40" r="38"/><path class="tick" d="M23 41 L35 53 L58 28"/></svg><span>Agentomics computes the metrics and hides the test set</span></p>
-                    </article>
-                    <article class="fix-card">
-                        <p class="problem"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark bad" cx="40" cy="40" r="38"/><path class="tick" d="M27 27 L53 53 M53 27 L27 53"/></svg><span>Weak ML strategy</span></p>
-                        <p class="fix"><svg class="diagram mark-icon" width="52" height="52" viewBox="0 0 80 80" aria-hidden="true"><circle class="mark good" cx="40" cy="40" r="38"/><path class="tick" d="M23 41 L35 53 L58 28"/></svg><span>A planning LLM designs each iteration from earlier results</span></p>
-                    </article>
-                </div>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 23: ONE ITERATION
-                 ========================================= -->
-            <section class="slide talk" aria-label="One iteration">
-                <h1>One iteration: seven steps</h1>
+            <section class="slide talk" aria-label="Agentomics: one iteration">
+                <h1>Agentomics</h1>
                 <svg class="diagram" width="1760" height="792" viewBox="0 0 1760 792" role="img"
-                     aria-label="Seven steps run in order. Inside the training step, the prompt goes to an LLM agent that uses tools and writes a step output. A structure check and a function check test it; if one fails, the agent retries the step.">
+                     aria-label="Seven steps run in order. Inside the training step, the prompt goes to an LLM agent that uses tools and writes a step output. A structure check and a function check test it; if one fails, the agent retries the step. Next, the results and metrics of the iteration go to the planner, which writes instructions for the seven steps of the next iteration.">
                     <defs>
                         <marker id="arrowhead-iteration" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                             <path class="head" d="M0 0 L10 5 L0 10 Z"/>
                         </marker>
+                        <linearGradient id="to-planner" x1="0" y1="0" x2="1" y2="0">
+                            <stop class="cone-faint" offset="0"/>
+                            <stop class="cone-strong" offset="1"/>
+                        </linearGradient>
+                        <linearGradient id="from-planner" x1="0" y1="0" x2="1" y2="0">
+                            <stop class="cone-strong" offset="0"/>
+                            <stop class="cone-faint" offset="1"/>
+                        </linearGradient>
                     </defs>
 
                     <!-- The seven steps of one iteration -->
@@ -2307,7 +2471,7 @@
                     <circle class="num-dot" cx="44" cy="287" r="24"/>
                     <text class="t-num" x="44" y="298" text-anchor="middle">4</text>
                     <text class="t-label" x="88" y="299">Model architecture</text>
-                    <rect class="node current" x="2" y="336" width="496" height="70" rx="12"/>
+                    <rect class="node current zoomed-step" x="2" y="336" width="496" height="70" rx="12"/>
                     <circle class="num-dot" cx="44" cy="371" r="24"/>
                     <text class="t-num" x="44" y="382" text-anchor="middle">5</text>
                     <text class="t-label" x="88" y="383">Training</text>
@@ -2325,7 +2489,8 @@
                     <text class="t-small" x="250" y="742" text-anchor="middle">Agentomics runs inference.py</text>
                     <text class="t-small" x="250" y="778" text-anchor="middle">on training and validation</text>
 
-                    <!-- Zoom from the training step to the panel -->
+                    <!-- The inside of the training step: hidden once the planner appears -->
+                    <g class="step-detail">
                     <line class="zoom-line" x1="498" y1="336" x2="600" y2="2"/>
                     <line class="zoom-line" x1="498" y1="406" x2="600" y2="790"/>
                     <rect class="zoom-panel" x="600" y="2" width="1156" height="788" rx="16"/>
@@ -2367,125 +2532,93 @@
                     <path class="retry" d="M800 517 H740"/>
                     <path class="retry" d="M800 623 H740 V290 H790" marker-end="url(#arrowhead-iteration)"/>
                     <text class="t-small" x="722" y="470" text-anchor="end">retry</text>
-                    <text class="t-small" x="1290" y="430">fail: the agent gets</text>
-                    <text class="t-small" x="1290" y="468">the error and redoes</text>
-                    <text class="t-small" x="1290" y="506">the step</text>
-                    <text class="t-small muted" x="1290" y="586">too many fails: the</text>
-                    <text class="t-small muted" x="1290" y="624">iteration restarts</text>
-                    <text class="t-small muted" x="1290" y="662">from step 1</text>
+                    </g>
+
+                    <!-- Next click: the planner turns this iteration's results into the next iteration's instructions -->
+                    <g class="build next-iteration">
+                        <path d="M498 0 L680 305 L680 485 L498 790 Z" fill="url(#to-planner)"/>
+                        <rect class="node model" x="680" y="305" width="400" height="180" rx="14"/>
+                        <text class="t-body on-accent" x="880" y="370" text-anchor="middle">Planner</text>
+                        <text class="t-small on-accent" x="880" y="418" text-anchor="middle">reads the results</text>
+                        <text class="t-small on-accent" x="880" y="458" text-anchor="middle">writes the instructions</text>
+                        <path d="M1080 305 L1262 108 L1262 682 L1080 485 Z" fill="url(#from-planner)"/>
+                        <text class="t-label accent-text" x="1262" y="84">NEXT ITERATION</text>
+                        <rect class="node" x="1262" y="108" width="496" height="70" rx="12"/>
+                        <circle class="num-dot" cx="1304" cy="143" r="24"/>
+                        <text class="t-num" x="1304" y="154" text-anchor="middle">1</text>
+                        <text class="t-label" x="1348" y="155">Data exploration</text>
+                        <rect class="node" x="1262" y="192" width="496" height="70" rx="12"/>
+                        <circle class="num-dot" cx="1304" cy="227" r="24"/>
+                        <text class="t-num" x="1304" y="238" text-anchor="middle">2</text>
+                        <text class="t-label" x="1348" y="239">Data splitting</text>
+                        <rect class="node" x="1262" y="276" width="496" height="70" rx="12"/>
+                        <circle class="num-dot" cx="1304" cy="311" r="24"/>
+                        <text class="t-num" x="1304" y="322" text-anchor="middle">3</text>
+                        <text class="t-label" x="1348" y="323">Data representation</text>
+                        <rect class="node" x="1262" y="360" width="496" height="70" rx="12"/>
+                        <circle class="num-dot" cx="1304" cy="395" r="24"/>
+                        <text class="t-num" x="1304" y="406" text-anchor="middle">4</text>
+                        <text class="t-label" x="1348" y="407">Model architecture</text>
+                        <rect class="node" x="1262" y="444" width="496" height="70" rx="12"/>
+                        <circle class="num-dot" cx="1304" cy="479" r="24"/>
+                        <text class="t-num" x="1304" y="490" text-anchor="middle">5</text>
+                        <text class="t-label" x="1348" y="491">Training</text>
+                        <rect class="node" x="1262" y="528" width="496" height="70" rx="12"/>
+                        <circle class="num-dot" cx="1304" cy="563" r="24"/>
+                        <text class="t-num" x="1304" y="574" text-anchor="middle">6</text>
+                        <text class="t-label" x="1348" y="575">Inference</text>
+                        <rect class="node" x="1262" y="612" width="496" height="70" rx="12"/>
+                        <circle class="num-dot" cx="1304" cy="647" r="24"/>
+                        <text class="t-num" x="1304" y="658" text-anchor="middle">7</text>
+                        <text class="t-label" x="1348" y="659">Prediction exploration</text>
+                    </g>
                 </svg>
             </section>
 
             <!-- =========================================
-                 SLIDE 24: A RUN
-                 Bar heights are schematic.
-                 ========================================= -->
-            <section class="slide talk" aria-label="A run">
-                <h1>A run: many iterations</h1>
-                <svg class="diagram" width="1760" height="712" viewBox="0 0 1760 712" role="img"
-                     aria-label="A run repeats iterations. After each one, the planning LLM reads its summary and writes instructions for the next. When the run ends, the model with the best validation score is the output, and the test set is scored once.">
-                    <defs>
-                        <marker id="arrowhead-run" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                            <path class="head" d="M0 0 L10 5 L0 10 Z"/>
-                        </marker>
-                    </defs>
-
-                    <!-- The planning LLM reads the summaries and writes the next instructions -->
-                    <text class="t-small" x="535" y="44" text-anchor="end">reads the summaries of</text>
-                    <text class="t-small" x="535" y="84" text-anchor="end">all earlier iterations</text>
-                    <rect class="node model" x="560" y="2" width="540" height="124" rx="14"/>
-                    <text class="t-body on-accent" x="830" y="56" text-anchor="middle">Planning LLM</text>
-                    <text class="t-small on-accent" x="830" y="102" text-anchor="middle">plans each iteration</text>
-                    <text class="t-small" x="1125" y="44">writes instructions for</text>
-                    <text class="t-small" x="1125" y="84">every step of the next one</text>
-
-                    <line class="dash-edge" x1="715" y1="300" x2="715" y2="136" marker-end="url(#arrowhead-run)"/>
-                    <text class="t-small" x="695" y="226" text-anchor="end">summary: step outputs and metrics</text>
-                    <line class="dash-edge" x1="925" y1="126" x2="925" y2="290" marker-end="url(#arrowhead-run)"/>
-                    <text class="t-small" x="945" y="226">instructions</text>
-
-                    <!-- Iterations, each with its validation score -->
-                    <rect class="node" x="2" y="300" width="170" height="180" rx="12"/>
-                    <text class="t-body" x="87" y="352" text-anchor="middle">1</text>
-                    <rect class="bar" x="57" y="426" width="60" height="40"/>
-                    <line class="edge" x1="172" y1="390" x2="204" y2="390" marker-end="url(#arrowhead-run)"/>
-                    <rect class="node" x="212" y="300" width="170" height="180" rx="12"/>
-                    <text class="t-body" x="297" y="352" text-anchor="middle">2</text>
-                    <rect class="bar" x="267" y="404" width="60" height="62"/>
-                    <line class="edge" x1="382" y1="390" x2="414" y2="390" marker-end="url(#arrowhead-run)"/>
-                    <rect class="node" x="422" y="300" width="170" height="180" rx="12"/>
-                    <text class="t-body" x="507" y="352" text-anchor="middle">3</text>
-                    <rect class="bar" x="477" y="414" width="60" height="52"/>
-                    <line class="edge" x1="592" y1="390" x2="624" y2="390" marker-end="url(#arrowhead-run)"/>
-                    <rect class="node" x="632" y="300" width="170" height="180" rx="12"/>
-                    <text class="t-body" x="717" y="352" text-anchor="middle">4</text>
-                    <rect class="bar" x="687" y="388" width="60" height="78"/>
-                    <line class="edge" x1="802" y1="390" x2="834" y2="390" marker-end="url(#arrowhead-run)"/>
-                    <rect class="node current" x="842" y="300" width="170" height="180" rx="12"/>
-                    <text class="t-body" x="927" y="352" text-anchor="middle">5</text>
-                    <rect class="bar best" x="897" y="368" width="60" height="98"/>
-                    <line class="edge" x1="1012" y1="390" x2="1044" y2="390" marker-end="url(#arrowhead-run)"/>
-                    <rect class="node ghost" x="1052" y="300" width="170" height="180" rx="12"/>
-                    <text class="t-body muted" x="1137" y="400" text-anchor="middle">…</text>
-                    <text class="t-small muted" x="2" y="534">bars: validation score of each iteration (schematic)</text>
-
-                    <!-- End of the run -->
-                    <line class="dash-edge" x1="1222" y1="390" x2="1312" y2="390" marker-end="url(#arrowhead-run)"/>
-                    <text class="t-small" x="1267" y="370" text-anchor="middle">end</text>
-                    <rect class="node current" x="1320" y="280" width="436" height="220" rx="14"/>
-                    <text class="t-body" x="1538" y="336" text-anchor="middle">Output</text>
-                    <text class="t-small" x="1538" y="382" text-anchor="middle">model with the best</text>
-                    <text class="t-small" x="1538" y="420" text-anchor="middle">validation score,</text>
-                    <text class="t-small" x="1538" y="458" text-anchor="middle">its scripts and report</text>
-                    <line class="dash-edge" x1="1538" y1="500" x2="1538" y2="574" marker-end="url(#arrowhead-run)"/>
-                    <rect class="node tool" x="1320" y="582" width="436" height="128" rx="14"/>
-                    <text class="t-body" x="1538" y="634" text-anchor="middle">Test set</text>
-                    <text class="t-small" x="1538" y="682" text-anchor="middle">scored once, at the end</text>
-                </svg>
-            </section>
-
-            <!-- =========================================
-                 SLIDE 25: THE HANDS-ON DATASET
-                 Breast Cancer Wisconsin (Diagnostic), UCI; the copy in agentomics-ml ui/examples/breast_cancer.
+                 SLIDE 23: THE HANDS-ON DATASET
+                 Human non-TATA promoters, Genomic Benchmarks (adapted from PLoS ONE 2017;12(2):e0171410),
+                 built with agentomics-download-dataset. Rows are real training samples; sequences are cut to 18 bases.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on dataset">
-                <h1>Hands-on dataset: breast cancer</h1>
-                <p class="lead">Breast Cancer Wisconsin (Diagnostic), the example dataset that comes with the Agentomics app.</p>
+                <h1>Hands-on dataset: promoters</h1>
+                <p class="lead full-width">Human non-TATA promoters, from the Genomic Benchmarks collection.</p>
                 <div class="dataset">
                     <dl class="def-list">
-                        <dt>Samples</dt><dd>569 breast masses, sampled by fine-needle aspiration</dd>
-                        <dt>Features</dt><dd>30 measurements of the cell nuclei in a microscope image, such as radius, texture and area</dd>
-                        <dt>Label</dt><dd>malignant (212) or benign (357): a classification task</dd>
-                        <dt>Split</dt><dd>455 training and 114 test samples</dd>
+                        <dt>Samples</dt><dd>36,131 human DNA sequences of 251 bases</dd>
+                        <dt>Features</dt><dd>the DNA sequence itself</dd>
+                        <dt>Label</dt><dd>promoter (positive, 19,657) or not (negative, 16,474): a classification task</dd>
+                        <dt>Promoters</dt><dd>without a TATA box; 200 bases before to 50 bases after the transcription start site</dd>
+                        <dt>Split</dt><dd>27,097 training and 9,034 test sequences</dd>
                     </dl>
                     <table class="data-table">
-                        <thead><tr><th>id</th><th>mean radius</th><th>mean texture</th><th>…</th><th>label</th></tr></thead>
+                        <thead><tr><th>id</th><th>sequence</th><th>label</th></tr></thead>
                         <tbody>
-                            <tr><td>sample_0010</td><td>16.02</td><td>23.24</td><td>…</td><td class="label-col">malignant</td></tr>
-                            <tr><td>sample_0170</td><td>12.32</td><td>12.39</td><td>…</td><td class="label-col">benign</td></tr>
-                            <tr><td>sample_0407</td><td>12.85</td><td>21.37</td><td>…</td><td class="label-col">benign</td></tr>
-                            <tr><td>sample_0430</td><td>14.90</td><td>22.53</td><td>…</td><td class="label-col">malignant</td></tr>
+                            <tr><td>train-10000</td><td><code>CCCAGAATAGAAAAACAC…</code></td><td class="label-col">positive</td></tr>
+                            <tr><td>train-14742</td><td><code>GGGATTACAGGCGTCAAC…</code></td><td class="label-col">negative</td></tr>
+                            <tr><td>train-10001</td><td><code>GGGTGCCCACCTGACTCC…</code></td><td class="label-col">positive</td></tr>
+                            <tr><td>train-14743</td><td><code>TGTGTTTCAGAAGGTAAT…</code></td><td class="label-col">negative</td></tr>
                         </tbody>
                     </table>
                 </div>
             </section>
 
             <!-- =========================================
-                 SLIDE 26: INPUT AND OUTPUT FOLDERS
+                 SLIDE 24: FOLDER STRUCTURE
                  From docs/user-guide/datasets.md and outputs.md in agentomics-ml.
                  ========================================= -->
-            <section class="slide talk" aria-label="Input and output folders">
-                <h1>Input and output folders</h1>
-                <p class="lead">Agentomics reads a dataset folder and writes a run folder.</p>
+            <section class="slide talk" aria-label="Folder structure">
+                <h1>Folder structure</h1>
                 <div class="folders">
                     <div>
                         <p class="part-label">Input: dataset folder</p>
-<pre>breast_cancer/
+<pre>human_nontata_promoters/
 ├── train/
 │   ├── input/data.csv
 │   └── labels.csv   <span class="note">id,label</span>
 ├── validation/      <span class="note">optional</span>
 ├── test/            <span class="note">optional, hidden</span>
+├── supplementary/   <span class="note">optional</span>
 ├── metadata.json    <span class="note">task type</span>
 └── dataset_description.md</pre>
                     </div>
@@ -2504,24 +2637,25 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 27: HANDS-ON 2
+                 SLIDE 25: HANDS-ON 2
                  Labels as they appear in the Agentomics app v2.1.0.
                  ========================================= -->
             <section class="slide talk" aria-label="Hands-on: the Agentomics app">
                 <h1>Hands-on: the Agentomics app</h1>
                 <div class="link-card">
-                    <p class="part-label">Workshop key</p>
+                    <p class="part-label">Key and dataset</p>
                     <p><code>tinyurl.com/28u6e9vp</code></p>
                 </div>
                 <ol class="handson-steps">
                     <li><span class="num">1</span><span>Open Agentomics. On the <b>Get Started</b> screen, paste the key and select <b>Save Key</b>.</span></li>
-                    <li><span class="num">2</span><span>Select <b>New Run → Try an Example</b>: the breast cancer dataset.</span></li>
-                    <li><span class="num">3</span><span>Set <b>Iterations</b> to 1, select <b>Start Run</b> and follow the steps live.</span></li>
+                    <li><span class="num">2</span><span>Download <code>human_nontata_promoters.zip</code> from the link above and unzip it.</span></li>
+                    <li><span class="num">3</span><span>Select <b>New Run → Choose Folder…</b> and pick the <code>human_nontata_promoters</code> folder.</span></li>
+                    <li><span class="num">4</span><span>Leave <b>Iterations</b> at 1, select <b>Start Run</b> and follow the steps live.</span></li>
                 </ol>
             </section>
 
             <!-- =========================================
-                 SLIDE 28: BENCHMARK
+                 SLIDE 26: BENCHMARK
                  Paper Table 1: leaderboard %, mean ± SEM over successful runs.
                  ========================================= -->
             <section class="slide talk" aria-label="Benchmark">
@@ -2656,7 +2790,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 29: AGAINST HUMAN EXPERTS
+                 SLIDE 27: AGAINST HUMAN EXPERTS
                  Paper Table 2 and the cost section.
                  ========================================= -->
             <section class="slide talk" aria-label="Against human experts">
@@ -2820,7 +2954,7 @@
             </section>
 
             <!-- =========================================
-                 SLIDE 30: WAYS TO USE AGENTOMICS
+                 SLIDE 28: WAYS TO USE AGENTOMICS
                  ========================================= -->
             <section class="slide talk" aria-label="Ways to use Agentomics">
                 <h1>Ways to use Agentomics</h1>
@@ -2846,7 +2980,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 31: SECTION SPLASH, PART 3
+                 SLIDE 29: SECTION SPLASH, PART 3
                  Part 3 follows Panagiotis Alexiou's AI Engineering lecture (BioIT, University of Malta).
                  ========================================= -->
             <section class="slide splash" aria-label="Agents for machine learning">
@@ -2856,7 +2990,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 32: CHATBOT AND CODING HARNESS
+                 SLIDE 30: CHATBOT AND CODING HARNESS
                  Lecture slide 2.
                  ========================================= -->
             <section class="slide talk" aria-label="Chatbot and coding harness">
@@ -2887,7 +3021,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 33: MODEL, HARNESS AND INTERFACE
+                 SLIDE 31: MODEL, HARNESS AND INTERFACE
                  Lecture slides 23 and 24.
                  ========================================= -->
             <section class="slide talk" aria-label="Model, harness and interface">
@@ -2901,7 +3035,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 34: AGENTS.MD
+                 SLIDE 32: AGENTS.MD
                  Example file for an ML project.
                  ========================================= -->
             <section class="slide talk" aria-label="AGENTS.md">
@@ -2928,7 +3062,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 35: SKILLS
+                 SLIDE 33: SKILLS
                  Lecture slides 17 and 20.
                  ========================================= -->
             <section class="slide talk" aria-label="Skills">
@@ -2994,7 +3128,7 @@ agentomics-run</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 36: ANATOMY OF A SKILL
+                 SLIDE 34: ANATOMY OF A SKILL
                  Start of the coding skill's SKILL.md; the folder on the right is an illustrative example.
                  ========================================= -->
             <section class="slide talk" aria-label="Anatomy of a skill">
@@ -3029,7 +3163,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 37: SUBAGENTS
+                 SLIDE 35: SUBAGENTS
                  Lecture slides 13 and 15.
                  ========================================= -->
             <section class="slide talk" aria-label="Subagents">
@@ -3067,7 +3201,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 38: A SIMPLE WORKFLOW CHAIN
+                 SLIDE 36: A SIMPLE WORKFLOW CHAIN
                  Matt Pocock's skills.
                  ========================================= -->
             <section class="slide talk" aria-label="A simple workflow chain">
@@ -3085,7 +3219,7 @@ to the task and its risk. …</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 39: SKILL GRILL-ME
+                 SLIDE 37: SKILL GRILL-ME
                  Quotes from mattpocock/skills, skills/productivity/grilling/SKILL.md; the round is an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: grill-me">
@@ -3114,7 +3248,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 40: SKILL TO-SPEC
+                 SLIDE 38: SKILL TO-SPEC
                  Quote and template headings from mattpocock/skills, skills/engineering/to-spec/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-spec">
@@ -3142,7 +3276,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 41: SKILL TO-TICKETS
+                 SLIDE 39: SKILL TO-TICKETS
                  Quotes from mattpocock/skills, skills/engineering/to-tickets/SKILL.md; the tickets are an illustration.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: to-tickets">
@@ -3168,7 +3302,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 42: SKILL IMPLEMENT
+                 SLIDE 40: SKILL IMPLEMENT
                  Quotes from mattpocock/skills, skills/engineering/implement/SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: implement">
@@ -3192,7 +3326,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 43: SOME OF OUR SKILLS
+                 SLIDE 41: SOME OF OUR SKILLS
                  frontend-slides is by Zara Zhang (MIT licence).
                  ========================================= -->
             <section class="slide talk" aria-label="Some of our skills">
@@ -3206,7 +3340,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 44: SKILL SCIENTIFIC-WRITING
+                 SLIDE 42: SKILL SCIENTIFIC-WRITING
                  Quotes from the scientific-writing SKILL.md; the folder lists its real references.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: scientific-writing">
@@ -3234,7 +3368,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 45: SKILL FRONTEND-SLIDES
+                 SLIDE 43: SKILL FRONTEND-SLIDES
                  Quotes from the frontend-slides SKILL.md (Zara Zhang, MIT licence).
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: frontend-slides">
@@ -3257,7 +3391,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 46: SKILL BENCHMARK-FAIRNESS
+                 SLIDE 44: SKILL BENCHMARK-FAIRNESS
                  Quotes from the benchmark-fairness SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: benchmark-fairness">
@@ -3281,7 +3415,7 @@ Q2  Metric: accuracy or AUROC?
             </section>
 
             <!-- =========================================
-                 SLIDE 47: SKILL COUNCIL
+                 SLIDE 45: SKILL COUNCIL
                  Quotes and score table format from the council SKILL.md.
                  ========================================= -->
             <section class="slide talk" aria-label="Skill: council">
@@ -3307,7 +3441,7 @@ Gemini Pro      7/10      9/10</pre>
             </section>
 
             <!-- =========================================
-                 SLIDE 48: DEMO
+                 SLIDE 46: DEMO
                  Live: T3 Code, with the Agentomics skill.
                  ========================================= -->
             <section class="slide splash" aria-label="Live demo: T3 Code">
@@ -3329,6 +3463,7 @@ Gemini Pro      7/10      9/10</pre>
            Scales the 1920×1080 stage to the window and handles
            keyboard and swipe navigation. The URL hash holds the
            slide number, so a reload stays on the same slide.
+           A slide's .build parts appear one per click before the next slide.
            =========================================== */
         class SlidePresentation {
             constructor() {
@@ -3354,8 +3489,8 @@ Gemini Pro      7/10      9/10</pre>
 
             setupKeyboardNav() {
                 document.addEventListener('keydown', (event) => {
-                    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) this.showSlide(this.current + 1);
-                    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) this.showSlide(this.current - 1);
+                    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) this.next();
+                    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) this.previous();
                     else if (event.key === 'Home') this.showSlide(0);
                     else if (event.key === 'End') this.showSlide(this.slides.length - 1);
                     else return;
@@ -3368,16 +3503,30 @@ Gemini Pro      7/10      9/10</pre>
                 document.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; }, { passive: true });
                 document.addEventListener('touchend', (event) => {
                     const dx = event.changedTouches[0].clientX - startX;
-                    if (Math.abs(dx) > 50) this.showSlide(this.current + (dx < 0 ? 1 : -1));
+                    if (dx < -50) this.next();
+                    else if (dx > 50) this.previous();
                 });
             }
 
-            showSlide(index) {
+            next() {
+                const hidden = this.slides[this.current].querySelector('.build:not(.shown)');
+                if (hidden) hidden.classList.add('shown');
+                else if (this.current < this.slides.length - 1) this.showSlide(this.current + 1);
+            }
+
+            previous() {
+                const shown = this.slides[this.current].querySelectorAll('.build.shown');
+                if (shown.length) shown[shown.length - 1].classList.remove('shown');
+                else if (this.current > 0) this.showSlide(this.current - 1, true);
+            }
+
+            showSlide(index, showBuilds = false) {
                 this.current = Math.max(0, Math.min(index, this.slides.length - 1));
                 this.slides.forEach((slide, i) => {
                     slide.classList.toggle('active', i === this.current);
                     slide.classList.toggle('visible', i === this.current);
                 });
+                this.slides[this.current].querySelectorAll('.build').forEach((part) => part.classList.toggle('shown', showBuilds));
                 this.counter.textContent = `${this.current + 1} / ${this.slides.length}`;
                 history.replaceState(null, '', `#${this.current + 1}`);
             }
