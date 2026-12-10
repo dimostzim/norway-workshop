@@ -115,3 +115,5 @@ The folder is a copy of [BioGeMT/agentomics-skill](https://github.com/BioGeMT/ag
 ## Slides
 
 [`slides.html`](slides.html) holds all the workshop slides. Download the repository (**Code → Download ZIP**), unzip it and open `slides.html` in a browser; move between slides with the arrow keys.
+
+[`agentomics-talk.html`](agentomics-talk.html) holds the slides of the Agentomics talk; open it the same way.
